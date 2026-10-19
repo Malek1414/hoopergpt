@@ -1,0 +1,29 @@
+# Each source is imported into data/spark/sources/<name>/ with canonical class ids.
+# kind: roboflow -> downloaded via the Roboflow SDK (ROBOFLOW_API_KEY in .env)
+# kind: local    -> an existing YOLO-format directory on disk
+# `names` overrides the class names found in the source's data.yaml when that
+# file is missing or wrong (source id -> source class name).
+sources:
+  - name: bootstrap_youtube
+    kind: local
+    path: ml/data/dataset
+    names: {0: person, 1: ball}
+    # frames are named <youtube_id>_<frame>.jpg; the youtube id is the video key
+  - name: youtube_tier2
+    kind: local
+    path: data/spark/raw/youtube_tier2/dataset
+    names: {0: player, 1: ball, 2: hoop, 3: referee}
+    # auto-labelled YouTube frames, produced later; skipped until the path exists.
+    # Same naming as bootstrap: <youtube_id>_<frame>.jpg, so one video = one split group.
+  # Fill in two or three Roboflow Universe basketball sets that carry ball,
+  # hoop and referee. workspace/project/version come from the dataset page URL.
+  - name: rf_basketball_a
+    kind: roboflow
+    workspace: CHANGE_ME
+    project: CHANGE_ME
+    version: 1
+  - name: rf_basketball_b
+    kind: roboflow
+    workspace: CHANGE_ME
+    project: CHANGE_ME
+    version: 1
