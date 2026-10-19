@@ -20,6 +20,13 @@ DEFAULTS = {"batch": 8, "patience": 20, "fraction": 1.0, "optimizer": "auto", "c
 ALLOWED = {"model", "imgsz", "epochs", *DEFAULTS}
 
 
+def gpu_fraction(limit_gb: float, total_bytes: int) -> float | None:
+    """Share of the GPU pool a run may take, or None for no cap."""
+    if limit_gb <= 0:
+        return None
+    return min(1.0, limit_gb * 1024 ** 3 / total_bytes)
+
+
 def load_config(path: Path) -> dict:
     cfg = yaml.safe_load(path.read_text()) or {}
     unknown = set(cfg) - ALLOWED
@@ -44,8 +51,18 @@ def main() -> None:
     ap.add_argument("--project", type=Path, default=REPO / "runs" / "spark")
     ap.add_argument("--device", default="0", help="cuda index, 'cpu' or 'mps'")
     ap.add_argument("--batch", type=int, default=None, help="override the config's batch")
+    ap.add_argument("--gpu-mem-gb", type=float, default=32, help="cap on GPU memory for this run, 0 = no cap")
     a = ap.parse_args()
+    import torch
     from ultralytics import YOLO  # lazy: keeps --help and tests light
+
+    # On the GB10 the GPU allocates from the same unified pool as the rest of the
+    # Spark, and docker's --memory does not count those allocations, so cap them here.
+    if a.device not in ("cpu", "mps") and torch.cuda.is_available():
+        frac = gpu_fraction(a.gpu_mem_gb, torch.cuda.get_device_properties(0).total_memory)
+        if frac:
+            torch.cuda.set_per_process_memory_fraction(frac, 0)
+            print(f"GPU memory capped at {a.gpu_mem_gb:g} GB ({frac:.0%} of the pool)")
 
     cfg = load_config(a.config)
     if a.batch:

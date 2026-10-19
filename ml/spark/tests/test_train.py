@@ -41,3 +41,11 @@ def test_train_kwargs_pin_name_and_project(tmp_path: Path):
     assert kw["name"] == "s_1280" and kw["project"] == str(tmp_path / "runs")
     assert kw["exist_ok"] is True and kw["imgsz"] == 1280 and kw["copy_paste"] == 0.3
     assert "model" not in kw and "name" in kw
+
+
+def test_gpu_fraction_caps_training_at_a_share_of_the_pool():
+    from ml.spark.train import gpu_fraction
+    gib = 1024 ** 3
+    assert gpu_fraction(32, 128 * gib) == 0.25
+    assert gpu_fraction(500, 128 * gib) == 1.0  # never more than the whole pool
+    assert gpu_fraction(0, 128 * gib) is None   # 0 means no cap
