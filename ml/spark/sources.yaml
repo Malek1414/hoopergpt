@@ -15,15 +15,23 @@ sources:
     names: {0: player, 1: ball, 2: hoop, 3: referee}
     # auto-labelled YouTube frames, produced later; skipped until the path exists.
     # Same naming as bootstrap: <youtube_id>_<frame>.jpg, so one video = one split group.
-  # Fill in two or three Roboflow Universe basketball sets that carry ball,
-  # hoop and referee. workspace/project/version come from the dataset page URL.
+  # Roboflow Universe basketball sets (picked 2026-10-19; class lists checked with the SDK).
+  # workspace/project/version come from the dataset page URL.
   - name: rf_basketball_a
     kind: roboflow
-    workspace: CHANGE_ME
-    project: CHANGE_ME
-    version: 1
+    workspace: deeplearning-gmyc6
+    project: basketball-game-detection
+    version: 4
+    # 1425 images: ball, basket, referee, player
   - name: rf_basketball_b
     kind: roboflow
-    workspace: CHANGE_ME
-    project: CHANGE_ME
-    version: 1
+    workspace: tomas-34ray
+    project: basketball-detection-cjjxp
+    version: 4
+    # 418 images: Ball, Player, Referee/Ref, Hoop/Basket; scoreboard and clock classes are dropped
+  - name: rf_basketball_c
+    kind: roboflow
+    workspace: deep-learning-training
+    project: basketball-z0v4x
+    version: 10
+    # 361 images: Ball, team1/team2 (players), ubasket (hoop), referee

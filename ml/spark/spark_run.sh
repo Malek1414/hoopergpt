@@ -19,6 +19,10 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
 fi
 
 tty=()
+# Only the Roboflow key goes into the container, through an env file so it never
+# shows up in a process list on the shared Spark.
+envf=()
+if [ -f .env ] && grep -q '^ROBOFLOW_API_KEY=' .env; then envf=(--env-file <(grep '^ROBOFLOW_API_KEY=' .env)); fi
 [ -t 0 ] && [ -t 1 ] && tty=(-it)
 
 # The Spark is shared: the hard 48 GB cap with no extra swap gets the container
@@ -28,4 +32,5 @@ exec docker run --rm ${tty[@]+"${tty[@]}"} \
   --memory 48g --memory-swap 48g \
   -v "$REPO":/workspace -w /workspace \
   -e HF_HOME=/workspace/.cache/hf \
+  ${envf[@]+"${envf[@]}"} \
   "$IMAGE" "$@"

@@ -18,3 +18,11 @@ aliases:
   ref: referee
   refs: referee
   referees: referee
+  # Roboflow and model-specific names
+  team1: player
+  team2: player
+  team-white: player
+  team-blue: player
+  ubasket: hoop
+  ring: hoop
+  basketball hoop: hoop
