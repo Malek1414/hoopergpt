@@ -1,0 +1,20 @@
+# Canonical FollowCam classes. Every source is remapped to these ids.
+names:
+  0: player
+  1: ball
+  2: hoop
+  3: referee
+# Source class names that mean the same thing (lowercased, matched exactly).
+aliases:
+  person: player
+  players: player
+  basketball-player: player
+  basketball: ball
+  sports ball: ball
+  balls: ball
+  rim: hoop
+  basket: hoop
+  net: hoop
+  ref: referee
+  refs: referee
+  referees: referee

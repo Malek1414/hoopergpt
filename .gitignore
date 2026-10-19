@@ -62,3 +62,7 @@ cad/blender/pod_v4/mov/
 # handoff zip is just STL/*.stl + README.md bundled - regenerate with zip -j
 cad/blender/pod_v4/*.zip
 *.blend1
+
+# Spark training pipeline
+data/spark/
+*.mlpackage
