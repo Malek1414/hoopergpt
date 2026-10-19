@@ -66,3 +66,4 @@ cad/blender/pod_v4/*.zip
 # Spark training pipeline
 data/spark/
 *.mlpackage
+.cache/

@@ -1,0 +1,13 @@
+model: yolo11s.pt
+imgsz: 1280
+epochs: 100
+# pinned, not -1: ultralytics auto-batch sizes against the GB10's 128 GB unified
+# pool and an earlier run froze the shared Spark. Raise with BATCH=... once a
+# run shows headroom inside the 48 GB container cap.
+batch: 16
+patience: 20
+optimizer: AdamW
+cos_lr: true
+scale: 0.5
+copy_paste: 0.3
+close_mosaic: 10

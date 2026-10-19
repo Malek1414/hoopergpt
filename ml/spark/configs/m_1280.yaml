@@ -1,0 +1,10 @@
+model: yolo11m.pt
+imgsz: 1280
+epochs: 100
+batch: 8            # pinned conservative, see s_1280.yaml
+patience: 20
+optimizer: AdamW
+cos_lr: true
+scale: 0.5
+copy_paste: 0.3
+close_mosaic: 10
