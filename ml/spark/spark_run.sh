@@ -21,13 +21,20 @@ fi
 tty=()
 # Only the Roboflow key goes into the container, through an env file so it never
 # shows up in a process list on the shared Spark.
+# (A process-substitution pipe would be closed by `exec`, so use a private temp file.)
 envf=()
-if [ -f .env ] && grep -q '^ROBOFLOW_API_KEY=' .env; then envf=(--env-file <(grep '^ROBOFLOW_API_KEY=' .env)); fi
+if [ -f .env ] && grep -q '^ROBOFLOW_API_KEY=' .env; then
+  keyfile=$(mktemp)
+  chmod 600 "$keyfile"
+  trap 'rm -f "$keyfile"' EXIT
+  grep '^ROBOFLOW_API_KEY=' .env > "$keyfile"
+  envf=(--env-file "$keyfile")
+fi
 [ -t 0 ] && [ -t 1 ] && tty=(-it)
 
 # The Spark is shared: the hard 48 GB cap with no extra swap gets the container
 # OOM-killed instead of freezing the box (an uncapped run already did that).
-exec docker run --rm ${tty[@]+"${tty[@]}"} \
+docker run --rm ${tty[@]+"${tty[@]}"} \
   --gpus all --ipc=host \
   --memory 48g --memory-swap 48g \
   -v "$REPO":/workspace -w /workspace \
