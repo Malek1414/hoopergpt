@@ -1,5 +1,9 @@
 # FollowCam — Claude Code project notes
 
+The repo is **HooperGPT** (renamed from code-hackathon-project on 2026-10-21: GitHub
+`Malek1414/hoopergpt`, local `~/Desktop/Projects/hoopergpt`). The iOS app and its Xcode target are
+still called FollowCam. On the Spark the checkout is still `~/followcam/repo`.
+
 ## Trigger: "execute both"
 
 When the user says **"execute both"** (or "execute the plans"), run the two

@@ -30,6 +30,25 @@ xcodebuild test -scheme FollowCam \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'  # pan control law + HR packet parser
 ```
 
+## The on-device detector (HooperGPT)
+
+The trained YOLO26m (`ml/spark`, round 2) runs on every frame and finds the ball, players,
+hoops and referees. With no target tapped, auto-follow steers the rig: the ball, its predicted
+path for a moment when hidden, then the nearest player, then the middle of the players; never
+referees or hoops. The AUTO lamp shows what it follows and the detector's time per frame; tap it
+to switch auto-follow off. A tap on the screen still locks a subject like before.
+
+The model is gitignored like the other weights. Put it into the app with
+
+```bash
+make app-model WEIGHTS=models/hooper_m_1280.pt   # from the repo root, Mac only
+```
+
+which validates the weights on the fixed test set (`data/spark/test_r1`), writes each class's
+best-F1 threshold into `FollowCamApp/DetectorConfig.swift`, and exports
+`app/Models/HooperDetector.mlpackage`. A build phase compiles it in when present; without it the
+app builds and runs with tap-to-track only.
+
 ## Use it (court test flow)
 
 1. Laptop: `python3 software/pan_bridge.py --port /dev/cu.usbmodem*`
