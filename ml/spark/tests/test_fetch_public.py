@@ -62,6 +62,6 @@ def test_missing_local_source_is_skipped_not_fatal(tmp_path: Path, capsys):
 def test_youtube_tier2_source_maps_identity_onto_canonical():
     entries = {e["name"]: e for e in yaml.safe_load(SOURCES_YAML.read_text())["sources"]}
     tier2 = entries["youtube_tier2"]
-    assert tier2["kind"] == "local" and tier2["path"] == "data/spark/raw/youtube_tier2/dataset"
+    assert tier2["kind"] == "local" and tier2["path"] == "data/spark/raw/youtube_tier2/pseudo"
     names = {int(k): str(v) for k, v in tier2["names"].items()}
     assert build_id_map(names, load_classes(), load_aliases()) == {0: 0, 1: 1, 2: 2, 3: 3}

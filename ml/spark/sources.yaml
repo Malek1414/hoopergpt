@@ -11,9 +11,10 @@ sources:
     # frames are named <youtube_id>_<frame>.jpg; the youtube id is the video key
   - name: youtube_tier2
     kind: local
-    path: data/spark/raw/youtube_tier2/dataset
+    path: data/spark/raw/youtube_tier2/pseudo
     names: {0: player, 1: ball, 2: hoop, 3: referee}
-    # auto-labelled YouTube frames, produced later; skipped until the path exists.
+    # auto-labelled YouTube frames relabelled by the round-1 model (ml/spark/pseudo_label.py);
+    # skipped until the path exists.
     # Same naming as bootstrap: <youtube_id>_<frame>.jpg, so one video = one split group.
   # Roboflow Universe basketball sets (picked 2026-10-19; class lists checked with the SDK).
   # workspace/project/version come from the dataset page URL.
