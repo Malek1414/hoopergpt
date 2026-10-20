@@ -1,11 +1,11 @@
-"""Round 2: relabel the auto-labelled YouTube frames with the round-1 model.
+"""Round 2: clean the auto-labelled YouTube frames with the round-1 model.
 
-Grounding DINO tagged coaches, the bench and spectators as referees, so player and referee
-boxes come from the round-1 model, which learnt referees from the hand-labelled Roboflow sets.
-Round 1 learnt hoops from broadcast angles and misses most sideline hoops (198 found where
-Grounding DINO found 13k), so hoops are Grounding DINO's plus any new ones round 1 finds, and
-balls are the avishah ball model's plus round 1's confident ones.
-Frames of one video are near-duplicates, so frames without a ball are thinned.
+The auto-labels (Grounding DINO people and hoops, avishah balls) find far players and sideline
+hoops that round 1, trained on broadcast angles, misses. Their weak class is referee: coaches,
+the bench and spectators were boxed as referees. So the auto-labels stay, except that an auto
+referee is kept only where round 1 also sees a person, and gets round 1's class. Round 1 then
+adds confident boxes nobody had. Frames of one video are near-duplicates, so frames without a
+ball are thinned.
 
     python -m ml.spark.pseudo_label --weights runs/spark/s_1280/weights/best.pt
 """
@@ -22,10 +22,11 @@ import yaml
 from ml.spark.classes import load_classes
 from ml.spark.fetch_public import REPO
 
-BALL, HOOP = 1, 2
-# Sideline YouTube footage is a new angle for round 1, so hoop and referee use a lower bar.
-CONF = {0: 0.5, 1: 0.5, 2: 0.4, 3: 0.4}
-KEEP_AUTO = (BALL, HOOP)  # classes whose existing auto-labels are kept and joined with round 1's
+PLAYER, BALL, HOOP, REFEREE = 0, 1, 2, 3
+# Bar for round 1 to add a box nobody had. Sideline footage is a new angle, so hoop and referee are lower.
+CONF = {PLAYER: 0.5, BALL: 0.5, HOOP: 0.4, REFEREE: 0.4}
+CONFIRM = 0.25        # round 1 "sees a person" at an auto referee
+RELABEL_REF = 0.5     # round 1 referee confidence that turns an auto player into a referee
 SRC = REPO / "data" / "spark" / "raw" / "youtube_tier2" / "dataset"
 OUT = REPO / "data" / "spark" / "raw" / "youtube_tier2" / "pseudo"
 
@@ -39,17 +40,26 @@ def iou(a, b) -> float:
     return inter / union if union > 0 else 0.0
 
 
-def merge_labels(preds, kept, conf=CONF, same_iou=0.3):
-    """preds: (cls, conf, x, y, w, h) from the round-1 model; kept: {cls: [(x, y, w, h)]} existing
-    auto-labels to keep. A prediction of a kept class is added only if it is a new box.
+def merge_labels(preds, auto, conf=CONF, same_iou=0.3):
+    """preds: (cls, conf, x, y, w, h) from round 1; auto: (cls, x, y, w, h) auto-label rows.
     Returns label rows (cls, x, y, w, h)."""
-    out = [(c, *b) for c, boxes in kept.items() for b in boxes]
-    for c, p, *box in preds:
-        if p < conf[c]:
+    def best(box, classes, at_least):
+        hits = [(p, c) for c, p, *b in preds if c in classes and p >= at_least and iou(box, b) > same_iou]
+        return max(hits, default=None)
+
+    out = []
+    for c, *box in auto:
+        if c == REFEREE:
+            hit = best(box, (PLAYER, REFEREE), CONFIRM)
+            if hit:
+                out.append((hit[1], *box))
             continue
-        if c in kept and any(iou(box, b) > same_iou for b in kept[c]):
-            continue
+        if c == PLAYER and best(box, (REFEREE,), RELABEL_REF):
+            c = REFEREE
         out.append((c, *box))
+    for c, p, *box in preds:
+        if p >= conf[c] and not any(iou(box, b) > same_iou for _, *b in out):
+            out.append((c, *box))
     return out
 
 
@@ -58,13 +68,11 @@ def keep_frame(name: str, has_ball: bool, every: int = 3) -> bool:
     return has_ball or int(hashlib.md5(name.encode()).hexdigest(), 16) % every == 0
 
 
-def _read_kept(label: Path) -> dict:
-    kept = {c: [] for c in KEEP_AUTO}
-    if label.exists():
-        for r in (line.split() for line in label.read_text().splitlines() if line.strip()):
-            if int(r[0]) in kept:
-                kept[int(r[0])].append(tuple(float(v) for v in r[1:5]))
-    return kept
+def _read_auto(label: Path) -> list:
+    if not label.exists():
+        return []
+    rows = [line.split() for line in label.read_text().splitlines() if line.strip()]
+    return [(int(r[0]), *(float(v) for v in r[1:5])) for r in rows]
 
 
 def _place(src: Path, dst: Path) -> None:
@@ -96,13 +104,13 @@ def main() -> None:
         (a.out / "images" / split).mkdir(parents=True)
         (a.out / "labels" / split).mkdir(parents=True)
         # A folder, not a list of paths: ultralytics decodes a whole list into memory up front.
-        for r in model.predict(str(a.src / "images" / split), imgsz=a.imgsz, conf=min(CONF.values()),
+        for r in model.predict(str(a.src / "images" / split), imgsz=a.imgsz, conf=CONFIRM,
                                agnostic_nms=True, device=a.device, stream=True, verbose=False, batch=16):
             img = Path(r.path)
             seen += 1
             preds = [(int(c), float(p), *map(float, xywh))
                      for c, p, xywh in zip(r.boxes.cls, r.boxes.conf, r.boxes.xywhn)]
-            rows = merge_labels(preds, _read_kept(a.src / "labels" / split / (img.stem + ".txt")))
+            rows = merge_labels(preds, _read_auto(a.src / "labels" / split / (img.stem + ".txt")))
             if not keep_frame(img.name, any(c == BALL for c, *_ in rows), a.every):
                 continue
             kept += 1
