@@ -1,9 +1,10 @@
 """Round 2: relabel the auto-labelled YouTube frames with the round-1 model.
 
-Grounding DINO tagged coaches, the bench and spectators as referees. The round-1 model
-learnt referees from the hand-labelled Roboflow sets (91% recall on held-out frames), so
-its boxes replace the auto-labels for player, hoop and referee. The ball boxes from the
-avishah ball model are kept and joined with the round-1 model's confident balls.
+Grounding DINO tagged coaches, the bench and spectators as referees, so player and referee
+boxes come from the round-1 model, which learnt referees from the hand-labelled Roboflow sets.
+Round 1 learnt hoops from broadcast angles and misses most sideline hoops (198 found where
+Grounding DINO found 13k), so hoops are Grounding DINO's plus any new ones round 1 finds, and
+balls are the avishah ball model's plus round 1's confident ones.
 Frames of one video are near-duplicates, so frames without a ball are thinned.
 
     python -m ml.spark.pseudo_label --weights runs/spark/s_1280/weights/best.pt
@@ -21,9 +22,10 @@ import yaml
 from ml.spark.classes import load_classes
 from ml.spark.fetch_public import REPO
 
-BALL = 1
-# Referee is stricter: it is the class round 1 is meant to clean up.
-CONF = {0: 0.5, 1: 0.5, 2: 0.5, 3: 0.6}
+BALL, HOOP = 1, 2
+# Sideline YouTube footage is a new angle for round 1, so hoop and referee use a lower bar.
+CONF = {0: 0.5, 1: 0.5, 2: 0.4, 3: 0.4}
+KEEP_AUTO = (BALL, HOOP)  # classes whose existing auto-labels are kept and joined with round 1's
 SRC = REPO / "data" / "spark" / "raw" / "youtube_tier2" / "dataset"
 OUT = REPO / "data" / "spark" / "raw" / "youtube_tier2" / "pseudo"
 
@@ -37,14 +39,15 @@ def iou(a, b) -> float:
     return inter / union if union > 0 else 0.0
 
 
-def merge_labels(preds, kept_balls, conf=CONF, same_ball_iou=0.3):
-    """preds: (cls, conf, x, y, w, h) from the round-1 model; kept_balls: (x, y, w, h).
+def merge_labels(preds, kept, conf=CONF, same_iou=0.3):
+    """preds: (cls, conf, x, y, w, h) from the round-1 model; kept: {cls: [(x, y, w, h)]} existing
+    auto-labels to keep. A prediction of a kept class is added only if it is a new box.
     Returns label rows (cls, x, y, w, h)."""
-    out = [(BALL, *b) for b in kept_balls]
+    out = [(c, *b) for c, boxes in kept.items() for b in boxes]
     for c, p, *box in preds:
         if p < conf[c]:
             continue
-        if c == BALL and any(iou(box, b) > same_ball_iou for b in kept_balls):
+        if c in kept and any(iou(box, b) > same_iou for b in kept[c]):
             continue
         out.append((c, *box))
     return out
@@ -55,11 +58,13 @@ def keep_frame(name: str, has_ball: bool, every: int = 3) -> bool:
     return has_ball or int(hashlib.md5(name.encode()).hexdigest(), 16) % every == 0
 
 
-def _read_balls(label: Path):
-    if not label.exists():
-        return []
-    rows = [line.split() for line in label.read_text().splitlines() if line.strip()]
-    return [tuple(float(v) for v in r[1:5]) for r in rows if int(r[0]) == BALL]
+def _read_kept(label: Path) -> dict:
+    kept = {c: [] for c in KEEP_AUTO}
+    if label.exists():
+        for r in (line.split() for line in label.read_text().splitlines() if line.strip()):
+            if int(r[0]) in kept:
+                kept[int(r[0])].append(tuple(float(v) for v in r[1:5]))
+    return kept
 
 
 def _place(src: Path, dst: Path) -> None:
@@ -97,7 +102,7 @@ def main() -> None:
             seen += 1
             preds = [(int(c), float(p), *map(float, xywh))
                      for c, p, xywh in zip(r.boxes.cls, r.boxes.conf, r.boxes.xywhn)]
-            rows = merge_labels(preds, _read_balls(a.src / "labels" / split / (img.stem + ".txt")))
+            rows = merge_labels(preds, _read_kept(a.src / "labels" / split / (img.stem + ".txt")))
             if not keep_frame(img.name, any(c == BALL for c, *_ in rows), a.every):
                 continue
             kept += 1

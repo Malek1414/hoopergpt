@@ -1,8 +1,8 @@
 import pytest
 
-from ml.spark.pseudo_label import BALL, iou, keep_frame, merge_labels
+from ml.spark.pseudo_label import BALL, HOOP, iou, keep_frame, merge_labels
 
-CONF = {0: 0.5, 1: 0.5, 2: 0.5, 3: 0.6}
+CONF = {0: 0.5, 1: 0.5, 2: 0.4, 3: 0.4}
 
 
 def test_iou_of_identical_and_disjoint_boxes():
@@ -12,11 +12,11 @@ def test_iou_of_identical_and_disjoint_boxes():
 
 def test_merge_drops_low_confidence_and_keeps_the_avishah_balls():
     preds = [(0, 0.9, 0.2, 0.5, 0.1, 0.3),   # player, kept
-             (3, 0.55, 0.6, 0.5, 0.1, 0.3),  # referee under its stricter 0.6, dropped
+             (3, 0.35, 0.6, 0.5, 0.1, 0.3),  # referee under 0.4, dropped
              (3, 0.8, 0.7, 0.5, 0.1, 0.3),   # referee, kept
              (1, 0.7, 0.40, 0.40, 0.02, 0.02),  # same ball as the avishah one, not doubled
              (1, 0.6, 0.80, 0.20, 0.02, 0.02)]  # a second ball the avishah model missed
-    out = merge_labels(preds, kept_balls=[(0.401, 0.40, 0.02, 0.02)], conf=CONF)
+    out = merge_labels(preds, kept={BALL: [(0.401, 0.40, 0.02, 0.02)]}, conf=CONF)
     assert [c for c, *_ in out].count(BALL) == 2
     assert (0, 0.2, 0.5, 0.1, 0.3) in out and (3, 0.7, 0.5, 0.1, 0.3) in out
     assert not any(c == 3 and x == 0.6 for c, x, *_ in out)
@@ -59,3 +59,14 @@ def test_main_streams_each_split_from_its_folder(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["pl", "--weights", "w.pt", "--src", str(src), "--out", str(tmp_path / "out")])
     pseudo_label.main()
     assert sources == [str(src / "images" / "train"), str(src / "images" / "val")]
+
+
+def test_merge_keeps_the_auto_labelled_hoops_the_round_1_model_misses():
+    # Round 1 learnt hoops from broadcast angles and found 198 hoops in 6,460 sideline frames
+    # where Grounding DINO found 13k; dropping those would teach "hoop = background".
+    gdino_hoops = [(0.8, 0.3, 0.05, 0.08), (0.1, 0.3, 0.05, 0.08)]
+    preds = [(2, 0.9, 0.801, 0.3, 0.05, 0.08),   # same hoop as GDINO's first, not doubled
+             (2, 0.5, 0.5, 0.2, 0.05, 0.08)]     # a hoop GDINO missed
+    out = merge_labels(preds, kept={HOOP: gdino_hoops}, conf=CONF)
+    assert [c for c, *_ in out].count(HOOP) == 3
+    assert (HOOP, 0.1, 0.3, 0.05, 0.08) in out
