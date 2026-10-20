@@ -67,3 +67,6 @@ cad/blender/pod_v4/*.zip
 data/spark/
 *.mlpackage
 .cache/
+
+# HooperGPT detector for the iOS app (make app-model); weights stay out of git
+app/Models/

@@ -1,4 +1,5 @@
 import AVFoundation
+import QuartzCore
 import SwiftUI
 
 // Viewfinder chrome: broadcast-camera vocabulary — tally lamps, a graduated
@@ -20,6 +21,14 @@ struct ContentView: View {
     @State private var tracker = SubjectTracker()
     @State private var subjectBox: CGRect?
     @State private var players: [CGRect] = []   // detected people, Vision-normalized
+    // HooperGPT detector: nil when app/Models/HooperDetector.mlpackage was not built in.
+    @State private var hooper = HooperVision.load()
+    @State private var follow = AutoFollow()
+    @State private var autoTarget: AutoFollow.Target?
+    @State private var balls: [CGRect] = []
+    @State private var hoops: [CGRect] = []
+    @State private var inferMs: Double?
+    @AppStorage("autoFollow") private var autoFollow = true
     // Remembered between launches: the laptop does not move between court tests.
     @AppStorage("bridgeHost") private var bridgeHost = "192.168.1.10"
     @State private var showSettings = false
@@ -67,6 +76,7 @@ struct ContentView: View {
                 }
 
             PlayerRings(players: players, locked: subjectBox).allowsHitTesting(false)
+            DetectionMarks(balls: balls, hoops: hoops).allowsHitTesting(false)
 
             if let box = subjectBox {
                 TargetBrackets(box: box).allowsHitTesting(false)
@@ -103,7 +113,7 @@ struct ContentView: View {
         .overlay {
             if showGuide {
                 SetupGuide(rigLinked: pan.connected,
-                           targetSet: tracker.isTracking,
+                           targetSet: tracker.isTracking || autoTarget != nil,
                            recording: camera.isRecording) {
                     showGuide = false
                     didOnboard = true
@@ -111,12 +121,23 @@ struct ContentView: View {
             }
         }
         .onAppear {
+            let hooper = hooper   // the detector runs on the vision queue; no view state read there
             camera.onFrame = { pixelBuffer in
                 let box = tracker.track(in: pixelBuffer)   // Vision work stays off-main
-                let detected = tracker.frameIndex % 3 == 0 ? tracker.humans(in: pixelBuffer) : nil
+                let found = hooper?.detect(in: pixelBuffer)
+                let ms = hooper?.lastMillis
+                // Without the trained detector, Vision's generic person boxes still feed the rings.
+                let detected = found == nil && tracker.frameIndex % 3 == 0 ? tracker.humans(in: pixelBuffer) : nil
                 DispatchQueue.main.async {
-                    if let detected { players = detected }
-                    handleFrame(box: box)
+                    if let found {
+                        players = found.filter { $0.cls == .player }.map(\.box)
+                        balls = found.filter { $0.cls == .ball }.map(\.box)
+                        hoops = found.filter { $0.cls == .hoop }.map(\.box)
+                        inferMs = ms
+                    } else if let detected {
+                        players = detected
+                    }
+                    handleFrame(box: box, detections: found)
                 }
             }
             camera.start()
@@ -127,16 +148,30 @@ struct ContentView: View {
 
     // MARK: per-frame state (main thread)
 
-    private func handleFrame(box: CGRect?) {
+    private func handleFrame(box: CGRect?, detections: [Detection]?) {
         frameCount += 1
+        // Auto-follow steers only while nobody has a target locked; a tap still wins.
+        let auto = autoFollow && box == nil && !tracker.isTracking && detections != nil
+        autoTarget = auto ? follow.update(detections ?? [], at: CACurrentMediaTime()) : nil
         if recordingStarted != nil {
             recFrames += 1
-            if box != nil { recTargetFrames += 1 }
+            if box != nil || autoTarget != nil { recTargetFrames += 1 }
             if let bpm = heart.bpm {
                 recHRRange = recHRRange.map { min($0.lowerBound, bpm)...max($0.upperBound, bpm) } ?? bpm...bpm
             }
             let swept = min(recSwept.lowerBound, pan.angle)...max(recSwept.upperBound, pan.angle)
             if swept != recSwept { recSwept = swept }
+        }
+        if auto {
+            // A lost lock hands over to auto-follow instead of reseeding blind.
+            subjectBox = nil
+            reacquireBox = nil
+            if let target = autoTarget {
+                pan.update(centerX: target.x)
+                let swept = min(sweptRange.lowerBound, pan.angle)...max(sweptRange.upperBound, pan.angle)
+                if swept != sweptRange { sweptRange = swept }
+            }
+            return
         }
         guard let box = box else {
             if subjectBox != nil {   // just lost the target
@@ -187,6 +222,13 @@ struct ContentView: View {
                   detail: heart.bpm.map { "\($0)" } ?? (heart.scanning ? "HR…" : nil)) {
                 if heart.isActive { heart.stop() } else { heart.startScan() }
             }
+            if hooper != nil {
+                tally("AUTO", on: autoFollow && autoTarget != nil, color: .pla, detail: autoLabel) {
+                    autoFollow.toggle()
+                    follow = AutoFollow()
+                    autoTarget = nil
+                }
+            }
             if tracker.isTracking {
                 Button {
                     tracker.clear()
@@ -215,6 +257,20 @@ struct ContentView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
         .background(.black.opacity(0.55))
+    }
+
+    /// What auto-follow is on, and the detector's time per frame.
+    private var autoLabel: String {
+        guard autoFollow else { return "AUTO OFF" }
+        let what: String
+        switch autoTarget?.source {
+        case .ball: what = "BALL"
+        case .predicted: what = "BALL~"
+        case .handler: what = "HANDLER"
+        case .players: what = "PLAY"
+        case nil: what = "AUTO"
+        }
+        return inferMs.map { "\(what) \(Int($0))ms" } ?? what
     }
 
     private func tally(_ label: String, on: Bool, color: Color,
@@ -564,6 +620,31 @@ struct PlayerRings: View {
             }
         }
         .animation(.linear(duration: 0.12), value: players)
+    }
+}
+
+// MARK: - HooperGPT detections: the ball (orange ring) and the hoops (dashed outline)
+
+struct DetectionMarks: View {
+    let balls: [CGRect]   // Vision-normalized, origin bottom-left
+    let hoops: [CGRect]
+
+    var body: some View {
+        GeometryReader { geo in
+            ForEach(Array(hoops.enumerated()), id: \.offset) { _, box in
+                Rectangle()
+                    .stroke(Color.white.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                    .frame(width: box.width * geo.size.width, height: box.height * geo.size.height)
+                    .position(x: box.midX * geo.size.width, y: (1 - box.midY) * geo.size.height)
+            }
+            ForEach(Array(balls.enumerated()), id: \.offset) { _, box in
+                let side = max(box.width * geo.size.width, box.height * geo.size.height, 14)
+                Circle()
+                    .stroke(Color.pla, lineWidth: 2)
+                    .frame(width: side, height: side)
+                    .position(x: box.midX * geo.size.width, y: (1 - box.midY) * geo.size.height)
+            }
+        }
     }
 }
 

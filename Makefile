@@ -33,7 +33,7 @@ monitor:
 #   make spark-smoke                       one-epoch smoke run (any device)
 #   make spark-train CONFIG=s_1280         train one config (inside the container, MLPY=python)
 #   make spark-eval WEIGHTS=... CLIP=...    ball report on a clip
-#   make spark-export WEIGHTS=...          Core ML export (Mac only)
+#   make app-model WEIGHTS=...             Core ML model + thresholds into the iOS app (Mac only)
 # On the Spark host (wraps ml/spark/spark_run.sh: followcam-train image, 48 GB cap):
 #   make spark-run-data [SOURCES=...]      spark-data inside the container
 #   make spark-run-smoke                   smoke run inside the container
@@ -46,7 +46,7 @@ WEIGHTS ?= models/followcam_s_1280.pt
 HOLDOUT ?=
 SOURCES ?=
 
-.PHONY: spark-test spark-data spark-smoke spark-train spark-eval spark-export \
+.PHONY: spark-test spark-data spark-smoke spark-train spark-eval spark-export app-model \
         spark-run-data spark-run-smoke spark-run-train
 
 spark-test:
@@ -65,8 +65,12 @@ spark-train:
 spark-eval:
 	$(MLPY) -m ml.spark.eval_ball --weights $(WEIGHTS) --clip $(CLIP) --device $(DEVICE)
 
-spark-export:
-	$(MLPY) -m ml.spark.export_coreml --weights $(WEIGHTS)
+# coremltools is tested against torch 2.7, so the export runs in its own pinned Python 3.12 env.
+APP_EXPORT_PY = uv run --no-project --python 3.12 --with "ultralytics==8.4.183" --with "coremltools==9.0" \
+	--with "torch==2.7.0" --with "torchvision==0.22.0" --with "numpy<2.3" --with pyyaml python
+
+spark-export app-model:
+	$(APP_EXPORT_PY) -m ml.spark.export_coreml --weights $(WEIGHTS)
 
 spark-run-data:
 	ml/spark/spark_run.sh bash -c 'python -m ml.spark.fetch_public $(if $(SOURCES),--only $(SOURCES)) && python -m ml.spark.merge_dataset --holdout $(HOLDOUT)'

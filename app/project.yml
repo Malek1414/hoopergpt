@@ -19,7 +19,21 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-  # Pure logic only: the pan control law and the heart-rate packet parser.
+        # The detector build phase reads app/Models, which the sandbox would block.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postCompileScripts:
+      # The HooperGPT detector is gitignored like the other weights (`make app-model` writes it).
+      # Compile it into the app when it is there; without it the app keeps tap-to-track.
+      - name: Compile HooperGPT detector
+        basedOnDependencyAnalysis: false
+        script: |
+          M="$SRCROOT/Models/HooperDetector.mlpackage"
+          if [ -d "$M" ]; then
+            xcrun coremlcompiler compile "$M" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
+          else
+            echo "warning: app/Models/HooperDetector.mlpackage missing (make app-model); building with tap-to-track only"
+          fi
+  # Pure logic only: the pan control law, the heart-rate packet parser, detector decoding, auto-follow.
   # Runs on a simulator; nothing in here needs a camera, a strap or a rig.
   FollowCamTests:
     type: bundle.unit-test
