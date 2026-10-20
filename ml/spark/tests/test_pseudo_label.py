@@ -29,3 +29,33 @@ def test_keep_frame_keeps_every_ball_frame_and_thins_the_rest():
     kept = sum(keep_frame(n, has_ball=False, every=3) for n in names)
     assert 70 < kept < 130  # about a third, and the same third on every run
     assert kept == sum(keep_frame(n, has_ball=False, every=3) for n in names)
+
+
+def test_main_streams_each_split_from_its_folder(tmp_path, monkeypatch):
+    # A Python list makes ultralytics decode every image up front (autocast_list): with 11k
+    # frames that blew the container's 48 GB cap and killed the first round-2 run.
+    import sys
+    import types
+
+    from ml.spark import pseudo_label
+    from ml.spark.classes import load_classes
+
+    sources = []
+
+    class FakeYOLO:
+        def __init__(self, path):
+            self.names = load_classes()
+
+        def predict(self, source, **kw):
+            sources.append(source)
+            assert kw["stream"] is True
+            return iter(())
+
+    monkeypatch.setitem(sys.modules, "ultralytics", types.SimpleNamespace(YOLO=FakeYOLO))
+    src = tmp_path / "src"
+    for split in ("train", "val"):
+        (src / "images" / split).mkdir(parents=True)
+        (src / "images" / split / "v_00001.jpg").write_bytes(b"")
+    monkeypatch.setattr(sys, "argv", ["pl", "--weights", "w.pt", "--src", str(src), "--out", str(tmp_path / "out")])
+    pseudo_label.main()
+    assert sources == [str(src / "images" / "train"), str(src / "images" / "val")]

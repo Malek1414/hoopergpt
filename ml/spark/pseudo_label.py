@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 from ml.spark.classes import load_classes
-from ml.spark.fetch_public import IMG_EXT, REPO
+from ml.spark.fetch_public import REPO
 
 BALL = 1
 # Referee is stricter: it is the class round 1 is meant to clean up.
@@ -90,8 +90,8 @@ def main() -> None:
     for split in ("train", "val"):
         (a.out / "images" / split).mkdir(parents=True)
         (a.out / "labels" / split).mkdir(parents=True)
-        imgs = sorted(p for p in (a.src / "images" / split).iterdir() if p.suffix.lower() in IMG_EXT)
-        for r in model.predict([str(p) for p in imgs], imgsz=a.imgsz, conf=min(CONF.values()),
+        # A folder, not a list of paths: ultralytics decodes a whole list into memory up front.
+        for r in model.predict(str(a.src / "images" / split), imgsz=a.imgsz, conf=min(CONF.values()),
                                agnostic_nms=True, device=a.device, stream=True, verbose=False, batch=16):
             img = Path(r.path)
             seen += 1
