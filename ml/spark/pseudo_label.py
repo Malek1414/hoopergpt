@@ -63,6 +63,13 @@ def merge_labels(preds, auto, conf=CONF, same_iou=0.3):
     return out
 
 
+BALL_CANDIDATE = 0.15  # round 3: any ball this likely means the frame cannot be shown without its ball
+
+
+def has_ball_candidate(preds, auto, min_conf: float = BALL_CANDIDATE) -> bool:
+    return any(c == BALL for c, *_ in auto) or any(c == BALL and p >= min_conf for c, p, *_ in preds)
+
+
 def keep_frame(name: str, has_ball: bool, every: int = 3) -> bool:
     """Every ball frame, and a fixed 1-in-`every` of the rest (stable across runs)."""
     return has_ball or int(hashlib.md5(name.encode()).hexdigest(), 16) % every == 0
@@ -90,6 +97,8 @@ def main() -> None:
     ap.add_argument("--every", type=int, default=3, help="keep 1 in N frames that have no ball")
     ap.add_argument("--imgsz", type=int, default=1280)
     ap.add_argument("--device", default="0")
+    ap.add_argument("--clean-ball", action="store_true",
+                    help="round 3: drop every frame with a ball candidate, so all ball labels come from people")
     a = ap.parse_args()
 
     from ultralytics import YOLO
@@ -104,13 +113,16 @@ def main() -> None:
         (a.out / "images" / split).mkdir(parents=True)
         (a.out / "labels" / split).mkdir(parents=True)
         # A folder, not a list of paths: ultralytics decodes a whole list into memory up front.
-        for r in model.predict(str(a.src / "images" / split), imgsz=a.imgsz, conf=CONFIRM,
+        for r in model.predict(str(a.src / "images" / split), imgsz=a.imgsz, conf=min(CONFIRM, BALL_CANDIDATE),
                                agnostic_nms=True, device=a.device, stream=True, verbose=False, batch=16):
             img = Path(r.path)
             seen += 1
             preds = [(int(c), float(p), *map(float, xywh))
                      for c, p, xywh in zip(r.boxes.cls, r.boxes.conf, r.boxes.xywhn)]
-            rows = merge_labels(preds, _read_auto(a.src / "labels" / split / (img.stem + ".txt")))
+            auto = _read_auto(a.src / "labels" / split / (img.stem + ".txt"))
+            if a.clean_ball and has_ball_candidate(preds, auto):
+                continue
+            rows = merge_labels(preds, auto)
             if not keep_frame(img.name, any(c == BALL for c, *_ in rows), a.every):
                 continue
             kept += 1
@@ -122,6 +134,7 @@ def main() -> None:
     (a.out / "data.yaml").write_text(yaml.safe_dump(
         {"train": "images/train", "val": "images/val", "names": classes}, sort_keys=False))
     summary = {"weights": str(a.weights), "frames_seen": seen, "frames_kept": kept, "every": a.every,
+               "clean_ball": a.clean_ball,
                "conf": CONF, "counts": counts, "seconds": round(time.time() - t0, 1)}
     (a.out / "label_summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary))

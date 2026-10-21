@@ -75,3 +75,14 @@ def test_main_streams_each_split_from_its_folder(tmp_path, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["pl", "--weights", "w.pt", "--src", str(src), "--out", str(tmp_path / "out")])
     pseudo_label.main()
     assert sources == [str(src / "images" / "train"), str(src / "images" / "val")]
+
+
+def test_clean_ball_mode_drops_any_frame_where_a_ball_might_be():
+    # Round 3: every ball label comes from a person. A YouTube frame with any ball candidate (an
+    # auto-labelled ball, or round 2 at a low 0.15) is dropped, since keeping it without its ball
+    # would teach "ball = background".
+    from ml.spark.pseudo_label import has_ball_candidate
+    assert has_ball_candidate([], [(BALL, 0.5, 0.5, 0.02, 0.02)])
+    assert has_ball_candidate([(BALL, 0.2, 0.5, 0.5, 0.02, 0.02)], [])
+    assert not has_ball_candidate([(BALL, 0.1, 0.5, 0.5, 0.02, 0.02), (0, 0.9, 0.2, 0.5, 0.1, 0.3)],
+                                  [(0, 0.2, 0.5, 0.1, 0.3), (HOOP, 0.8, 0.3, 0.05, 0.08)])
