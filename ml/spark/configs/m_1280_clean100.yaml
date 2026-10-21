@@ -1,0 +1,15 @@
+# Round 4: round 3's clean data for 100 epochs, like round 1 (does training length explain round 1's ball lead?).
+# Round 3: every ball label from a person (Roboflow sets); YouTube frames only where no ball shows
+# (pseudo_label.py --clean-ball); no bootstrap set. Fresh from COCO weights, not from round 2.
+# YOLO26 (Jan 2026): small-target-aware label assignment, which is for the ball.
+# YOLO27 was announced but is not downloadable yet (2026-10-20); swap it in when it ships.
+model: yolo26m.pt
+imgsz: 1280
+epochs: 100         # as round 1; round 3 stopped at 50 (5.6 h)
+batch: 8            # pinned conservative, see s_1280.yaml
+patience: 30
+optimizer: AdamW
+cos_lr: true
+scale: 0.5
+copy_paste: 0.3
+close_mosaic: 10
