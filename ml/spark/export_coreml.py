@@ -65,6 +65,10 @@ def main() -> None:
     ap.add_argument("--width", type=int, default=736)
     ap.add_argument("--height", type=int, default=1280)
     ap.add_argument("--device", default="mps")
+    ap.add_argument("--name", default=MODEL_NAME, help="mlpackage name, e.g. HooperDetectorLandscape")
+    ap.add_argument("--keep-config", action="store_true",
+                    help="second export of the same weights (e.g. landscape): skip the test run and leave "
+                         "DetectorConfig.swift and export.json alone")
     a = ap.parse_args()
 
     import yaml
@@ -75,6 +79,15 @@ def main() -> None:
     names = load_classes()
     model = YOLO(str(a.weights))
     assert {int(k): v for k, v in model.names.items()} == names, (model.names, names)
+
+    if a.keep_config:
+        exported = Path(model.export(format="coreml", imgsz=(a.height, a.width), half=True, nms=False))
+        dest = APP / "Models" / f"{a.name}.mlpackage"
+        if dest.exists():
+            shutil.rmtree(dest)
+        shutil.move(str(exported), dest)
+        print(json.dumps({"weights": str(a.weights), "model": str(dest), "width": a.width, "height": a.height}))
+        return
 
     data = a.test / "data.yaml"
     data.write_text(yaml.safe_dump({"path": str(a.test.resolve()), "train": "images", "val": "images",
@@ -89,7 +102,7 @@ def main() -> None:
                        f"mAP50 {box.ap50[i]:.3f}, threshold {thresholds[names[int(c)]]:.2f}")
 
     exported = Path(model.export(format="coreml", imgsz=(a.height, a.width), half=True, nms=False))
-    dest = APP / "Models" / f"{MODEL_NAME}.mlpackage"
+    dest = APP / "Models" / f"{a.name}.mlpackage"
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
         shutil.rmtree(dest)

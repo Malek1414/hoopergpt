@@ -33,6 +33,11 @@ final class CameraManager: NSObject, ObservableObject,
     @Published var isRecording = false
     @Published var saveState: SaveState = .idle
     @Published var hasAudio = false
+    /// Every frame of a video file playing in place of the camera (`startFile`), so the screen can
+    /// show all of them; with the camera the preview layer does that.
+    var onDisplay: ((CMSampleBuffer) -> Void)?
+    private var fileSource: VideoFileSource?
+
     /// Zoom lives in its own small object so a pinch re-renders the zoom buttons, not the screen.
     let zoomState = ZoomState()
     private var device: AVCaptureDevice?
@@ -115,7 +120,21 @@ final class CameraManager: NSObject, ObservableObject,
     }
 
     func stop() {
+        fileSource?.stop()
+        fileSource = nil
         queue.async { if self.session.isRunning { self.session.stopRunning() } }
+    }
+
+    /// Plays a video file through the same pipeline as the camera: detector, boxes, stats, stream.
+    func startFile(_ url: URL) {
+        let source = VideoFileSource(url: url, queue: queue)
+        source.onSample = { [weak self] sample in
+            self?.onSample?(sample, true)
+            self?.onDisplay?(sample)
+            self?.handleVideo(sample)
+        }
+        fileSource = source
+        source.start()
     }
 
     /// Convert a tap in preview-layer coordinates to a normalized ROI for Vision.
@@ -281,6 +300,11 @@ final class CameraManager: NSObject, ObservableObject,
             return
         }
 
+        handleVideo(sampleBuffer)
+    }
+
+    /// On `queue`: one video frame into the recording and, if Vision is idle, to `onFrame`.
+    private func handleVideo(_ sampleBuffer: CMSampleBuffer) {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
 
         if let writer, writer.status == .writing, let videoInput {

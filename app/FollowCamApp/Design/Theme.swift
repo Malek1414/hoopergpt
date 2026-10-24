@@ -68,6 +68,7 @@ struct ShutterButton: View {
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)
+        .accessibilityLabel(isRecording ? "Stop recording" : "Record")
         .sensoryFeedback(.impact(weight: .heavy), trigger: isRecording)
     }
 }

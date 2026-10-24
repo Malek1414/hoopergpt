@@ -48,12 +48,13 @@ targets:
       - name: Compile HooperGPT detector
         basedOnDependencyAnalysis: false
         script: |
-          M="$SRCROOT/Models/HooperDetector.mlpackage"
-          if [ -d "$M" ]; then
-            xcrun coremlcompiler compile "$M" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
-          else
+          # Portrait (HooperDetector) and, when exported, landscape (HooperDetectorLandscape).
+          if [ ! -d "$SRCROOT/Models/HooperDetector.mlpackage" ]; then
             echo "warning: app/Models/HooperDetector.mlpackage missing (make app-model); building with tap-to-track only"
           fi
+          for M in "$SRCROOT"/Models/*.mlpackage; do
+            [ -d "$M" ] && xcrun coremlcompiler compile "$M" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"
+          done
   # Pure logic only: the pan control law, the heart-rate packet parser, detector decoding, auto-follow.
   # Runs on a simulator; nothing in here needs a camera, a strap or a rig.
   FollowCamTests:
@@ -67,14 +68,26 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  # Presses every control and taps at random; the app must stay up (simulator, no camera).
+  FollowCamUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [FollowCamUITests]
+    dependencies:
+      - target: FollowCam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   FollowCam:
     build:
       targets:
         FollowCam: all
         FollowCamTests: [test]
+        FollowCamUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
-      targets: [FollowCamTests]
+      targets: [FollowCamTests, FollowCamUITests]

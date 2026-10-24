@@ -8,9 +8,12 @@ import SwiftUI
 
 struct ContentView: View {
     let onHome: () -> Void
+    /// A clip playing in place of the camera ("Analyze a video", or a stand-in second camera).
+    let videoURL: URL?
 
-    init(initialMode: CaptureMode = .record, onHome: @escaping () -> Void = {}) {
+    init(initialMode: CaptureMode = .record, videoURL: URL? = nil, onHome: @escaping () -> Void = {}) {
         self.onHome = onHome
+        self.videoURL = videoURL
         _mode = State(initialValue: initialMode)
     }
 
@@ -97,7 +100,7 @@ struct ContentView: View {
                 Group {
                     // Live picture at full frame rate by default; "exact frames" shows the analysed
                     // frames, so boxes sit exactly on the picture they were found in.
-                    if hooper != nil && exactFrames {
+                    if videoURL != nil || (hooper != nil && exactFrames) {
                         SyncedPreview(handle: display)
                     } else {
                         CameraPreview(layer: camera.previewLayer)
@@ -186,6 +189,8 @@ struct ContentView: View {
             let hooper = hooper   // the detector runs on the vision queue; no view state read there
             let share = share
             let live = live
+            let display = display
+            let fileMode = videoURL != nil
             // Raw frames and sound go to the stream before anything is drawn: viewers get the clean
             // picture, plus the score bug only when it is switched on.
             camera.onSample = { sample, isVideo in
@@ -213,7 +218,7 @@ struct ContentView: View {
                     DispatchQueue.main.async {
                         if fs.frameSize != size { fs.frameSize = size; model.frameSize = size }
                         if pts - fs.lastInferPublish > 1 { fs.lastInferPublish = pts; Self.perf(ms, pts) }
-                        display.show(pixelBuffer, pts: pts)   // same run-loop turn as the boxes below
+                        if !fileMode { display.show(pixelBuffer, pts: pts) }   // same run-loop turn as the boxes below
                         if let thumb { multicam.sendThumbnail(thumb) }
                         handleDetections(found, at: pts)
                     }
@@ -231,7 +236,17 @@ struct ContentView: View {
             multicam.deviceName = UIDevice.current.model
             multicam.onRecord = { _, _ in if !camera.isRecording { startRecordingLocal() } }
             multicam.onStop = { if camera.isRecording { stopRecordingLocal() } }
-            camera.start()
+            if let videoURL {
+                // Every frame of the clip is shown; boxes come from the detector as with the camera.
+                camera.onDisplay = { sample in
+                    guard let pb = CMSampleBufferGetImageBuffer(sample) else { return }
+                    let pts = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sample))
+                    DispatchQueue.main.async { display.show(pb, pts: pts) }
+                }
+                camera.startFile(videoURL)
+            } else {
+                camera.start()
+            }
             level.start()
         }
         .onDisappear {
@@ -531,6 +546,7 @@ struct ContentView: View {
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel("Home")
                 .disabled(camera.isRecording || isLive)
                 .opacity(camera.isRecording || isLive ? 0.4 : 1)
                 RigPill(pan: pan) { rigTapped() }
@@ -560,6 +576,12 @@ struct ContentView: View {
                 if lockedID != nil || tracker.isTracking {
                     GlassPill(label: "LOCK", on: true, color: Theme.accent, value: "✕ Lock") { clearLock() }
                 }
+                if videoURL != nil {
+                    Label("Video", systemImage: "film")
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .glassEffect(.regular.tint(Theme.accent.opacity(0.35)), in: .capsule)
+                }
                 Spacer(minLength: 0)
                 LiveBadge(state: live.state, fps: live.fps)
                 if let started = recordingStarted {
@@ -576,6 +598,7 @@ struct ContentView: View {
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
+                .accessibilityLabel("Settings")
             }
         }
         .padding(.horizontal, 16)

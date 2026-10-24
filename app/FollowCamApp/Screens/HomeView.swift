@@ -1,16 +1,22 @@
 import AVFoundation
+import PhotosUI
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// First launch: onboarding. After that: home with the recording options, then the camera.
 struct RootView: View {
     @AppStorage("didOnboardV2") private var didOnboard = false
     @AppStorage("preferredMode") private var preferredMode = CaptureMode.record.rawValue
     @State private var cameraMode: CaptureMode?
+    @State private var videoURL: URL?
 
     var body: some View {
         Group {
             if let mode = cameraMode {
-                ContentView(initialMode: mode) { cameraMode = nil }
+                ContentView(initialMode: mode, videoURL: videoURL) {
+                    cameraMode = nil
+                    videoURL = nil
+                }
                     .transition(.opacity)
             } else if !didOnboard {
                 OnboardingView { mode in
@@ -20,12 +26,20 @@ struct RootView: View {
                 }
                 .transition(.opacity)
             } else {
-                HomeView { cameraMode = $0 }
+                HomeView(open: { cameraMode = $0 }, analyze: { url in
+                    videoURL = url
+                    cameraMode = .record
+                })
                     .transition(.opacity)
             }
         }
         .onAppear {
             // `-openCamera record|multicam|live` (launch argument) opens the camera directly: screenshots, demos.
+            // `-videoSource /path/clip.mp4` plays a clip as the camera (simulator as a second camera).
+            if let path = UserDefaults.standard.string(forKey: "videoSource") {
+                videoURL = URL(fileURLWithPath: path)
+                cameraMode = .record
+            }
             if let raw = UserDefaults.standard.string(forKey: "openCamera"), let m = CaptureMode(rawValue: raw.uppercased()) ?? (raw == "multicam" ? .multicam : nil) {
                 cameraMode = m
             }
@@ -69,6 +83,9 @@ private struct CourtLines: Shape {
 
 struct HomeView: View {
     let open: (CaptureMode) -> Void
+    let analyze: (URL) -> Void
+    @State private var pick: PhotosPickerItem?
+    @State private var loadingVideo = false
 
     var body: some View {
         ZStack {
@@ -104,6 +121,40 @@ struct HomeView: View {
                         }
                         .buttonStyle(.plain)
                         .glassEffect(.regular.tint(Theme.rec.opacity(0.35)).interactive(), in: .rect(cornerRadius: 24))
+                    }
+
+                    PhotosPicker(selection: $pick, matching: .videos) {
+                        HStack(spacing: 14) {
+                            Image(systemName: loadingVideo ? "hourglass" : "film.stack")
+                                .font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.accent)
+                                .frame(width: 44, height: 44)
+                                .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(loadingVideo ? "Preparing the video…" : "Analyze a video")
+                                    .font(.system(size: 17, weight: .bold, design: .rounded)).foregroundStyle(.white)
+                                Text("Any game clip from Photos: boxes, jersey numbers, score.")
+                                    .font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.muted)
+                            }
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right").foregroundStyle(Theme.muted)
+                        }
+                        .padding(16)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 22))
+                    .disabled(loadingVideo)
+                    .onChange(of: pick) { _, item in
+                        guard let item else { return }
+                        loadingVideo = true
+                        Task {
+                            let movie = try? await item.loadTransferable(type: PickedMovie.self)
+                            await MainActor.run {
+                                loadingVideo = false
+                                pick = nil
+                                if let movie { analyze(movie.url) }
+                            }
+                        }
                     }
 
                     HStack(spacing: 12) {
@@ -154,5 +205,19 @@ private struct OptionCard: View {
         .frame(maxWidth: .infinity, minHeight: big ? 190 : 170, alignment: .leading)
         .padding(big ? 22 : 18)
         .contentShape(Rectangle())
+    }
+}
+
+/// A video picked from Photos, copied to a temporary file the reader can open.
+struct PickedMovie: Transferable {
+    let url: URL
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(contentType: .movie) { SentTransferredFile($0.url) } importing: { received in
+            let ext = received.file.pathExtension.isEmpty ? "mov" : received.file.pathExtension
+            let dst = FileManager.default.temporaryDirectory.appendingPathComponent("analyze-\(UUID().uuidString).\(ext)")
+            try FileManager.default.copyItem(at: received.file, to: dst)
+            return PickedMovie(url: dst)
+        }
     }
 }

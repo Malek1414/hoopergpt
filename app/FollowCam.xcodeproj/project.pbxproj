@@ -28,6 +28,7 @@
 		423D75399EC71F7A6B40EE0F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432E4E8923F9DF063CB49FBF /* Theme.swift */; };
 		4AE28DC32ECBB84519DC77CA /* HeartRateParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */; };
 		4E0C833F38413C399E570CFE /* JerseyReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF65B4A18C7616706923F03 /* JerseyReader.swift */; };
+		50265DD42982E7C295BADDF8 /* ButtonStressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5F3DB068C17C1E180F0457 /* ButtonStressTests.swift */; };
 		512277A2D81496CAB80FC2E0 /* MultiCamPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96127C49B52831EBF03595B7 /* MultiCamPanel.swift */; };
 		5676242A25CC402448A012F8 /* ModelCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA7AE5F5AAE34D8F582604A /* ModelCard.swift */; };
 		57684433338C1075DF2B9FBF /* DetectorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D10B10D8970F939747441E3 /* DetectorConfig.swift */; };
@@ -58,6 +59,7 @@
 		CD5261AC194487A829670331 /* AutoFollowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AD75F01AA9F7D33CB4541B /* AutoFollowTests.swift */; };
 		D011C47014ABC069FB8EB637 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91DEBE131F8B525DE0109C8 /* ContentView.swift */; };
 		D2DF8763AC8A9068AC292CC0 /* FollowCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53DC5E9CC455A8436818171 /* FollowCamApp.swift */; };
+		D475EB8298FE5CF32EDCA576 /* VideoFileSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6C3388EABBE7639F1AD783 /* VideoFileSource.swift */; };
 		E288B2F5F8C1FA5CCFD121E8 /* FrameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F234778ADAC30C6BBB4A99 /* FrameState.swift */; };
 		E4E7F4487A32BD1B25FBAD2A /* GameFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59DF935C0D2A1D023BAB77F6 /* GameFrame.swift */; };
 		E6C5EA4159D0CECC69E50C97 /* SyncedPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFE0D6ADD4EB76A7473AEE66 /* SyncedPreview.swift */; };
@@ -70,6 +72,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		229BFACF72D8F00CF761F580 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 15A740EF5E1E367C8B73AE0E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A25D4D605BD4943B96C90C09;
+			remoteInfo = FollowCam;
+		};
 		CF840B93B4B616640BA1C846 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 15A740EF5E1E367C8B73AE0E /* Project object */;
@@ -84,6 +93,7 @@
 		053350928D7942AF993E6111 /* TrackBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackBook.swift; sourceTree = "<group>"; };
 		0563E490BA6CDBEA0135CF56 /* PanControlLawTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanControlLawTests.swift; sourceTree = "<group>"; };
 		0D5A440439EEFDB31EE2BB15 /* GameStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStatsTests.swift; sourceTree = "<group>"; };
+		0D5F3DB068C17C1E180F0457 /* ButtonStressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonStressTests.swift; sourceTree = "<group>"; };
 		0D846CF5453A8179D52AD587 /* SubjectTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTracker.swift; sourceTree = "<group>"; };
 		181E63E6764A4B1514039001 /* Detection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Detection.swift; sourceTree = "<group>"; };
 		1A9109E8C55C4C965BD7FED2 /* JerseyVotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JerseyVotes.swift; sourceTree = "<group>"; };
@@ -128,6 +138,8 @@
 		B23D642182E76C11BEDEE6D4 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		B303E3685BC68426BAABC422 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
 		B552ED6405FD0B1845156AF8 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		BE6C3388EABBE7639F1AD783 /* VideoFileSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFileSource.swift; sourceTree = "<group>"; };
+		C2CFE7A2FF95409AB11DDFEF /* FollowCamUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FollowCamUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA5979441D24C8CE57DCD736 /* PanController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanController.swift; sourceTree = "<group>"; };
 		D1D8743C2FCFBCBCC1B3AF91 /* TrackBookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackBookTests.swift; sourceTree = "<group>"; };
 		D6C00B0A23CE3C21E3777F8D /* ViewMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMapping.swift; sourceTree = "<group>"; };
@@ -172,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				A06A9C1BB527FCEF531BA921 /* CameraManager.swift */,
+				BE6C3388EABBE7639F1AD783 /* VideoFileSource.swift */,
 			);
 			path = Capture;
 			sourceTree = "<group>";
@@ -181,6 +194,7 @@
 			children = (
 				ED27DB56697DF2DCFAE1D0E2 /* FollowCam.app */,
 				1D8CA07A19A2A49C4C6D605F /* FollowCamTests.xctest */,
+				C2CFE7A2FF95409AB11DDFEF /* FollowCamUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -219,6 +233,14 @@
 				65B789895196F8DE749E3374 /* TrackOverlay.swift */,
 			);
 			path = Viewfinder;
+			sourceTree = "<group>";
+		};
+		909E37AE584BA86863CCCB94 /* FollowCamUITests */ = {
+			isa = PBXGroup;
+			children = (
+				0D5F3DB068C17C1E180F0457 /* ButtonStressTests.swift */,
+			);
+			path = FollowCamUITests;
 			sourceTree = "<group>";
 		};
 		9596D8D7ADE21585C30352FD /* FollowCamTests */ = {
@@ -290,6 +312,7 @@
 			children = (
 				C96C61BDA689E040CDE67790 /* FollowCamApp */,
 				9596D8D7ADE21585C30352FD /* FollowCamTests */,
+				909E37AE584BA86863CCCB94 /* FollowCamUITests */,
 				472FB90AA50E3EB22D1AE930 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -348,6 +371,24 @@
 			productReference = 1D8CA07A19A2A49C4C6D605F /* FollowCamTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		999F0B22830F046DA65D3C4B /* FollowCamUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BD3853D4A49D182F6CC3675 /* Build configuration list for PBXNativeTarget "FollowCamUITests" */;
+			buildPhases = (
+				DBF8846C77EFB0686555D687 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				705DDEB04BDDC3021248C8E8 /* PBXTargetDependency */,
+			);
+			name = FollowCamUITests;
+			packageProductDependencies = (
+			);
+			productName = FollowCamUITests;
+			productReference = C2CFE7A2FF95409AB11DDFEF /* FollowCamUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		A25D4D605BD4943B96C90C09 /* FollowCam */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A56AC09E36F42078403D4934 /* Build configuration list for PBXNativeTarget "FollowCam" */;
@@ -380,6 +421,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					999F0B22830F046DA65D3C4B = {
+						TestTargetID = A25D4D605BD4943B96C90C09;
+					};
 					A25D4D605BD4943B96C90C09 = {
 						DevelopmentTeam = AHU398M2XY;
 						ProvisioningStyle = Automatic;
@@ -406,6 +450,7 @@
 			targets = (
 				A25D4D605BD4943B96C90C09 /* FollowCam */,
 				3CACA9EDDCC6FE3A5DA86E9C /* FollowCamTests */,
+				999F0B22830F046DA65D3C4B /* FollowCamUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -447,7 +492,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "M=\"$SRCROOT/Models/HooperDetector.mlpackage\"\nif [ -d \"$M\" ]; then\n  xcrun coremlcompiler compile \"$M\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\nelse\n  echo \"warning: app/Models/HooperDetector.mlpackage missing (make app-model); building with tap-to-track only\"\nfi\n";
+			shellScript = "# Portrait (HooperDetector) and, when exported, landscape (HooperDetectorLandscape).\nif [ ! -d \"$SRCROOT/Models/HooperDetector.mlpackage\" ]; then\n  echo \"warning: app/Models/HooperDetector.mlpackage missing (make app-model); building with tap-to-track only\"\nfi\nfor M in \"$SRCROOT\"/Models/*.mlpackage; do\n  [ -d \"$M\" ] && xcrun coremlcompiler compile \"$M\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\"\ndone\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -493,8 +538,17 @@
 				9D8BE3D5773D33CE128447C1 /* Track.swift in Sources */,
 				6ED46124A163EF51A9D251A0 /* TrackBook.swift in Sources */,
 				00F7952B2EE4F3A159B1468B /* TrackOverlay.swift in Sources */,
+				D475EB8298FE5CF32EDCA576 /* VideoFileSource.swift in Sources */,
 				87077EB87DF2F21FCADEBDE8 /* ViewMapping.swift in Sources */,
 				1DB7D87B8860E1D5EF6C07AE /* WhoopSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBF8846C77EFB0686555D687 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50265DD42982E7C295BADDF8 /* ButtonStressTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -528,6 +582,11 @@
 			isa = PBXTargetDependency;
 			target = A25D4D605BD4943B96C90C09 /* FollowCam */;
 			targetProxy = CF840B93B4B616640BA1C846 /* PBXContainerItemProxy */;
+		};
+		705DDEB04BDDC3021248C8E8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A25D4D605BD4943B96C90C09 /* FollowCam */;
+			targetProxy = 229BFACF72D8F00CF761F580 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -593,6 +652,24 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
+		};
+		475CAD28615E7E81CF4611B7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.followcam.FollowCamUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FollowCam;
+			};
+			name = Release;
 		};
 		4F00C7D0FE46D4466E456F18 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -677,6 +754,24 @@
 			};
 			name = Release;
 		};
+		8D8C45805892AB1A14CA294D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.followcam.FollowCamUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FollowCam;
+			};
+			name = Debug;
+		};
 		8E92CA69A91DB027C3A41E29 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -749,6 +844,15 @@
 			buildConfigurations = (
 				23CC51B9D5420D6A07B625F1 /* Debug */,
 				4F00C7D0FE46D4466E456F18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5BD3853D4A49D182F6CC3675 /* Build configuration list for PBXNativeTarget "FollowCamUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D8C45805892AB1A14CA294D /* Debug */,
+				475CAD28615E7E81CF4611B7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
