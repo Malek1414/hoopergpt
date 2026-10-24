@@ -1,4 +1,7 @@
-# FollowCam iOS app
+# HooperGPT iOS app (Xcode target: FollowCam)
+
+**Installing it on a phone: see [INSTALL.md](INSTALL.md)** (requirements, signing, free-account
+limits, multi-cam, live stream, troubleshooting).
 
 SwiftUI camera app that runs ON the phone mounted in the rig: records the
 game, tracks a tapped subject with Vision, and steers the servo by sending
