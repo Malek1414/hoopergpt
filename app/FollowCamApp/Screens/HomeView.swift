@@ -24,6 +24,12 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
+        .onAppear {
+            // `-openCamera record|multicam|live` (launch argument) opens the camera directly: screenshots, demos.
+            if let raw = UserDefaults.standard.string(forKey: "openCamera"), let m = CaptureMode(rawValue: raw.uppercased()) ?? (raw == "multicam" ? .multicam : nil) {
+                cameraMode = m
+            }
+        }
         .animation(.smooth, value: cameraMode)
         .animation(.smooth, value: didOnboard)
         .preferredColorScheme(.dark)

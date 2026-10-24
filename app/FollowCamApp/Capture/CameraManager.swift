@@ -33,10 +33,8 @@ final class CameraManager: NSObject, ObservableObject,
     @Published var isRecording = false
     @Published var saveState: SaveState = .idle
     @Published var hasAudio = false
-    /// Zoom as the Camera app shows it: 1 = the main wide lens, 0.5 = ultra wide when the phone has one.
-    @Published private(set) var zoom: CGFloat = 1
-    @Published private(set) var zoomRange: ClosedRange<CGFloat> = 1...6
-    @Published private(set) var hasUltraWide = false
+    /// Zoom lives in its own small object so a pinch re-renders the zoom buttons, not the screen.
+    let zoomState = ZoomState()
     private var device: AVCaptureDevice?
     /// Device zoom factor that the Camera app calls 1x (2 on a dual-wide virtual camera).
     private var baseFactor: CGFloat = 1
@@ -81,9 +79,9 @@ final class CameraManager: NSObject, ObservableObject,
             device.unlockForConfiguration()
         }
         DispatchQueue.main.async {
-            self.hasUltraWide = base > 1
-            self.zoomRange = lo...hi
-            self.zoom = 1
+            self.zoomState.hasUltraWide = base > 1
+            self.zoomState.range = lo...hi
+            self.zoomState.zoom = 1
         }
 
         let output = AVCaptureVideoDataOutput()
@@ -106,8 +104,8 @@ final class CameraManager: NSObject, ObservableObject,
 
     /// Sets the zoom (Camera-app scale). `ramp` glides for the preset buttons; pinch sets directly.
     func setZoom(_ z: CGFloat, ramp: Bool = false) {
-        let clamped = min(max(z, zoomRange.lowerBound), zoomRange.upperBound)
-        zoom = clamped
+        let clamped = min(max(z, zoomState.range.lowerBound), zoomState.range.upperBound)
+        if abs(clamped - zoomState.zoom) > 0.001 { zoomState.zoom = clamped }
         queue.async {
             guard let device = self.device, (try? device.lockForConfiguration()) != nil else { return }
             let factor = clamped * self.baseFactor
@@ -304,4 +302,11 @@ final class CameraManager: NSObject, ObservableObject,
             self?.queue.async { self?.visionBusy = false }
         }
     }
+}
+
+/// Zoom as the Camera app shows it: 1 = the main wide lens, 0.5 = ultra wide when the phone has one.
+final class ZoomState: ObservableObject {
+    @Published var zoom: CGFloat = 1
+    @Published var range: ClosedRange<CGFloat> = 1...6
+    @Published var hasUltraWide = false
 }

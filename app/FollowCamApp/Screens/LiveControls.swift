@@ -53,6 +53,7 @@ struct ModeSwitcher: View {
                             .foregroundStyle(mode == m ? (m == .live ? Theme.rec : Theme.accent) : Theme.muted)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
+                            .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                     .glassEffect(mode == m ? .regular.interactive() : .identity, in: .capsule)
@@ -95,6 +96,7 @@ struct LiveButton: View {
             }
             .foregroundStyle(.white)
             .frame(width: 210, height: 64)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.tint(Theme.rec.opacity(active ? 0.9 : 0.6)).interactive(), in: .capsule)
@@ -146,6 +148,7 @@ struct ScorePill: View {
                 Text("AWAY").font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(Theme.muted)
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .capsule)

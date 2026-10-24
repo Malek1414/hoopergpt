@@ -49,75 +49,125 @@ struct PanHUD: View {
     @ObservedObject var pan: PanController
 
     var body: some View {
-        PanScale(angle: pan.angle)
-            .frame(height: 44)
-            .glassEffect(.regular, in: .rect(cornerRadius: 16))
-            .padding(.horizontal, 16)
-    }
-}
-
-struct WedgeHUD: View {
-    @ObservedObject var pan: PanController
-    let swept: ClosedRange<Double>
-
-    var body: some View {
-        CoverageWedge(angle: pan.angle, swept: swept)
-            .frame(width: 92, height: 58)
-            .padding(6)
-            .glassEffect(.regular, in: .rect(cornerRadius: 14))
+        if pan.connected {
+            PanScale(angle: pan.angle)
+                .frame(height: 44)
+                .glassEffect(.regular, in: .rect(cornerRadius: 16))
+                .padding(.horizontal, 16)
+                .transition(.opacity)
+        }
     }
 }
 
 struct RigPill: View {
     @ObservedObject var pan: PanController
-    let host: String
+    let action: () -> Void
 
     var body: some View {
-        GlassPill(label: "RIG", on: pan.connected, color: Theme.servo) { pan.connect(host: host) }
+        if pan.connected {
+            GlassPill(label: "RIG", on: true, color: Theme.servo, action: action)
+        }
     }
 }
 
 struct LevelHUD: View {
     @ObservedObject var level: MotionLevel
+    @ObservedObject var pan: PanController
 
     var body: some View {
-        LevelLine(roll: level.rollDegrees, isLevel: level.isLevel)
-            .frame(height: 10)
+        if pan.connected {
+            LevelLine(roll: level.rollDegrees, isLevel: level.isLevel)
+                .frame(height: 10)
+        }
     }
 }
 
-/// 0.5x / 1x / 2x presets on glass; the selected one shows the live value while pinching.
-struct ZoomControl: View {
+/// RECORD / MULTI-CAM / LIVE, locked while anything is rolling or a multi-cam session is open.
+struct ModeBar: View {
+    @ObservedObject var session: SessionCoordinator
+    @Binding var mode: CaptureMode
+    let busy: Bool
+
+    var body: some View {
+        ModeSwitcher(mode: $mode, locked: busy || session.role != .idle)
+    }
+}
+
+/// The multi-cam part of the bottom bar: host/join, and the shutter that starts every phone.
+struct MultiCamBottom: View {
+    @ObservedObject var session: SessionCoordinator
     @ObservedObject var camera: CameraManager
+    let name: String
+
+    var body: some View {
+        MultiCamControls(session: session, name: name)
+        if session.role == .hosting {
+            ShutterButton(isRecording: camera.isRecording) {
+                if camera.isRecording { session.stopRecording() } else { session.startRecording() }
+            }
+        } else if case .joined = session.role {
+            Text(camera.isRecording ? "Recording. The host starts and stops" : "Waiting for the host to record")
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundStyle(Theme.muted)
+                .frame(height: 92)
+        }
+    }
+}
+
+/// Zoom like the Camera app: .5 / 1 / 2 circles centred above the modes. The active circle is the
+/// highest preset at or below the current zoom and shows the live value ("1.4×") while pinching;
+/// a tap glides to a preset; dragging sideways across the circles zooms continuously, like the
+/// Camera app's dial.
+struct ZoomControl: View {
+    let camera: CameraManager
+    @ObservedObject var state: ZoomState
+    @State private var dragStart: CGFloat?
 
     private var presets: [CGFloat] {
-        (camera.hasUltraWide ? [0.5, 1, 2] : [1, 2, 4]).filter { camera.zoomRange.contains($0) }
+        (state.hasUltraWide ? [0.5, 1, 2] : [1, 2]).filter { state.range.contains($0) }
     }
 
-    private func label(_ z: CGFloat) -> String {
-        z < 1 ? ".5" : (z == z.rounded() ? "\(Int(z))" : String(format: "%.1f", z))
+    private var active: CGFloat {
+        presets.last(where: { $0 <= state.zoom + 0.01 }) ?? presets.first ?? 1
+    }
+
+    static func label(_ z: CGFloat) -> String {
+        if z < 1 { return String(format: ".%d", Int((z * 10).rounded())) }
+        return abs(z - z.rounded()) < 0.05 ? "\(Int(z.rounded()))" : String(format: "%.1f", z)
     }
 
     var body: some View {
-        let current = presets.min(by: { abs($0 - camera.zoom) < abs($1 - camera.zoom) })
-        GlassEffectContainer(spacing: 4) {
-            HStack(spacing: 4) {
+        GlassEffectContainer(spacing: 2) {
+            HStack(spacing: 2) {
                 ForEach(presets, id: \.self) { z in
-                    let on = z == current
+                    let on = z == active
                     Button {
                         camera.setZoom(z, ramp: true)
                     } label: {
-                        Text(on ? label(camera.zoom) + "×" : label(z))
-                            .font(.system(size: on ? 13 : 12, weight: .bold, design: .rounded).monospacedDigit())
+                        Text(on ? Self.label(state.zoom) + "×" : Self.label(z))
+                            .font(.system(size: on ? 13 : 11, weight: .bold, design: .rounded).monospacedDigit())
                             .foregroundStyle(on ? Theme.accent : .white)
-                            .frame(width: on ? 44 : 34, height: 34)
+                            .frame(width: on ? 42 : 34, height: on ? 42 : 34)
+                            .background(Circle().fill(.black.opacity(on ? 0.45 : 0.3)))
+                            .contentShape(Circle())
                     }
                     .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: .circle)
+                    .frame(width: 44, height: 44)
                 }
             }
+            .padding(3)
+            .glassEffect(.regular.interactive(), in: .capsule)
         }
-        .animation(.snappy, value: current)
-        .sensoryFeedback(.selection, trigger: current)
+        .simultaneousGesture(
+            DragGesture(minimumDistance: 10)
+                .onChanged { v in
+                    let start = dragStart ?? state.zoom
+                    if dragStart == nil { dragStart = start }
+                    camera.setZoom(start * exp(-v.translation.width / 140))
+                }
+                .onEnded { _ in dragStart = nil }
+        )
+        .animation(.snappy(duration: 0.2), value: active)
+        .sensoryFeedback(.selection, trigger: active)
     }
 }

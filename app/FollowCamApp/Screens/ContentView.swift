@@ -35,7 +35,6 @@ struct ContentView: View {
     @State private var numbers: [Int: Int] = [:]
     @State private var autoSource: AutoFollow.Source?
     @State private var autoActive = false
-    @State private var inferMs: Double?
     @AppStorage("autoFollow") private var autoFollow = true
     // Remembered between launches: the laptop does not move between court tests.
     @AppStorage("bridgeHost") private var bridgeHost = "192.168.1.10"
@@ -58,7 +57,8 @@ struct ContentView: View {
     @State private var whoopStatus: String?
     // live stream, game fs.stats, jersey numbers
     @StateObject private var live = LiveStreamer()
-    @StateObject private var multicam = SessionCoordinator()
+    // Held, not observed: it publishes on every sighting; ModeBar, MultiCamBottom and AnglesStrip observe it.
+    @State private var multicam = SessionCoordinator()
     @State private var share = FrameShare()
     @State private var mode: CaptureMode
     @State private var toast: Toast?
@@ -67,6 +67,9 @@ struct ContentView: View {
     @State private var streamKey = ""
     @State private var streamSaved = Keychain.get(StreamTarget.keychainKey).flatMap(StreamTarget.init(keychainValue:))
     @AppStorage("scoreOnStream") private var scoreOnStream = false
+    /// Show only analysed frames (boxes exactly on their frame). Off by default: the detector takes
+    /// 41-69 ms on an iPhone 16, which caps that picture at 10-15 fps; the live picture runs at 30.
+    @AppStorage("exactFrames") private var exactFrames = false
     @AppStorage("streamQuality") private var streamQuality = StreamQuality.p720.rawValue
 
     struct Toast: Equatable {
@@ -92,9 +95,9 @@ struct ContentView: View {
         ZStack {
             GeometryReader { geo in
                 Group {
-                    // With the detector the screen shows the analysed frames, so boxes sit exactly
-                    // on the picture they were found in; without it, the live preview.
-                    if hooper != nil {
+                    // Live picture at full frame rate by default; "exact frames" shows the analysed
+                    // frames, so boxes sit exactly on the picture they were found in.
+                    if hooper != nil && exactFrames {
                         SyncedPreview(handle: display)
                     } else {
                         CameraPreview(layer: camera.previewLayer)
@@ -105,7 +108,7 @@ struct ContentView: View {
                 .gesture(
                     MagnifyGesture()
                         .onChanged { v in
-                            let start = pinchStart ?? camera.zoom
+                            let start = pinchStart ?? camera.zoomState.zoom
                             if pinchStart == nil { pinchStart = start }
                             camera.setZoom(start * v.magnification)
                         }
@@ -126,7 +129,7 @@ struct ContentView: View {
             VStack(spacing: 10) {
                 statusStrip
                 PanHUD(pan: pan)
-                LevelHUD(level: level)
+                LevelHUD(level: level, pan: pan)
                 if hooper != nil {
                     ScorePill(home: homeScore, away: awayScore) { showBoxScore = true }
                 }
@@ -153,11 +156,7 @@ struct ContentView: View {
                             .glassEffect(.regular.tint(Theme.rec.opacity(0.6)), in: .capsule)
                             .transition(.scale.combined(with: .opacity))
                     }
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 10) {
-                        ZoomControl(camera: camera)
-                        WedgeHUD(pan: pan, swept: sweptRange)
-                    }
+
                 }
                 .padding(.horizontal, 16)
                 bottomBar
@@ -213,7 +212,7 @@ struct ContentView: View {
                     }
                     DispatchQueue.main.async {
                         if fs.frameSize != size { fs.frameSize = size; model.frameSize = size }
-                        if pts - fs.lastInferPublish > 1 { inferMs = ms; fs.lastInferPublish = pts }
+                        if pts - fs.lastInferPublish > 1 { fs.lastInferPublish = pts; Self.perf(ms, pts) }
                         display.show(pixelBuffer, pts: pts)   // same run-loop turn as the boxes below
                         if let thumb { multicam.sendThumbnail(thumb) }
                         handleDetections(found, at: pts)
@@ -288,6 +287,7 @@ struct ContentView: View {
     private func handleDetections(_ found: [Detection], at pts: TimeInterval) {
         fs.frameCount += 1
         let tracks = fs.book.update(found, at: pts)
+        Self.perfFrames += 1
         fs.visible = tracks.filter { pts - $0.lastSeen <= Self.holdDraw }
         model.visible = fs.visible
         if let ball = tracks.filter({ $0.cls == .ball && $0.lastSeen == pts }).max(by: { $0.confidence < $1.confidence }) {
@@ -381,6 +381,30 @@ struct ContentView: View {
         // wedge thirty times a second for a range that has not moved.
         let swept = min(sweptRange.lowerBound, pan.angle)...max(sweptRange.upperBound, pan.angle)
         if swept != sweptRange { sweptRange = swept }
+    }
+
+    /// One console line a second: detector time and how many analysed frames reached the screen.
+    private static var perfFrames = 0
+    private static var perfSince: TimeInterval = 0
+    private static func perf(_ ms: Double, _ pts: TimeInterval) {
+        let fps = perfSince > 0 ? Double(perfFrames) / max(0.001, pts - perfSince) : 0
+        print(String(format: "[hooper] detector %.0f ms, shown %.1f fps", ms, fps))
+        perfFrames = 0
+        perfSince = pts
+    }
+
+    private func rigTapped() {
+        if pan.connected {
+            show("Rig linked at \(bridgeHost)", tint: Theme.servo)
+            return
+        }
+        pan.connect(host: bridgeHost)
+        show("Linking the rig at \(bridgeHost)…", tint: Theme.servo)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+            if !pan.connected {
+                show("No rig at \(bridgeHost). Set the laptop's IP in settings", tint: .gray, for: 3.5)
+            }
+        }
     }
 
     private func syncScore() {
@@ -503,21 +527,31 @@ struct ContentView: View {
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(width: 38, height: 38)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
                 .disabled(camera.isRecording || isLive)
                 .opacity(camera.isRecording || isLive ? 0.4 : 1)
-                RigPill(pan: pan, host: bridgeHost)
-                // Tap starts the strap search; tap again to stop it.
+                RigPill(pan: pan) { rigTapped() }
+                // Shown only while a strap is searched for or connected; started from settings.
+                if heart.isActive {
                 GlassPill(label: "HR", on: heart.bpm != nil || heart.scanning, color: Theme.rec,
                           value: heart.bpm.map { "♥ \($0)" } ?? (heart.scanning ? "HR…" : nil),
                           pulsing: heart.scanning && heart.bpm == nil) {
-                    if heart.isActive { heart.stop() } else { heart.startScan() }
+                    if heart.isActive {
+                        heart.stop()
+                        show("Heart rate off", tint: .gray)
+                    } else {
+                        heart.startScan()
+                        show("Looking for a heart rate strap…", tint: Theme.rec)
+                    }
+                }
                 }
                 if hooper != nil {
                     GlassPill(label: "AUTO", on: autoFollow && autoActive, color: Theme.accent, value: autoLabel) {
                         autoFollow.toggle()
+                        show(autoFollow ? "Auto-follow on" : "Auto-follow off", tint: Theme.accent)
                         fs.follow = AutoFollow()
                         autoSource = nil
                         autoActive = false
@@ -538,6 +572,7 @@ struct ContentView: View {
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(width: 38, height: 38)
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
                 .glassEffect(.regular.interactive(), in: .circle)
@@ -558,29 +593,20 @@ struct ContentView: View {
         case .players: what = "PLAY"
         case nil: what = "AUTO"
         }
-        return inferMs.map { "\(what) \(Int($0))ms" } ?? what
+        return what
     }
 
     // MARK: bottom bar — mode + shutter
 
     private var bottomBar: some View {
         VStack(spacing: 14) {
-            ModeSwitcher(mode: $mode, locked: camera.isRecording || isLive || multicam.role != .idle)
+            ZoomControl(camera: camera, state: camera.zoomState)
+            ModeBar(session: multicam, mode: $mode, busy: camera.isRecording || isLive)
             if mode == .live {
                 LiveButton(state: live.state) { toggleLive() }
                     .frame(height: 92)
             } else if mode == .multicam {
-                MultiCamControls(session: multicam, name: UIDevice.current.name)
-                if multicam.role == .hosting {
-                    ShutterButton(isRecording: camera.isRecording) {
-                        if camera.isRecording { multicam.stopRecording() } else { multicam.startRecording() }
-                    }
-                } else if case .joined = multicam.role {
-                    Text(camera.isRecording ? "Recording, the host controls start and stop" : "Waiting for the host to record")
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
-                        .foregroundStyle(Theme.muted)
-                        .frame(height: 92)
-                }
+                MultiCamBottom(session: multicam, camera: camera, name: UIDevice.current.name)
             } else {
                 recordShutter
             }
@@ -654,6 +680,20 @@ struct ContentView: View {
                     Text("Live stream")
                 } footer: {
                     Text("Viewers get the clean camera picture: no boxes, brackets or player labels. YouTube: Studio → Go live → Stream key.")
+                }
+                Section {
+                    Toggle("Exact frames", isOn: $exactFrames)
+                } header: {
+                    Text("Viewfinder")
+                } footer: {
+                    Text("Shows only the frames the detector analysed, so every box sits exactly on its player. The picture then runs at the detector's speed (10-15 fps on an iPhone 16) instead of 30 fps.")
+                }
+                Section("Heart rate") {
+                    Button(heart.isActive ? "Stop heart rate" : "Connect a heart rate strap") {
+                        if heart.isActive { heart.stop() } else { heart.startScan() }
+                    }
+                    Text("Any Bluetooth chest strap, or WHOOP with Heart Rate Broadcast on.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section("Rig link") {
                     // .URL, not .decimalPad: a hostname ("malek-mbp.local")

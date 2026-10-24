@@ -40,6 +40,7 @@ struct GlassPill: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .capsule)
@@ -62,6 +63,7 @@ struct ShutterButton: View {
                     .frame(width: isRecording ? 32 : 62, height: isRecording ? 32 : 62)
             }
             .frame(width: 92, height: 92)
+            .contentShape(Circle())
             .animation(.spring(duration: 0.3, bounce: 0.3), value: isRecording)
         }
         .buttonStyle(.plain)
