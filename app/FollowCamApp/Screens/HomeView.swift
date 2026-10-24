@@ -20,7 +20,7 @@ struct RootView: View {
                     .transition(.opacity)
             } else if !didOnboard {
                 OnboardingView { mode in
-                    preferredMode = mode.rawValue
+                    if let mode { preferredMode = mode.rawValue }
                     didOnboard = true
                     cameraMode = mode
                 }
@@ -37,7 +37,8 @@ struct RootView: View {
             // `-openCamera record|multicam|live` (launch argument) opens the camera directly: screenshots, demos.
             // `-videoSource /path/clip.mp4` plays a clip as the camera (simulator as a second camera).
             if let path = UserDefaults.standard.string(forKey: "videoSource") {
-                videoURL = URL(fileURLWithPath: path)
+                videoURL = path.hasPrefix("/") ? URL(fileURLWithPath: path)
+                    : URL.documentsDirectory.appendingPathComponent(path)
                 cameraMode = .record
             }
             if let raw = UserDefaults.standard.string(forKey: "openCamera"), let m = CaptureMode(rawValue: raw.uppercased()) ?? (raw == "multicam" ? .multicam : nil) {

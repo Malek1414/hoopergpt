@@ -101,7 +101,7 @@ struct ContentView: View {
                     // Live picture at full frame rate by default; "exact frames" shows the analysed
                     // frames, so boxes sit exactly on the picture they were found in.
                     if videoURL != nil || (hooper != nil && exactFrames) {
-                        SyncedPreview(handle: display)
+                        SyncedPreview(handle: display, fit: videoURL != nil)
                     } else {
                         CameraPreview(layer: camera.previewLayer)
                     }
@@ -121,7 +121,7 @@ struct ContentView: View {
             .ignoresSafeArea()
 
             if hooper != nil {
-                TrackOverlayHost(model: model, lockedID: lockedID, numbers: numbers)
+                TrackOverlayHost(model: model, lockedID: lockedID, numbers: numbers, fit: videoURL != nil)
             } else {
                 PlayerRings(players: players, locked: subjectBox, frameSize: fs.frameSize)
                 if let box = subjectBox {
@@ -249,6 +249,15 @@ struct ContentView: View {
             }
             level.start()
         }
+        .task {
+            // `-demoBoxScoreAfter N` (launch argument): opens the box score after N s for 6 s. For recordings.
+            let after = UserDefaults.standard.double(forKey: "demoBoxScoreAfter")
+            guard after > 0 else { return }
+            try? await Task.sleep(for: .seconds(after))
+            showBoxScore = true
+            try? await Task.sleep(for: .seconds(6))
+            showBoxScore = false
+        }
         .onDisappear {
             live.stop()
             multicam.leave()
@@ -259,7 +268,7 @@ struct ContentView: View {
     // MARK: tap to lock
 
     private func handleTap(_ location: CGPoint, viewSize: CGSize) {
-        let map = ViewMapping(imageSize: fs.frameSize, viewSize: viewSize)
+        let map = ViewMapping(imageSize: fs.frameSize, viewSize: viewSize, fit: videoURL != nil)
         let p = map.visionPoint(fromView: location)
         lostFlashUntil = nil
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()

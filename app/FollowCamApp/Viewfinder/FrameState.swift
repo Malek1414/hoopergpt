@@ -37,10 +37,11 @@ struct TrackOverlayHost: View {
     @ObservedObject var model: FrameModel
     let lockedID: Int?
     let numbers: [Int: Int]
+    var fit = false
 
     var body: some View {
         TrackOverlay(tracks: model.visible, frameSize: model.frameSize, lockedID: lockedID,
-                     numbers: numbers, trail: model.trail)
+                     numbers: numbers, trail: model.trail, fit: fit)
     }
 }
 

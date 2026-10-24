@@ -10,10 +10,13 @@ import CoreGraphics
 struct ViewMapping: Equatable {
     let imageSize: CGSize
     let viewSize: CGSize
+    /// Aspect fit instead of fill: the whole frame shows, with bars (used for video clips).
+    var fit = false
 
     private var scale: CGFloat {
         guard imageSize.width > 0, imageSize.height > 0 else { return 1 }
-        return max(viewSize.width / imageSize.width, viewSize.height / imageSize.height)
+        let sx = viewSize.width / imageSize.width, sy = viewSize.height / imageSize.height
+        return fit ? min(sx, sy) : max(sx, sy)
     }
 
     /// The displayed frame in view points; larger than the view on the cropped axis.

@@ -13,10 +13,12 @@ struct TrackOverlay: View {
     let numbers: [Int: Int]
     /// Recent ball centres, Vision space, oldest first.
     let trail: [CGPoint]
+    /// Aspect fit (video clips) instead of fill (camera).
+    var fit = false
 
     var body: some View {
         Canvas { g, size in
-            let map = ViewMapping(imageSize: frameSize, viewSize: size)
+            let map = ViewMapping(imageSize: frameSize, viewSize: size, fit: fit)
             for t in tracks where t.cls == .hoop {
                 let r = map.viewRect(fromVision: t.box)
                 g.stroke(Path(roundedRect: r, cornerRadius: 4), with: .color(.white.opacity(0.5)),

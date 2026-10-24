@@ -41,4 +41,18 @@ final class ViewMappingTests: XCTestCase {
         XCTAssertEqual(tl.x, 0, accuracy: 0.01)
         XCTAssertEqual(tl.y, -(852.0 / 1920 * 1080 - 393) / 2, accuracy: 0.01)
     }
+
+    func testFitShowsTheWholeLandscapeClipWithBars() {
+        let f = ViewMapping(imageSize: CGSize(width: 1280, height: 720), viewSize: CGSize(width: 393, height: 852), fit: true)
+        let tl = f.viewPoint(fromVision: CGPoint(x: 0, y: 1))
+        let br = f.viewPoint(fromVision: CGPoint(x: 1, y: 0))
+        XCTAssertEqual(tl.x, 0, accuracy: 0.01)
+        XCTAssertEqual(br.x, 393, accuracy: 0.01)
+        let h = 393.0 * 720 / 1280
+        XCTAssertEqual(tl.y, (852 - h) / 2, accuracy: 0.01)
+        XCTAssertEqual(br.y, (852 + h) / 2, accuracy: 0.01)
+        let back = f.visionPoint(fromView: f.viewPoint(fromVision: CGPoint(x: 0.3, y: 0.6)))
+        XCTAssertEqual(back.x, 0.3, accuracy: 1e-9)
+        XCTAssertEqual(back.y, 0.6, accuracy: 1e-9)
+    }
 }

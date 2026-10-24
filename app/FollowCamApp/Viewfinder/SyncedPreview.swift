@@ -48,10 +48,11 @@ final class SampleBufferView: UIView {
 
 struct SyncedPreview: UIViewRepresentable {
     let handle: DisplayHandle
+    var fit = false
 
     func makeUIView(context: Context) -> SampleBufferView {
         let v = SampleBufferView()
-        v.displayLayer.videoGravity = .resizeAspectFill
+        v.displayLayer.videoGravity = fit ? .resizeAspect : .resizeAspectFill
         v.backgroundColor = .black
         handle.view = v
         return v

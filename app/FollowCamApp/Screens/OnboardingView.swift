@@ -7,7 +7,8 @@ import SwiftUI
 /// backdrop's court lines along the screen edges mid-swipe. Here the backdrop never moves, pages
 /// slide and fade inside the same 24 pt margins, and a swipe or the button moves between them.
 struct OnboardingView: View {
-    let finish: (CaptureMode) -> Void
+    /// The chosen mode opens the camera; nil goes to Home (the `-demoAutoplay` walk-through).
+    let finish: (CaptureMode?) -> Void
     // `-onboardingPage N` (launch argument) opens on a given page: screenshots.
     @State private var page = min(2, max(0, UserDefaults.standard.integer(forKey: "onboardingPage")))
     @State private var forward = true
@@ -58,6 +59,16 @@ struct OnboardingView: View {
             .padding(.vertical, 12)
         }
         .preferredColorScheme(.dark)
+        .task {
+            // `-demoAutoplay YES` (launch argument): steps through the pages, then Home. For recording the intro.
+            guard UserDefaults.standard.bool(forKey: "demoAutoplay") else { return }
+            for p in 1..<pageCount {
+                try? await Task.sleep(for: .seconds(3.5))
+                go(p)
+            }
+            try? await Task.sleep(for: .seconds(4))
+            finish(nil)
+        }
     }
 
     private var slide: AnyTransition {

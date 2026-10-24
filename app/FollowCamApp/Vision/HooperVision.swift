@@ -30,8 +30,12 @@ final class HooperVision {
     private static func model(named name: String) -> Model? {
         guard let url = Bundle.main.url(forResource: name, withExtension: "mlmodelc") else { return nil }
         let config = MLModelConfiguration()
+        #if targetEnvironment(simulator)
+        config.computeUnits = .all   // no neural engine in the simulator; the Mac's GPU keeps up
+        #else
         // Neural engine (and CPU): keeps the GPU free for the recorder and the stream encoder.
         config.computeUnits = .cpuAndNeuralEngine
+        #endif
         guard let ml = try? MLModel(contentsOf: url, configuration: config),
               let vn = try? VNCoreMLModel(for: ml) else { return nil }
         let image = ml.modelDescription.inputDescriptionsByName.values.compactMap(\.imageConstraint).first
