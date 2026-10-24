@@ -25,6 +25,9 @@ struct ContentView: View {
     // HooperGPT detector: nil when app/Models/HooperDetector.mlpackage was not built in.
     @State private var hooper = HooperVision.load()
     @State private var book = TrackBook()
+    /// Tracks of the frame on screen: seen in it, or missed for at most `holdDraw` (one blink).
+    @State private var visible: [Track] = []
+    @State private var display = DisplayHandle()
     @State private var frameSize = CGSize(width: 1080, height: 1920)
     @State private var lockedID: Int?
     @State private var lockLastCenter: CGPoint?
@@ -92,18 +95,27 @@ struct ContentView: View {
     static let relockWindow: TimeInterval = 3
     static let relockRadius: CGFloat = 0.3
     static let tapRadius: CGFloat = 0.08
+    static let holdDraw: TimeInterval = 0.15
 
     var body: some View {
         ZStack {
             GeometryReader { geo in
-                CameraPreview(layer: camera.previewLayer)
-                    .contentShape(Rectangle())
-                    .onTapGesture { handleTap($0, viewSize: geo.size) }
+                Group {
+                    // With the detector the screen shows the analysed frames, so boxes sit exactly
+                    // on the picture they were found in; without it, the live preview.
+                    if hooper != nil {
+                        SyncedPreview(handle: display)
+                    } else {
+                        CameraPreview(layer: camera.previewLayer)
+                    }
+                }
+                .contentShape(Rectangle())
+                .onTapGesture { handleTap($0, viewSize: geo.size) }
             }
             .ignoresSafeArea()
 
             if hooper != nil {
-                TrackOverlay(book: book, frameSize: frameSize, lockedID: lockedID, numbers: numbers,
+                TrackOverlay(tracks: visible, frameSize: frameSize, lockedID: lockedID, numbers: numbers,
                              trail: ballTrail.map(\.p))
             } else {
                 PlayerRings(players: players, locked: subjectBox, frameSize: frameSize)
@@ -203,6 +215,7 @@ struct ContentView: View {
                     DispatchQueue.main.async {
                         if frameSize != size { frameSize = size }
                         inferMs = ms
+                        display.show(pixelBuffer, pts: pts)   // same run-loop turn as the boxes below
                         if let job, let reads { handleJersey(reads, track: job.id) }
                         if let thumb { multicam.sendThumbnail(thumb) }
                         handleDetections(found, at: pts)
@@ -239,8 +252,7 @@ struct ContentView: View {
         lostFlashUntil = nil
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         if hooper != nil {
-            let candidates = book.predicted(at: CACurrentMediaTime())
-                .filter { $0.cls == .player || $0.cls == .ball }
+            let candidates = visible.filter { $0.cls == .player || $0.cls == .ball }
             func d(_ t: Track) -> CGFloat { hypot(t.center.x - p.x, t.center.y - p.y) }
             let inside = candidates.filter { $0.box.insetBy(dx: -0.02, dy: -0.02).contains(p) }
             let pool = inside.isEmpty ? candidates.filter { d($0) < Self.tapRadius } : inside
@@ -278,6 +290,7 @@ struct ContentView: View {
     private func handleDetections(_ found: [Detection], at pts: TimeInterval) {
         frameCount += 1
         let tracks = book.update(found, at: pts)
+        visible = tracks.filter { pts - $0.lastSeen <= Self.holdDraw }
         if let ball = tracks.filter({ $0.cls == .ball && $0.lastSeen == pts }).max(by: { $0.confidence < $1.confidence }) {
             ballTrail.append(TrailPoint(p: ball.center, t: pts))
         }
