@@ -54,6 +54,9 @@ struct ContentView: View {
     @State private var whoopStatus: String?
     // live stream, game stats, jersey numbers
     @StateObject private var live = LiveStreamer()
+    @StateObject private var multicam = SessionCoordinator()
+    @State private var lastSightingAt: TimeInterval = 0
+    @State private var lastThumbnailAt: TimeInterval = 0
     @State private var share = FrameShare()
     @State private var mode: CaptureMode = .record
     @State private var stats = GameStats()
@@ -121,6 +124,11 @@ struct ContentView: View {
                         .glassEffect(.regular.tint(t.tint.opacity(0.75)), in: .capsule)
                         .transition(.scale.combined(with: .opacity))
                 }
+                HStack {
+                    Spacer()
+                    AnglesStrip(session: multicam)
+                }
+                .padding(.horizontal, 16)
                 Spacer()
                 HStack(alignment: .bottom) {
                     if let until = lostFlashUntil, until > Date() {
@@ -182,12 +190,14 @@ struct ContentView: View {
                 if let hooper {
                     let found = hooper.detect(in: pixelBuffer)
                     let ms = hooper.lastMillis
+                    let thumb = share.takeThumbnailRequest() ? Thumbnailer.jpeg(pixelBuffer) : nil
                     let job = share.takeJerseyJob()
                     let reads = job.map { JerseyReader.read(pixelBuffer, box: $0.box) }
                     DispatchQueue.main.async {
                         if frameSize != size { frameSize = size }
                         inferMs = ms
                         if let job, let reads { handleJersey(reads, track: job.id) }
+                        if let thumb { multicam.sendThumbnail(thumb) }
                         handleDetections(found, at: pts)
                     }
                 } else {
@@ -201,6 +211,9 @@ struct ContentView: View {
                     }
                 }
             }
+            multicam.deviceName = UIDevice.current.model
+            multicam.onRecord = { _, _ in if !camera.isRecording { startRecordingLocal() } }
+            multicam.onStop = { if camera.isRecording { stopRecordingLocal() } }
             camera.start()
             level.start()
             if !didOnboard { showGuide = true }
@@ -271,6 +284,17 @@ struct ContentView: View {
                .max(by: { $0.box.height < $1.box.height }) {
             share.setJerseyJob(id: pick.id, box: pick.box)
             lastJerseyRead = pts
+        }
+        if multicam.role != .idle, camera.isRecording, pts - lastSightingAt >= 0.1 {
+            lastSightingAt = pts
+            let ball = tracks.filter { $0.cls == .ball && $0.lastSeen == pts }.max(by: { $0.confidence < $1.confidence })
+            let hostMs = multicam.hostNowMs() - (CACurrentMediaTime() - pts) * 1000
+            multicam.send(Sighting(view: multicam.viewID, hostMs: hostMs, ball: ball?.box,
+                                   ballConfidence: ball?.confidence, players: players.count))
+        }
+        if case .joined = multicam.role, pts - lastThumbnailAt >= 0.5 {
+            lastThumbnailAt = pts
+            share.requestThumbnail()
         }
         share.setBug(scoreOnStream ? ScoreBug(home: "HOME", away: "AWAY",
                                               homeScore: stats.score.home, awayScore: stats.score.away) : nil)
@@ -494,10 +518,22 @@ struct ContentView: View {
 
     private var bottomBar: some View {
         VStack(spacing: 14) {
-            ModeSwitcher(mode: $mode, locked: camera.isRecording || isLive)
+            ModeSwitcher(mode: $mode, locked: camera.isRecording || isLive || multicam.role != .idle)
             if mode == .live {
                 LiveButton(state: live.state) { toggleLive() }
                     .frame(height: 92)
+            } else if mode == .multicam {
+                MultiCamControls(session: multicam, name: UIDevice.current.name)
+                if multicam.role == .hosting {
+                    ShutterButton(isRecording: camera.isRecording) {
+                        if camera.isRecording { multicam.stopRecording() } else { multicam.startRecording() }
+                    }
+                } else if case .joined = multicam.role {
+                    Text(camera.isRecording ? "Recording, the host controls start and stop" : "Waiting for the host to record")
+                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .foregroundStyle(Theme.muted)
+                        .frame(height: 92)
+                }
             } else {
                 recordShutter
             }
@@ -508,28 +544,32 @@ struct ContentView: View {
     private var recordShutter: some View {
         Group {
             ShutterButton(isRecording: camera.isRecording) {
-                if camera.isRecording {
-                    camera.stopRecording()
-                    heart.endLog(stamp: Int(Date().timeIntervalSince1970))
-                    if let started = recordingStarted {
-                        summary = SessionSummary(
-                            duration: Date().timeIntervalSince(started),
-                            coverageDeg: recSwept.upperBound - recSwept.lowerBound,
-                            targetHeld: recFrames > 0 ? Double(recTargetFrames) / Double(recFrames) : 0,
-                            hr: recHRRange)
-                    }
-                    recordingStarted = nil
-                } else {
-                    recFrames = 0
-                    recTargetFrames = 0
-                    recHRRange = nil
-                    recSwept = pan.angle...pan.angle
-                    heart.beginLog()
-                    camera.startRecording()
-                    recordingStarted = Date()
-                }
+                if camera.isRecording { stopRecordingLocal() } else { startRecordingLocal() }
             }
         }
+    }
+
+    private func stopRecordingLocal() {
+        camera.stopRecording()
+        heart.endLog(stamp: Int(Date().timeIntervalSince1970))
+        if let started = recordingStarted {
+            summary = SessionSummary(
+                duration: Date().timeIntervalSince(started),
+                coverageDeg: recSwept.upperBound - recSwept.lowerBound,
+                targetHeld: recFrames > 0 ? Double(recTargetFrames) / Double(recFrames) : 0,
+                hr: recHRRange)
+        }
+        recordingStarted = nil
+    }
+
+    private func startRecordingLocal() {
+        recFrames = 0
+        recTargetFrames = 0
+        recHRRange = nil
+        recSwept = pan.angle...pan.angle
+        heart.beginLog()
+        camera.startRecording()
+        recordingStarted = Date()
     }
 
     // MARK: settings sheet

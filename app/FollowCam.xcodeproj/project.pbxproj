@@ -28,6 +28,7 @@
 		423D75399EC71F7A6B40EE0F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432E4E8923F9DF063CB49FBF /* Theme.swift */; };
 		4AE28DC32ECBB84519DC77CA /* HeartRateParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */; };
 		4E0C833F38413C399E570CFE /* JerseyReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF65B4A18C7616706923F03 /* JerseyReader.swift */; };
+		512277A2D81496CAB80FC2E0 /* MultiCamPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96127C49B52831EBF03595B7 /* MultiCamPanel.swift */; };
 		5676242A25CC402448A012F8 /* ModelCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA7AE5F5AAE34D8F582604A /* ModelCard.swift */; };
 		57684433338C1075DF2B9FBF /* DetectorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D10B10D8970F939747441E3 /* DetectorConfig.swift */; };
 		57E73A63D6777EFF46941906 /* Logboard in Frameworks */ = {isa = PBXBuildFile; productRef = F33155EA6B5C1F250E9C8D78 /* Logboard */; };
@@ -113,7 +114,9 @@
 		83780F23EB3049C874EC92E7 /* GameReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameReportView.swift; sourceTree = "<group>"; };
 		8566BC872CCB4D7A4BE848A4 /* WhoopSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhoopSync.swift; sourceTree = "<group>"; };
 		88F6E7106E5F71DC4052A62C /* ClockSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSyncTests.swift; sourceTree = "<group>"; };
+		96127C49B52831EBF03595B7 /* MultiCamPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCamPanel.swift; sourceTree = "<group>"; };
 		99E25472DC68C06037E6AC3E /* DetectionDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionDecodingTests.swift; sourceTree = "<group>"; };
+		9BCC7556AEDE05E94FE19F57 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A06A9C1BB527FCEF531BA921 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
 		A85DD8BEEF6967693A12140C /* CoverageFusionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverageFusionTests.swift; sourceTree = "<group>"; };
 		AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateParsingTests.swift; sourceTree = "<group>"; };
@@ -238,6 +241,7 @@
 				F91DEBE131F8B525DE0109C8 /* ContentView.swift */,
 				83780F23EB3049C874EC92E7 /* GameReportView.swift */,
 				62BFA85A30C3CAD737960A65 /* LiveControls.swift */,
+				96127C49B52831EBF03595B7 /* MultiCamPanel.swift */,
 			);
 			path = Screens;
 			sourceTree = "<group>";
@@ -254,6 +258,7 @@
 			isa = PBXGroup;
 			children = (
 				492E3E4506A5789A0926E146 /* Assets.xcassets */,
+				9BCC7556AEDE05E94FE19F57 /* Info.plist */,
 				EF23AFEF2F81E09F5E223FDC /* App */,
 				42EFBFBAD989623EADAEBA83 /* Capture */,
 				C6B20103CC1CEB781D2F9BD2 /* Design */,
@@ -459,6 +464,7 @@
 				5676242A25CC402448A012F8 /* ModelCard.swift in Sources */,
 				98431DBD452CFFA4041875C0 /* MotionLevel.swift in Sources */,
 				6D1B955CA3D5C3982E87A4BF /* MultiCamMessage.swift in Sources */,
+				512277A2D81496CAB80FC2E0 /* MultiCamPanel.swift in Sources */,
 				EDE1FE68FF9598E30FF904FA /* PanController.swift in Sources */,
 				0539E0C9A5F4E3A733F0C865 /* Possession.swift in Sources */,
 				09EE812C47239F21F10391F0 /* ScoreBugRenderer.swift in Sources */,
@@ -636,6 +642,7 @@
 				DEVELOPMENT_TEAM = AHU398M2XY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FollowCamApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HooperGPT;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Pairs nearby HooperGPT cameras and reads your heart rate strap.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Films the game and tracks the ball.";
@@ -663,6 +670,7 @@
 				DEVELOPMENT_TEAM = AHU398M2XY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FollowCamApp/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = HooperGPT;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Pairs nearby HooperGPT cameras and reads your heart rate strap.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Films the game and tracks the ball.";

@@ -15,6 +15,11 @@ targets:
     deploymentTarget: "26.0"
     sources:
       - path: FollowCamApp
+    info:
+      path: FollowCamApp/Info.plist
+      properties:
+        # Multipeer (multi-cam) discovery is blocked on iOS unless the service is listed.
+        NSBonjourServices: [_hoopergpt._tcp, _hoopergpt._udp]
     dependencies:
       - package: HaishinKit
         product: HaishinKit

@@ -8,10 +8,18 @@ final class FrameShare {
     private let lock = NSLock()
     private var bug: ScoreBug?
     private var jerseyJob: (id: Int, box: CGRect)?
+    private var thumbnailDue = false
     let renderer = ScoreBugRenderer()
 
     func setBug(_ b: ScoreBug?) { lock.withLock { bug = b } }
     func currentBug() -> ScoreBug? { lock.withLock { bug } }
+    func requestThumbnail() { lock.withLock { thumbnailDue = true } }
+    func takeThumbnailRequest() -> Bool {
+        lock.withLock {
+            defer { thumbnailDue = false }
+            return thumbnailDue
+        }
+    }
     func setJerseyJob(id: Int, box: CGRect) { lock.withLock { jerseyJob = (id, box) } }
     func takeJerseyJob() -> (id: Int, box: CGRect)? {
         lock.withLock {
@@ -23,6 +31,7 @@ final class FrameShare {
 
 enum CaptureMode: String, CaseIterable {
     case record = "RECORD"
+    case multicam = "MULTI-CAM"
     case live = "LIVE"
 }
 
