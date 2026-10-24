@@ -7,6 +7,13 @@ import SwiftUI
 // Orange = the printed parts' PLA and anything locked; blue = servo; red = REC only.
 
 struct ContentView: View {
+    let onHome: () -> Void
+
+    init(initialMode: CaptureMode = .record, onHome: @escaping () -> Void = {}) {
+        self.onHome = onHome
+        _mode = State(initialValue: initialMode)
+    }
+
     @StateObject private var camera = CameraManager()
     @StateObject private var pan = PanController()
     @StateObject private var heart = HeartRateMonitor()
@@ -58,7 +65,7 @@ struct ContentView: View {
     @State private var lastSightingAt: TimeInterval = 0
     @State private var lastThumbnailAt: TimeInterval = 0
     @State private var share = FrameShare()
-    @State private var mode: CaptureMode = .record
+    @State private var mode: CaptureMode
     @State private var stats = GameStats()
     @State private var votes = JerseyVotes()
     @State private var lastJerseyRead: TimeInterval = 0
@@ -216,7 +223,11 @@ struct ContentView: View {
             multicam.onStop = { if camera.isRecording { stopRecordingLocal() } }
             camera.start()
             level.start()
-            if !didOnboard { showGuide = true }
+        }
+        .onDisappear {
+            live.stop()
+            multicam.leave()
+            camera.stop()
         }
     }
 
@@ -460,6 +471,16 @@ struct ContentView: View {
     private var statusStrip: some View {
         GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
+                Button(action: onHome) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 38, height: 38)
+                }
+                .buttonStyle(.plain)
+                .glassEffect(.regular.interactive(), in: .circle)
+                .disabled(camera.isRecording || isLive)
+                .opacity(camera.isRecording || isLive ? 0.4 : 1)
                 GlassPill(label: "RIG", on: pan.connected, color: Theme.servo) {
                     pan.connect(host: bridgeHost)
                 }

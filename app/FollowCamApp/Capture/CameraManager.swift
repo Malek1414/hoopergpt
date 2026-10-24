@@ -79,6 +79,10 @@ final class CameraManager: NSObject, ObservableObject,
         }
     }
 
+    func stop() {
+        queue.async { if self.session.isRunning { self.session.stopRunning() } }
+    }
+
     /// Convert a tap in preview-layer coordinates to a normalized ROI for Vision.
     func normalizedRect(aroundLayerPoint p: CGPoint, side: CGFloat = 120) -> CGRect {
         let layerRect = CGRect(x: p.x - side / 2, y: p.y - side / 2, width: side, height: side)
