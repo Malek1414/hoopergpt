@@ -49,3 +49,11 @@ def test_gpu_fraction_caps_training_at_a_share_of_the_pool():
     assert gpu_fraction(32, 128 * gib) == 0.25
     assert gpu_fraction(500, 128 * gib) == 1.0  # never more than the whole pool
     assert gpu_fraction(0, 128 * gib) is None   # 0 means no cap
+
+
+def test_lr0_is_passed_only_when_the_config_sets_it(tmp_path: Path):
+    # Round 5 fine-tunes at AdamW lr0 0.002; other configs keep ultralytics' default.
+    p = tmp_path / "x.yaml"
+    p.write_text("model: yolo11n.pt\nimgsz: 640\nepochs: 2\noptimizer: AdamW\nlr0: 0.002\n")
+    assert train_kwargs(load_config(p), tmp_path / "data.yaml", tmp_path)["lr0"] == 0.002
+    assert "lr0" not in train_kwargs(load_config(CONFIGS / "s_1280.yaml"), tmp_path / "data.yaml", tmp_path)

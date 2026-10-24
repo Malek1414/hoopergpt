@@ -1,0 +1,16 @@
+# Round 5: ball frames back. Round 4 (m_1280_clean100) kept only the YouTube frames with no ball, so
+# every ball label came from the Roboflow sets. Round 5 puts the YouTube ball frames back, with round
+# 4's own ball boxes at >= 0.6 as their labels (pseudo_label.py --ball-from-model 0.6; the auto ball
+# rows are dropped). Fine-tuned from round 4's weights, so fewer epochs and a lower AdamW lr0 (rounds
+# 2-4 ran at ultralytics' default 0.01); everything else as round 4. See ml/spark/round5_job.sh.
+model: runs/spark/m_1280_clean100/weights/best.pt
+imgsz: 1280
+epochs: 60
+batch: 8            # pinned conservative, see s_1280.yaml
+patience: 20
+optimizer: AdamW
+lr0: 0.002
+cos_lr: true
+scale: 0.5
+copy_paste: 0.3
+close_mosaic: 10

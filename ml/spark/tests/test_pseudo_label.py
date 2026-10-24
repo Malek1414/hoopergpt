@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from ml.spark.pseudo_label import BALL, HOOP, iou, keep_frame, merge_labels
@@ -86,3 +88,97 @@ def test_clean_ball_mode_drops_any_frame_where_a_ball_might_be():
     assert has_ball_candidate([(BALL, 0.2, 0.5, 0.5, 0.02, 0.02)], [])
     assert not has_ball_candidate([(BALL, 0.1, 0.5, 0.5, 0.02, 0.02), (0, 0.9, 0.2, 0.5, 0.1, 0.3)],
                                   [(0, 0.2, 0.5, 0.1, 0.3), (HOOP, 0.8, 0.3, 0.05, 0.08)])
+
+
+def test_ball_from_model_drops_auto_balls_and_keeps_confident_model_balls():
+    # Round 5: the avishah auto balls are dropped; round 4's own balls at >= 0.6 are the ball labels.
+    from ml.spark.pseudo_label import merge_labels_ball_from_model
+    auto = [(0, 0.2, 0.5, 0.05, 0.2), (BALL, 0.40, 0.40, 0.02, 0.02)]
+    preds = [(BALL, 0.9, 0.70, 0.30, 0.02, 0.02),    # confident: kept
+             (BALL, 0.6, 0.10, 0.10, 0.02, 0.02),    # exactly at the bar: kept
+             (BALL, 0.5, 0.401, 0.40, 0.02, 0.02)]   # the auto ball's spot, too unsure: no ball there
+    out = merge_labels_ball_from_model(preds, auto, ball_conf=0.6, conf=CONF)
+    assert sorted(r for r in out if r[0] == BALL) == [(BALL, 0.10, 0.10, 0.02, 0.02), (BALL, 0.70, 0.30, 0.02, 0.02)]
+    assert (0, 0.2, 0.5, 0.05, 0.2) in out
+
+
+def test_ball_from_model_keeps_one_box_per_ball():
+    from ml.spark.pseudo_label import merge_labels_ball_from_model
+    preds = [(BALL, 0.7, 0.505, 0.50, 0.02, 0.02),   # same ball as the 0.9 box (IoU > 0.3): dropped
+             (BALL, 0.9, 0.500, 0.50, 0.02, 0.02),
+             (BALL, 0.8, 0.200, 0.20, 0.02, 0.02)]   # another ball: kept
+    out = merge_labels_ball_from_model(preds, [], ball_conf=0.6, conf=CONF)
+    assert sorted(out) == [(BALL, 0.2, 0.2, 0.02, 0.02), (BALL, 0.5, 0.5, 0.02, 0.02)]
+
+
+def test_ball_from_model_treats_other_classes_like_merge_labels():
+    from ml.spark.pseudo_label import merge_labels_ball_from_model
+    auto = [(3, 0.1, 0.5, 0.05, 0.2), (3, 0.9, 0.9, 0.05, 0.2), (0, 0.3, 0.5, 0.05, 0.2),
+            (HOOP, 0.8, 0.3, 0.05, 0.08), (BALL, 0.5, 0.5, 0.02, 0.02)]
+    preds = [(0, 0.3, 0.1, 0.5, 0.05, 0.2), (3, 0.7, 0.3, 0.5, 0.05, 0.2), (0, 0.8, 0.6, 0.5, 0.05, 0.2),
+             (HOOP, 0.9, 0.801, 0.3, 0.05, 0.08), (BALL, 0.55, 0.7, 0.7, 0.02, 0.02)]
+    out = merge_labels_ball_from_model(preds, auto, ball_conf=0.6, conf=CONF)
+    no_ball = merge_labels([p for p in preds if p[0] != BALL], [r for r in auto if r[0] != BALL], conf=CONF)
+    assert out == no_ball and BALL not in [c for c, *_ in out]
+
+
+class _Boxes:
+    def __init__(self, rows):
+        self.cls = [r[0] for r in rows]
+        self.conf = [r[1] for r in rows]
+        self.xywhn = [r[2:] for r in rows]
+
+
+def _run_main(tmp_path, monkeypatch, extra, frames):
+    """Runs pseudo_label.main on fake predictions. frames: {split: {name: (preds, auto_rows)}}."""
+    import sys
+    import types
+
+    from ml.spark import pseudo_label
+    from ml.spark.classes import load_classes
+
+    src = tmp_path / "src"
+    for split in ("train", "val"):
+        (src / "images" / split).mkdir(parents=True)
+        (src / "labels" / split).mkdir(parents=True)
+        for name, (_, auto) in frames.get(split, {}).items():
+            (src / "images" / split / name).write_bytes(b"")
+            (src / "labels" / split / name.replace(".jpg", ".txt")).write_text(
+                "".join(" ".join(map(str, r)) + "\n" for r in auto))
+
+    class FakeYOLO:
+        def __init__(self, path):
+            self.names = load_classes()
+
+        def predict(self, source, **kw):
+            assert kw["conf"] <= 0.15
+            split = Path(source).name
+            return iter([types.SimpleNamespace(path=str(Path(source) / n), boxes=_Boxes(p))
+                         for n, (p, _) in frames.get(split, {}).items()])
+
+    monkeypatch.setitem(sys.modules, "ultralytics", types.SimpleNamespace(YOLO=FakeYOLO))
+    out = tmp_path / "out"
+    monkeypatch.setattr(sys, "argv", ["pl", "--weights", "w.pt", "--src", str(src), "--out", str(out), *extra])
+    pseudo_label.main()
+    return out
+
+
+def test_main_ball_from_model_writes_model_balls_and_records_the_option(tmp_path, monkeypatch):
+    import json
+    frames = {"train": {"v_00001.jpg": ([(BALL, 0.8, 0.3, 0.3, 0.02, 0.02), (0, 0.9, 0.6, 0.5, 0.05, 0.2)],
+                                        [(BALL, 0.7, 0.7, 0.02, 0.02)]),
+                        # an auto ball, but round 4 is unsure (0.5): kept without a ball, and counted
+                        "v_00002.jpg": ([(BALL, 0.5, 0.7, 0.7, 0.02, 0.02)], [(BALL, 0.7, 0.7, 0.02, 0.02)])}}
+    out = _run_main(tmp_path, monkeypatch, ["--ball-from-model", "0.6", "--every", "1"], frames)
+    rows = [line.split() for line in (out / "labels" / "train" / "v_00001.txt").read_text().splitlines()]
+    assert [r[0] for r in rows].count("1") == 1 and ["1", "0.300000", "0.300000", "0.020000", "0.020000"] in rows
+    summary = json.loads((out / "label_summary.json").read_text())
+    assert summary["ball_from_model"] == 0.6 and summary["clean_ball"] is False
+    assert summary["counts"]["ball"] == 1 and summary["kept_unlabelled_ball_candidate"] == 1
+    assert (out / "labels" / "train" / "v_00002.txt").read_text() == ""
+
+
+def test_ball_from_model_and_clean_ball_are_mutually_exclusive(tmp_path, monkeypatch, capsys):
+    with pytest.raises(SystemExit):
+        _run_main(tmp_path, monkeypatch, ["--ball-from-model", "0.6", "--clean-ball"], {})
+    assert "not allowed with" in capsys.readouterr().err

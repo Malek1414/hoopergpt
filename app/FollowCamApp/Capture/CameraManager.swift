@@ -22,9 +22,13 @@ final class CameraManager: NSObject, ObservableObject,
 
     let session = AVCaptureSession()
     let previewLayer: AVCaptureVideoPreviewLayer
-    /// Called on the vision queue with the newest frame. A frame that arrives
-    /// while the previous call is still running is skipped, never queued.
-    var onFrame: ((CVPixelBuffer) -> Void)?
+    /// Called on the vision queue with the newest frame and its presentation time (seconds on the
+    /// host clock, the same clock as `CACurrentMediaTime`). A frame that arrives while the previous
+    /// call is still running is skipped, never queued.
+    var onFrame: ((CVPixelBuffer, TimeInterval) -> Void)?
+    /// Every raw sample, on the capture queue, before any analysis: video (`true`) and audio. The
+    /// live stream takes these, so viewers see the clean picture and never an overlay.
+    var onSample: ((CMSampleBuffer, Bool) -> Void)?
 
     @Published var isRecording = false
     @Published var saveState: SaveState = .idle
@@ -61,7 +65,7 @@ final class CameraManager: NSObject, ObservableObject,
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         output.setSampleBufferDelegate(self, queue: queue)
         if session.canAddOutput(output) { session.addOutput(output) }
-        if let conn = output.connection(with: .video) { conn.videoOrientation = .portrait }
+        if let conn = output.connection(with: .video), conn.isVideoRotationAngleSupported(90) { conn.videoRotationAngle = 90 }
         session.commitConfiguration()
     }
 
@@ -120,6 +124,11 @@ final class CameraManager: NSObject, ObservableObject,
 
     func startRecording() {
         ensureAudio { [self] in beginWriting() }
+    }
+
+    /// Attaches the microphone (asking once) so a live stream has sound.
+    func prepareAudio(then: @escaping () -> Void = {}) {
+        ensureAudio { DispatchQueue.main.async(execute: then) }
     }
 
     /// On `queue`.
@@ -222,6 +231,7 @@ final class CameraManager: NSObject, ObservableObject,
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
+        onSample?(sampleBuffer, !(output is AVCaptureAudioDataOutput))
         if output is AVCaptureAudioDataOutput {
             // Audio only joins once the first video frame has opened the
             // session; a sample before that has nothing to be timed against.
@@ -247,8 +257,9 @@ final class CameraManager: NSObject, ObservableObject,
         // slow detection costs the tracker a frame, never the recording.
         guard let onFrame, !visionBusy else { return }
         visionBusy = true
+        let pts = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sampleBuffer))
         visionQueue.async { [weak self] in
-            onFrame(pixelBuffer)
+            onFrame(pixelBuffer, pts)
             self?.queue.async { self?.visionBusy = false }
         }
     }

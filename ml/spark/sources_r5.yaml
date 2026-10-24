@@ -1,0 +1,9 @@
+# Round 5 sources (see configs/m_1280_r5.yaml): the YouTube frames with their ball frames back, the
+# balls labelled by round 4 at >= 0.6 (pseudo_label.py --ball-from-model 0.6). The Roboflow sets are
+# linked into data/spark/sources_r5 from round 2's import; the bootstrap set is left out (COCO
+# person/ball auto-labels, no hoops or referees).
+sources:
+  - name: youtube_tier2
+    kind: local
+    path: data/spark/raw/youtube_tier2/pseudo_r5
+    names: {0: player, 1: ball, 2: hoop, 3: referee}

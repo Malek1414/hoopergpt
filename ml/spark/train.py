@@ -17,7 +17,8 @@ REPO = Path(__file__).resolve().parents[2]
 # unified pool and can starve the shared Spark (one run already froze it)
 DEFAULTS = {"batch": 8, "patience": 20, "fraction": 1.0, "optimizer": "auto", "cos_lr": False,
             "scale": 0.5, "copy_paste": 0.0, "close_mosaic": 10, "workers": 8}
-ALLOWED = {"model", "imgsz", "epochs", *DEFAULTS}
+# lr0 has no default here: it reaches ultralytics only when a config sets it
+ALLOWED = {"model", "imgsz", "epochs", "lr0", *DEFAULTS}
 
 
 def gpu_fraction(limit_gb: float, total_bytes: int) -> float | None:

@@ -1,0 +1,62 @@
+import SwiftUI
+
+/// One accent (the printed parts' orange), red only for REC and LIVE, servo blue for the rig.
+enum Theme {
+    static let accent = Color(red: 0.92, green: 0.39, blue: 0.08)
+    static let servo = Color(red: 0.25, green: 0.52, blue: 1.0)
+    static let rec = Color(red: 1.0, green: 0.23, blue: 0.19)
+    static let muted = Color.white.opacity(0.6)
+}
+
+/// A Liquid Glass status pill: lamp, label, optional value. Tappable.
+struct GlassPill: View {
+    let label: String
+    let on: Bool
+    let color: Color
+    var value: String?
+    var pulsing = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(on ? color : Color.white.opacity(0.25))
+                    .frame(width: 7, height: 7)
+                    .shadow(color: on ? color.opacity(0.8) : .clear, radius: 4)
+                    .phaseAnimator([1.0, 0.35]) { c, phase in c.opacity(pulsing ? phase : 1) }
+                Text(value ?? label)
+                    .font(.system(size: 13, weight: .semibold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(on ? .white : Theme.muted)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .capsule)
+    }
+}
+
+/// Camera-idiom shutter on glass: red core morphs to a rounded square while recording.
+struct ShutterButton: View {
+    let isRecording: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle()
+                    .strokeBorder(.white, lineWidth: 4)
+                    .frame(width: 78, height: 78)
+                RoundedRectangle(cornerRadius: isRecording ? 8 : 31)
+                    .fill(Theme.rec)
+                    .frame(width: isRecording ? 32 : 62, height: isRecording ? 32 : 62)
+            }
+            .frame(width: 92, height: 92)
+            .animation(.spring(duration: 0.3, bounce: 0.3), value: isRecording)
+        }
+        .buttonStyle(.plain)
+        .glassEffect(.regular.interactive(), in: .circle)
+        .sensoryFeedback(.impact(weight: .heavy), trigger: isRecording)
+    }
+}

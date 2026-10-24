@@ -7,7 +7,7 @@
 2. Exports CoreML for the phone's portrait camera: 736x1280 (w x h), half precision, YOLO26's
    NMS-free head (rows of x1, y1, x2, y2, score, class).
 3. Writes app/Models/HooperDetector.mlpackage (gitignored, compiled into the app by a build
-   phase when present) and app/FollowCamApp/DetectorConfig.swift.
+   phase when present) and app/FollowCamApp/Vision/DetectorConfig.swift.
 
 Needs coremltools, which is tested against torch 2.7, so the Makefile runs this in a pinned
 Python 3.12 environment rather than ml/.venv.
@@ -94,7 +94,7 @@ def main() -> None:
     if dest.exists():
         shutil.rmtree(dest)
     shutil.move(str(exported), dest)
-    (APP / "FollowCamApp" / "DetectorConfig.swift").write_text(render_config(thresholds, a.width, a.height, summary))
+    (APP / "FollowCamApp" / "Vision" / "DetectorConfig.swift").write_text(render_config(thresholds, a.width, a.height, summary))
     report = {"weights": str(a.weights), "model": str(dest), "thresholds": thresholds, "summary": summary}
     (APP / "Models" / "export.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1))

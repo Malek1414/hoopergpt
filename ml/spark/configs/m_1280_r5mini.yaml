@@ -1,0 +1,12 @@
+# Mini round 5 (hackathon window, 24 Oct): round 4's weights fine-tuned 8 epochs on the round-2 dataset,
+# which still has the YouTube frames with balls (round 3/4 dropped them). Full round 5: m_1280_r5.yaml.
+model: runs/spark/m_1280_clean100/weights/best.pt
+imgsz: 1280
+epochs: 8
+batch: 8
+patience: 8
+optimizer: auto
+cos_lr: true
+scale: 0.5
+copy_paste: 0.3
+close_mosaic: 2

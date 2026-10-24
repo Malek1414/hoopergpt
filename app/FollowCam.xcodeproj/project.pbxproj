@@ -7,25 +7,61 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1F334A9711C4BF1BB2AE7291 /* PanController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBAD033B44B0D81E19DEF423 /* PanController.swift */; };
-		31060A37FB973E1996461024 /* WhoopSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632C5AA127A15B6E1A51E3FC /* WhoopSync.swift */; };
-		34AA9F20F9986847327EC9AB /* DetectorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 749E21CE00C6F7BCC89A0180 /* DetectorConfig.swift */; };
-		3C460C1250B13AD3561A4FD4 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2479A6A0DD2BA09BED009DD3 /* CameraManager.swift */; };
-		4688E63E58AAB22B8645D923 /* SubjectTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D27AF71E7F3F13A47A666EAE /* SubjectTracker.swift */; };
+		00F7952B2EE4F3A159B1468B /* TrackOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B789895196F8DE749E3374 /* TrackOverlay.swift */; };
+		0539E0C9A5F4E3A733F0C865 /* Possession.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAD9CF7BEAFFF7798A9E3FA2 /* Possession.swift */; };
+		09EE812C47239F21F10391F0 /* ScoreBugRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5565202269D377D8A354440A /* ScoreBugRenderer.swift */; };
+		0A60B5A60B3630E5E0BC908C /* AutoFollow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 689392B0D8F4300F6AF7E9FF /* AutoFollow.swift */; };
+		0C114E8D0E0D97EDEE68AD54 /* ClockSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000CE9C34B80D9634ABA4B9D /* ClockSync.swift */; };
+		0C8435FC1FA5C4F151AB5E13 /* PossessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6218A0431E81787DCFDE0FF6 /* PossessionTests.swift */; };
+		0EE64D06858CEAA211B0E4A6 /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A06A9C1BB527FCEF531BA921 /* CameraManager.swift */; };
+		0FF9018044830DB9CC383530 /* Sidecar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 406247785C0CD19839146321 /* Sidecar.swift */; };
+		12D6096958734BF07A723FD6 /* HooperVision.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F35FA1AF50D4513D3A5A8AA /* HooperVision.swift */; };
+		17CA6E37152E47238359121E /* TrackBookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D8743C2FCFBCBCC1B3AF91 /* TrackBookTests.swift */; };
+		18437F7CCC36AE1B936FE468 /* SessionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E66013AFD24F58284C612C /* SessionCoordinator.swift */; };
+		1DB7D87B8860E1D5EF6C07AE /* WhoopSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8566BC872CCB4D7A4BE848A4 /* WhoopSync.swift */; };
+		1FE54671DCCF29907D099A7F /* SubjectTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D846CF5453A8179D52AD587 /* SubjectTracker.swift */; };
+		1FFF8CE8F308C7934AEC119D /* ShotDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A1671FE23668D4497DF0E2 /* ShotDetectorTests.swift */; };
+		38F74310285FBA9DEDF63933 /* GameReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83780F23EB3049C874EC92E7 /* GameReportView.swift */; };
+		3EABFCBA519E99F735657789 /* JerseyVotesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 258FFCA66760A639B7597C89 /* JerseyVotesTests.swift */; };
+		3FC851803D81EECF6EF2AB68 /* HeartRateMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 612E5C4071C172461AC1CA77 /* HeartRateMonitor.swift */; };
+		417B00E18D41BE94F45B7645 /* JerseyVotes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A9109E8C55C4C965BD7FED2 /* JerseyVotes.swift */; };
+		423D75399EC71F7A6B40EE0F /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432E4E8923F9DF063CB49FBF /* Theme.swift */; };
 		4AE28DC32ECBB84519DC77CA /* HeartRateParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */; };
-		4CBB1126A1B5D1648FC5D3A7 /* FollowCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49DD7F31670DA6C2822E32AA /* FollowCamApp.swift */; };
-		6EBDA3D9E94CA76083ADE4AC /* Detection.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFD49BABB68012CEA7699532 /* Detection.swift */; };
-		7390F37E50A07239A33B0CDA /* HooperVision.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB428588909C33386A95E7BE /* HooperVision.swift */; };
+		4E0C833F38413C399E570CFE /* JerseyReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF65B4A18C7616706923F03 /* JerseyReader.swift */; };
+		5676242A25CC402448A012F8 /* ModelCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA7AE5F5AAE34D8F582604A /* ModelCard.swift */; };
+		57684433338C1075DF2B9FBF /* DetectorConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D10B10D8970F939747441E3 /* DetectorConfig.swift */; };
+		57E73A63D6777EFF46941906 /* Logboard in Frameworks */ = {isa = PBXBuildFile; productRef = F33155EA6B5C1F250E9C8D78 /* Logboard */; };
+		60745F642FA27CE1ABBF28E4 /* CoverageFusion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75881C77A6D0D12952B965E9 /* CoverageFusion.swift */; };
+		63AE844DDBE54E8CFAA110B1 /* MultiCamMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7274F440D62E545D5597FC /* MultiCamMessageTests.swift */; };
+		6D1B955CA3D5C3982E87A4BF /* MultiCamMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43197CF50849A6629BC98357 /* MultiCamMessage.swift */; };
+		6DF99A8D75FA57B0A024B957 /* LiveControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BFA85A30C3CAD737960A65 /* LiveControls.swift */; };
+		6ED46124A163EF51A9D251A0 /* TrackBook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053350928D7942AF993E6111 /* TrackBook.swift */; };
+		7F3CAF22975B311B0F6ED73E /* StreamTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 519196EF718DFD7549E01CAB /* StreamTarget.swift */; };
 		7FAAA8557F3D15A669FFF606 /* HooperVisionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78134FB86D46E8F32D93E002 /* HooperVisionTests.swift */; };
-		823722707F1FD7AEABF6B588 /* MotionLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30232EE2CBCA59A33067643 /* MotionLevel.swift */; };
+		87077EB87DF2F21FCADEBDE8 /* ViewMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C00B0A23CE3C21E3777F8D /* ViewMapping.swift */; };
+		89AEC38029670CFB306D50E4 /* StreamTargetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF9849C5856D485E6466801 /* StreamTargetTests.swift */; };
 		96C4D596E6C70F3922100662 /* DetectionDecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E25472DC68C06037E6AC3E /* DetectionDecodingTests.swift */; };
+		98431DBD452CFFA4041875C0 /* MotionLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F0EE5AD3A614CB39D20FB11 /* MotionLevel.swift */; };
 		9B4687AE6CBB45C15C5B65F2 /* PanControlLawTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0563E490BA6CDBEA0135CF56 /* PanControlLawTests.swift */; };
-		9E4BA78F2467D3487193885A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512C980E0C1BBE497EE5CEF2 /* ContentView.swift */; };
-		BDCA9733E84E270680CB54AD /* HeartRateMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C360BF264F92282F9111E41 /* HeartRateMonitor.swift */; };
+		9D8BE3D5773D33CE128447C1 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = B303E3685BC68426BAABC422 /* Track.swift */; };
+		B250DEB0D3353D72D2E982A3 /* RTMPHaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5646EDB4B4A52239A86E1D53 /* RTMPHaishinKit */; };
 		C554DB2A79D4E20A2C10C7DB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 492E3E4506A5789A0926E146 /* Assets.xcassets */; };
 		C72A3EE3A70AD1181BD818A7 /* court_portrait.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 1DDEA686F4865FC9452C7E09 /* court_portrait.jpg */; };
+		C825E0935F14004DDC1ABDBD /* ClockSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88F6E7106E5F71DC4052A62C /* ClockSyncTests.swift */; };
+		C894BD779DBF83A3CBE278E1 /* SidecarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F23C0C8A273B6E5E1821127A /* SidecarTests.swift */; };
+		CB920E7D24E9AC6C4CE1DFA0 /* CoverageFusionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A85DD8BEEF6967693A12140C /* CoverageFusionTests.swift */; };
+		CC12DF4CC53FB6FC47A67727 /* LiveStreamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFB4EC3237393C684BBE7F9A /* LiveStreamer.swift */; };
+		CC32BB15BE7C24FA7388B1A3 /* ViewMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805B42F40ED39666ABA83F03 /* ViewMappingTests.swift */; };
 		CD5261AC194487A829670331 /* AutoFollowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AD75F01AA9F7D33CB4541B /* AutoFollowTests.swift */; };
-		DBFD554578FBAC467FBE8BB5 /* AutoFollow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D2412EEE097B19E07F83908 /* AutoFollow.swift */; };
+		D011C47014ABC069FB8EB637 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91DEBE131F8B525DE0109C8 /* ContentView.swift */; };
+		D2DF8763AC8A9068AC292CC0 /* FollowCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53DC5E9CC455A8436818171 /* FollowCamApp.swift */; };
+		E4E7F4487A32BD1B25FBAD2A /* GameFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59DF935C0D2A1D023BAB77F6 /* GameFrame.swift */; };
+		E868F147D7FB44E0CBE4F422 /* ShotDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49AA84980F35F6BD144D7246 /* ShotDetector.swift */; };
+		EDE1FE68FF9598E30FF904FA /* PanController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA5979441D24C8CE57DCD736 /* PanController.swift */; };
+		F1E4AA00EC0E196CA2185E5F /* GameStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AFDC79C7226B0CF8D0BB900 /* GameStats.swift */; };
+		F643B1E5786157D0BD09E39E /* GameStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D5A440439EEFDB31EE2BB15 /* GameStatsTests.swift */; };
+		FE13F30775FECB25903A623E /* HaishinKit in Frameworks */ = {isa = PBXBuildFile; productRef = BCD72E6B2AC09B631AB4AE26 /* HaishinKit */; };
+		FF75599C16B557A8A297295F /* Detection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 181E63E6764A4B1514039001 /* Detection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,30 +75,96 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		000CE9C34B80D9634ABA4B9D /* ClockSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSync.swift; sourceTree = "<group>"; };
+		053350928D7942AF993E6111 /* TrackBook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackBook.swift; sourceTree = "<group>"; };
 		0563E490BA6CDBEA0135CF56 /* PanControlLawTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanControlLawTests.swift; sourceTree = "<group>"; };
+		0D5A440439EEFDB31EE2BB15 /* GameStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStatsTests.swift; sourceTree = "<group>"; };
+		0D846CF5453A8179D52AD587 /* SubjectTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTracker.swift; sourceTree = "<group>"; };
+		181E63E6764A4B1514039001 /* Detection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Detection.swift; sourceTree = "<group>"; };
+		1A9109E8C55C4C965BD7FED2 /* JerseyVotes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JerseyVotes.swift; sourceTree = "<group>"; };
+		1AFDC79C7226B0CF8D0BB900 /* GameStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStats.swift; sourceTree = "<group>"; };
 		1D8CA07A19A2A49C4C6D605F /* FollowCamTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = FollowCamTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DDEA686F4865FC9452C7E09 /* court_portrait.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = court_portrait.jpg; sourceTree = "<group>"; };
-		2479A6A0DD2BA09BED009DD3 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
-		2C360BF264F92282F9111E41 /* HeartRateMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateMonitor.swift; sourceTree = "<group>"; };
-		2D2412EEE097B19E07F83908 /* AutoFollow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFollow.swift; sourceTree = "<group>"; };
+		21A1671FE23668D4497DF0E2 /* ShotDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotDetectorTests.swift; sourceTree = "<group>"; };
+		258FFCA66760A639B7597C89 /* JerseyVotesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JerseyVotesTests.swift; sourceTree = "<group>"; };
+		2CF65B4A18C7616706923F03 /* JerseyReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JerseyReader.swift; sourceTree = "<group>"; };
+		3D10B10D8970F939747441E3 /* DetectorConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectorConfig.swift; sourceTree = "<group>"; };
+		3F35FA1AF50D4513D3A5A8AA /* HooperVision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HooperVision.swift; sourceTree = "<group>"; };
+		3FA7AE5F5AAE34D8F582604A /* ModelCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelCard.swift; sourceTree = "<group>"; };
+		406247785C0CD19839146321 /* Sidecar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sidecar.swift; sourceTree = "<group>"; };
+		43197CF50849A6629BC98357 /* MultiCamMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCamMessage.swift; sourceTree = "<group>"; };
+		432E4E8923F9DF063CB49FBF /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		492E3E4506A5789A0926E146 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		49DD7F31670DA6C2822E32AA /* FollowCamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowCamApp.swift; sourceTree = "<group>"; };
-		512C980E0C1BBE497EE5CEF2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		632C5AA127A15B6E1A51E3FC /* WhoopSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhoopSync.swift; sourceTree = "<group>"; };
-		749E21CE00C6F7BCC89A0180 /* DetectorConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectorConfig.swift; sourceTree = "<group>"; };
+		49AA84980F35F6BD144D7246 /* ShotDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotDetector.swift; sourceTree = "<group>"; };
+		49E66013AFD24F58284C612C /* SessionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCoordinator.swift; sourceTree = "<group>"; };
+		4F0EE5AD3A614CB39D20FB11 /* MotionLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionLevel.swift; sourceTree = "<group>"; };
+		519196EF718DFD7549E01CAB /* StreamTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTarget.swift; sourceTree = "<group>"; };
+		5565202269D377D8A354440A /* ScoreBugRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreBugRenderer.swift; sourceTree = "<group>"; };
+		59DF935C0D2A1D023BAB77F6 /* GameFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFrame.swift; sourceTree = "<group>"; };
+		612E5C4071C172461AC1CA77 /* HeartRateMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateMonitor.swift; sourceTree = "<group>"; };
+		6218A0431E81787DCFDE0FF6 /* PossessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PossessionTests.swift; sourceTree = "<group>"; };
+		62BFA85A30C3CAD737960A65 /* LiveControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveControls.swift; sourceTree = "<group>"; };
+		65B789895196F8DE749E3374 /* TrackOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackOverlay.swift; sourceTree = "<group>"; };
+		689392B0D8F4300F6AF7E9FF /* AutoFollow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFollow.swift; sourceTree = "<group>"; };
+		6E7274F440D62E545D5597FC /* MultiCamMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCamMessageTests.swift; sourceTree = "<group>"; };
+		75881C77A6D0D12952B965E9 /* CoverageFusion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverageFusion.swift; sourceTree = "<group>"; };
 		78134FB86D46E8F32D93E002 /* HooperVisionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HooperVisionTests.swift; sourceTree = "<group>"; };
+		805B42F40ED39666ABA83F03 /* ViewMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMappingTests.swift; sourceTree = "<group>"; };
+		83780F23EB3049C874EC92E7 /* GameReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameReportView.swift; sourceTree = "<group>"; };
+		8566BC872CCB4D7A4BE848A4 /* WhoopSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhoopSync.swift; sourceTree = "<group>"; };
+		88F6E7106E5F71DC4052A62C /* ClockSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSyncTests.swift; sourceTree = "<group>"; };
 		99E25472DC68C06037E6AC3E /* DetectionDecodingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionDecodingTests.swift; sourceTree = "<group>"; };
+		A06A9C1BB527FCEF531BA921 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
+		A85DD8BEEF6967693A12140C /* CoverageFusionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverageFusionTests.swift; sourceTree = "<group>"; };
 		AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartRateParsingTests.swift; sourceTree = "<group>"; };
-		B30232EE2CBCA59A33067643 /* MotionLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionLevel.swift; sourceTree = "<group>"; };
-		CBAD033B44B0D81E19DEF423 /* PanController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanController.swift; sourceTree = "<group>"; };
-		D27AF71E7F3F13A47A666EAE /* SubjectTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectTracker.swift; sourceTree = "<group>"; };
-		DB428588909C33386A95E7BE /* HooperVision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HooperVision.swift; sourceTree = "<group>"; };
+		B303E3685BC68426BAABC422 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
+		CA5979441D24C8CE57DCD736 /* PanController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanController.swift; sourceTree = "<group>"; };
+		D1D8743C2FCFBCBCC1B3AF91 /* TrackBookTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackBookTests.swift; sourceTree = "<group>"; };
+		D6C00B0A23CE3C21E3777F8D /* ViewMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMapping.swift; sourceTree = "<group>"; };
+		DFF9849C5856D485E6466801 /* StreamTargetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTargetTests.swift; sourceTree = "<group>"; };
 		E1AD75F01AA9F7D33CB4541B /* AutoFollowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFollowTests.swift; sourceTree = "<group>"; };
+		EAD9CF7BEAFFF7798A9E3FA2 /* Possession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Possession.swift; sourceTree = "<group>"; };
 		ED27DB56697DF2DCFAE1D0E2 /* FollowCam.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FollowCam.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		EFD49BABB68012CEA7699532 /* Detection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Detection.swift; sourceTree = "<group>"; };
+		EFB4EC3237393C684BBE7F9A /* LiveStreamer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStreamer.swift; sourceTree = "<group>"; };
+		F23C0C8A273B6E5E1821127A /* SidecarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidecarTests.swift; sourceTree = "<group>"; };
+		F53DC5E9CC455A8436818171 /* FollowCamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FollowCamApp.swift; sourceTree = "<group>"; };
+		F91DEBE131F8B525DE0109C8 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		CA7367C3872B43E6F7DA8B4E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FE13F30775FECB25903A623E /* HaishinKit in Frameworks */,
+				B250DEB0D3353D72D2E982A3 /* RTMPHaishinKit in Frameworks */,
+				57E73A63D6777EFF46941906 /* Logboard in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		267705B16F913086D8A8BD09 /* MultiCam */ = {
+			isa = PBXGroup;
+			children = (
+				000CE9C34B80D9634ABA4B9D /* ClockSync.swift */,
+				75881C77A6D0D12952B965E9 /* CoverageFusion.swift */,
+				43197CF50849A6629BC98357 /* MultiCamMessage.swift */,
+				49E66013AFD24F58284C612C /* SessionCoordinator.swift */,
+				406247785C0CD19839146321 /* Sidecar.swift */,
+			);
+			path = MultiCam;
+			sourceTree = "<group>";
+		};
+		42EFBFBAD989623EADAEBA83 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				A06A9C1BB527FCEF531BA921 /* CameraManager.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
 		472FB90AA50E3EB22D1AE930 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -72,35 +174,96 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		6A54C14E63633816CDA98F5D /* Vision */ = {
+			isa = PBXGroup;
+			children = (
+				689392B0D8F4300F6AF7E9FF /* AutoFollow.swift */,
+				181E63E6764A4B1514039001 /* Detection.swift */,
+				3D10B10D8970F939747441E3 /* DetectorConfig.swift */,
+				3F35FA1AF50D4513D3A5A8AA /* HooperVision.swift */,
+				3FA7AE5F5AAE34D8F582604A /* ModelCard.swift */,
+				0D846CF5453A8179D52AD587 /* SubjectTracker.swift */,
+				B303E3685BC68426BAABC422 /* Track.swift */,
+				053350928D7942AF993E6111 /* TrackBook.swift */,
+				D6C00B0A23CE3C21E3777F8D /* ViewMapping.swift */,
+			);
+			path = Vision;
+			sourceTree = "<group>";
+		};
+		76ED614305CC2E2859F25D03 /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				EFB4EC3237393C684BBE7F9A /* LiveStreamer.swift */,
+				5565202269D377D8A354440A /* ScoreBugRenderer.swift */,
+				519196EF718DFD7549E01CAB /* StreamTarget.swift */,
+			);
+			path = Live;
+			sourceTree = "<group>";
+		};
+		7C12D6EB8177114A45B1D9E8 /* Viewfinder */ = {
+			isa = PBXGroup;
+			children = (
+				65B789895196F8DE749E3374 /* TrackOverlay.swift */,
+			);
+			path = Viewfinder;
+			sourceTree = "<group>";
+		};
 		9596D8D7ADE21585C30352FD /* FollowCamTests */ = {
 			isa = PBXGroup;
 			children = (
 				E1AD75F01AA9F7D33CB4541B /* AutoFollowTests.swift */,
+				88F6E7106E5F71DC4052A62C /* ClockSyncTests.swift */,
 				1DDEA686F4865FC9452C7E09 /* court_portrait.jpg */,
+				A85DD8BEEF6967693A12140C /* CoverageFusionTests.swift */,
 				99E25472DC68C06037E6AC3E /* DetectionDecodingTests.swift */,
+				0D5A440439EEFDB31EE2BB15 /* GameStatsTests.swift */,
 				AFA566AC1A7E568CE80348D5 /* HeartRateParsingTests.swift */,
 				78134FB86D46E8F32D93E002 /* HooperVisionTests.swift */,
+				258FFCA66760A639B7597C89 /* JerseyVotesTests.swift */,
+				6E7274F440D62E545D5597FC /* MultiCamMessageTests.swift */,
 				0563E490BA6CDBEA0135CF56 /* PanControlLawTests.swift */,
+				6218A0431E81787DCFDE0FF6 /* PossessionTests.swift */,
+				21A1671FE23668D4497DF0E2 /* ShotDetectorTests.swift */,
+				F23C0C8A273B6E5E1821127A /* SidecarTests.swift */,
+				DFF9849C5856D485E6466801 /* StreamTargetTests.swift */,
+				D1D8743C2FCFBCBCC1B3AF91 /* TrackBookTests.swift */,
+				805B42F40ED39666ABA83F03 /* ViewMappingTests.swift */,
 			);
 			path = FollowCamTests;
+			sourceTree = "<group>";
+		};
+		B83FD03B50DB5BD35ED07828 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				F91DEBE131F8B525DE0109C8 /* ContentView.swift */,
+				83780F23EB3049C874EC92E7 /* GameReportView.swift */,
+				62BFA85A30C3CAD737960A65 /* LiveControls.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		C6B20103CC1CEB781D2F9BD2 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				432E4E8923F9DF063CB49FBF /* Theme.swift */,
+			);
+			path = Design;
 			sourceTree = "<group>";
 		};
 		C96C61BDA689E040CDE67790 /* FollowCamApp */ = {
 			isa = PBXGroup;
 			children = (
 				492E3E4506A5789A0926E146 /* Assets.xcassets */,
-				2D2412EEE097B19E07F83908 /* AutoFollow.swift */,
-				2479A6A0DD2BA09BED009DD3 /* CameraManager.swift */,
-				512C980E0C1BBE497EE5CEF2 /* ContentView.swift */,
-				EFD49BABB68012CEA7699532 /* Detection.swift */,
-				749E21CE00C6F7BCC89A0180 /* DetectorConfig.swift */,
-				49DD7F31670DA6C2822E32AA /* FollowCamApp.swift */,
-				2C360BF264F92282F9111E41 /* HeartRateMonitor.swift */,
-				DB428588909C33386A95E7BE /* HooperVision.swift */,
-				B30232EE2CBCA59A33067643 /* MotionLevel.swift */,
-				CBAD033B44B0D81E19DEF423 /* PanController.swift */,
-				D27AF71E7F3F13A47A666EAE /* SubjectTracker.swift */,
-				632C5AA127A15B6E1A51E3FC /* WhoopSync.swift */,
+				EF23AFEF2F81E09F5E223FDC /* App */,
+				42EFBFBAD989623EADAEBA83 /* Capture */,
+				C6B20103CC1CEB781D2F9BD2 /* Design */,
+				E8709995031C9AB48E3E844A /* Game */,
+				76ED614305CC2E2859F25D03 /* Live */,
+				267705B16F913086D8A8BD09 /* MultiCam */,
+				FAEFA2438AD6F6ADD2B54005 /* Rig */,
+				B83FD03B50DB5BD35ED07828 /* Screens */,
+				7C12D6EB8177114A45B1D9E8 /* Viewfinder */,
+				6A54C14E63633816CDA98F5D /* Vision */,
 			);
 			path = FollowCamApp;
 			sourceTree = "<group>";
@@ -112,6 +275,38 @@
 				9596D8D7ADE21585C30352FD /* FollowCamTests */,
 				472FB90AA50E3EB22D1AE930 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		E8709995031C9AB48E3E844A /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				59DF935C0D2A1D023BAB77F6 /* GameFrame.swift */,
+				1AFDC79C7226B0CF8D0BB900 /* GameStats.swift */,
+				2CF65B4A18C7616706923F03 /* JerseyReader.swift */,
+				1A9109E8C55C4C965BD7FED2 /* JerseyVotes.swift */,
+				EAD9CF7BEAFFF7798A9E3FA2 /* Possession.swift */,
+				49AA84980F35F6BD144D7246 /* ShotDetector.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		EF23AFEF2F81E09F5E223FDC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F53DC5E9CC455A8436818171 /* FollowCamApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FAEFA2438AD6F6ADD2B54005 /* Rig */ = {
+			isa = PBXGroup;
+			children = (
+				612E5C4071C172461AC1CA77 /* HeartRateMonitor.swift */,
+				4F0EE5AD3A614CB39D20FB11 /* MotionLevel.swift */,
+				CA5979441D24C8CE57DCD736 /* PanController.swift */,
+				8566BC872CCB4D7A4BE848A4 /* WhoopSync.swift */,
+			);
+			path = Rig;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -143,6 +338,7 @@
 				B5C33460D7AE52E502EC9271 /* Sources */,
 				1A396FB427441F05DB735D3F /* Compile HooperGPT detector */,
 				5FA1AC8FCA1EF270C4765C06 /* Resources */,
+				CA7367C3872B43E6F7DA8B4E /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -150,6 +346,9 @@
 			);
 			name = FollowCam;
 			packageProductDependencies = (
+				BCD72E6B2AC09B631AB4AE26 /* HaishinKit */,
+				5646EDB4B4A52239A86E1D53 /* RTMPHaishinKit */,
+				F33155EA6B5C1F250E9C8D78 /* Logboard */,
 			);
 			productName = FollowCam;
 			productReference = ED27DB56697DF2DCFAE1D0E2 /* FollowCam.app */;
@@ -165,6 +364,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					A25D4D605BD4943B96C90C09 = {
+						DevelopmentTeam = AHU398M2XY;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -178,6 +378,10 @@
 			);
 			mainGroup = E6A2068D5D37A2C057514F1A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				00CF932C024D90CE3073C0E4 /* XCRemoteSwiftPackageReference "HaishinKit.swift" */,
+				550166105EA3B453AB4CC55C /* XCRemoteSwiftPackageReference "Logboard" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 472FB90AA50E3EB22D1AE930 /* Products */;
 			projectDirPath = "";
@@ -235,18 +439,40 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DBFD554578FBAC467FBE8BB5 /* AutoFollow.swift in Sources */,
-				3C460C1250B13AD3561A4FD4 /* CameraManager.swift in Sources */,
-				9E4BA78F2467D3487193885A /* ContentView.swift in Sources */,
-				6EBDA3D9E94CA76083ADE4AC /* Detection.swift in Sources */,
-				34AA9F20F9986847327EC9AB /* DetectorConfig.swift in Sources */,
-				4CBB1126A1B5D1648FC5D3A7 /* FollowCamApp.swift in Sources */,
-				BDCA9733E84E270680CB54AD /* HeartRateMonitor.swift in Sources */,
-				7390F37E50A07239A33B0CDA /* HooperVision.swift in Sources */,
-				823722707F1FD7AEABF6B588 /* MotionLevel.swift in Sources */,
-				1F334A9711C4BF1BB2AE7291 /* PanController.swift in Sources */,
-				4688E63E58AAB22B8645D923 /* SubjectTracker.swift in Sources */,
-				31060A37FB973E1996461024 /* WhoopSync.swift in Sources */,
+				0A60B5A60B3630E5E0BC908C /* AutoFollow.swift in Sources */,
+				0EE64D06858CEAA211B0E4A6 /* CameraManager.swift in Sources */,
+				0C114E8D0E0D97EDEE68AD54 /* ClockSync.swift in Sources */,
+				D011C47014ABC069FB8EB637 /* ContentView.swift in Sources */,
+				60745F642FA27CE1ABBF28E4 /* CoverageFusion.swift in Sources */,
+				FF75599C16B557A8A297295F /* Detection.swift in Sources */,
+				57684433338C1075DF2B9FBF /* DetectorConfig.swift in Sources */,
+				D2DF8763AC8A9068AC292CC0 /* FollowCamApp.swift in Sources */,
+				E4E7F4487A32BD1B25FBAD2A /* GameFrame.swift in Sources */,
+				38F74310285FBA9DEDF63933 /* GameReportView.swift in Sources */,
+				F1E4AA00EC0E196CA2185E5F /* GameStats.swift in Sources */,
+				3FC851803D81EECF6EF2AB68 /* HeartRateMonitor.swift in Sources */,
+				12D6096958734BF07A723FD6 /* HooperVision.swift in Sources */,
+				4E0C833F38413C399E570CFE /* JerseyReader.swift in Sources */,
+				417B00E18D41BE94F45B7645 /* JerseyVotes.swift in Sources */,
+				6DF99A8D75FA57B0A024B957 /* LiveControls.swift in Sources */,
+				CC12DF4CC53FB6FC47A67727 /* LiveStreamer.swift in Sources */,
+				5676242A25CC402448A012F8 /* ModelCard.swift in Sources */,
+				98431DBD452CFFA4041875C0 /* MotionLevel.swift in Sources */,
+				6D1B955CA3D5C3982E87A4BF /* MultiCamMessage.swift in Sources */,
+				EDE1FE68FF9598E30FF904FA /* PanController.swift in Sources */,
+				0539E0C9A5F4E3A733F0C865 /* Possession.swift in Sources */,
+				09EE812C47239F21F10391F0 /* ScoreBugRenderer.swift in Sources */,
+				18437F7CCC36AE1B936FE468 /* SessionCoordinator.swift in Sources */,
+				E868F147D7FB44E0CBE4F422 /* ShotDetector.swift in Sources */,
+				0FF9018044830DB9CC383530 /* Sidecar.swift in Sources */,
+				7F3CAF22975B311B0F6ED73E /* StreamTarget.swift in Sources */,
+				1FE54671DCCF29907D099A7F /* SubjectTracker.swift in Sources */,
+				423D75399EC71F7A6B40EE0F /* Theme.swift in Sources */,
+				9D8BE3D5773D33CE128447C1 /* Track.swift in Sources */,
+				6ED46124A163EF51A9D251A0 /* TrackBook.swift in Sources */,
+				00F7952B2EE4F3A159B1468B /* TrackOverlay.swift in Sources */,
+				87077EB87DF2F21FCADEBDE8 /* ViewMapping.swift in Sources */,
+				1DB7D87B8860E1D5EF6C07AE /* WhoopSync.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -255,10 +481,21 @@
 			buildActionMask = 2147483647;
 			files = (
 				CD5261AC194487A829670331 /* AutoFollowTests.swift in Sources */,
+				C825E0935F14004DDC1ABDBD /* ClockSyncTests.swift in Sources */,
+				CB920E7D24E9AC6C4CE1DFA0 /* CoverageFusionTests.swift in Sources */,
 				96C4D596E6C70F3922100662 /* DetectionDecodingTests.swift in Sources */,
+				F643B1E5786157D0BD09E39E /* GameStatsTests.swift in Sources */,
 				4AE28DC32ECBB84519DC77CA /* HeartRateParsingTests.swift in Sources */,
 				7FAAA8557F3D15A669FFF606 /* HooperVisionTests.swift in Sources */,
+				3EABFCBA519E99F735657789 /* JerseyVotesTests.swift in Sources */,
+				63AE844DDBE54E8CFAA110B1 /* MultiCamMessageTests.swift in Sources */,
 				9B4687AE6CBB45C15C5B65F2 /* PanControlLawTests.swift in Sources */,
+				0C8435FC1FA5C4F151AB5E13 /* PossessionTests.swift in Sources */,
+				1FFF8CE8F308C7934AEC119D /* ShotDetectorTests.swift in Sources */,
+				C894BD779DBF83A3CBE278E1 /* SidecarTests.swift in Sources */,
+				89AEC38029670CFB306D50E4 /* StreamTargetTests.swift in Sources */,
+				17CA6E37152E47238359121E /* TrackBookTests.swift in Sources */,
+				CC32BB15BE7C24FA7388B1A3 /* ViewMappingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -396,15 +633,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = AHU398M2XY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Reads your heart rate strap's live broadcast.";
+				INFOPLIST_KEY_CFBundleDisplayName = HooperGPT;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Pairs nearby HooperGPT cameras and reads your heart rate strap.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Films the game and tracks the ball.";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Steers the FollowCam rig.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Finds the other HooperGPT cameras at the game and steers the FollowCam rig.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records the game's sound with the video.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves recordings.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -421,15 +660,17 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = AHU398M2XY;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Reads your heart rate strap's live broadcast.";
+				INFOPLIST_KEY_CFBundleDisplayName = HooperGPT;
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Pairs nearby HooperGPT cameras and reads your heart rate strap.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Films the game and tracks the ball.";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Steers the FollowCam rig.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Finds the other HooperGPT cameras at the game and steers the FollowCam rig.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Records the game's sound with the video.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Saves recordings.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -445,7 +686,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -463,7 +704,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -507,6 +748,43 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		00CF932C024D90CE3073C0E4 /* XCRemoteSwiftPackageReference "HaishinKit.swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/HaishinKit/HaishinKit.swift";
+			requirement = {
+				kind = exactVersion;
+				version = 2.2.5;
+			};
+		};
+		550166105EA3B453AB4CC55C /* XCRemoteSwiftPackageReference "Logboard" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/shogo4405/Logboard.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5646EDB4B4A52239A86E1D53 /* RTMPHaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00CF932C024D90CE3073C0E4 /* XCRemoteSwiftPackageReference "HaishinKit.swift" */;
+			productName = RTMPHaishinKit;
+		};
+		BCD72E6B2AC09B631AB4AE26 /* HaishinKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 00CF932C024D90CE3073C0E4 /* XCRemoteSwiftPackageReference "HaishinKit.swift" */;
+			productName = HaishinKit;
+		};
+		F33155EA6B5C1F250E9C8D78 /* Logboard */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 550166105EA3B453AB4CC55C /* XCRemoteSwiftPackageReference "Logboard" */;
+			productName = Logboard;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 15A740EF5E1E367C8B73AE0E /* Project object */;
 }
