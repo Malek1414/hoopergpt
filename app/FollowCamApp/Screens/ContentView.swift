@@ -755,6 +755,12 @@ struct ContentView: View {
                         showSettings = false
                         showGuide = true
                     }
+                    Button("Replay intro") {
+                        showSettings = false
+                        UserDefaults.standard.set(false, forKey: "didOnboardV2")
+                        onHome()
+                    }
+                    .disabled(camera.isRecording || isLive)
                 }
             }
             .navigationTitle("HooperGPT")
