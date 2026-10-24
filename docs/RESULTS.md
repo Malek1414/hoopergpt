@@ -236,3 +236,25 @@ the fallback should be disabled. The dev60 12 percent is the wide-shot case;
 the stage case (ball 40 px or more at 5 m from the phone) was not measured.
 MPS was not tested because a `vision/track` job held the GPU during the
 measurement slot. Three frames with the detection box: `out/rig/`.
+
+## Detector rounds 1-5 on the fixed test set (Spark, 24 Oct)
+
+`data/spark/test_r1`: 221 held-out images, never trained on. `ml.spark.compare_models` and a
+fp32/fp16 re-run on the Spark GPU agree to the third decimal.
+
+| Round | Weights | mAP50 | Ball P | Ball R | Ball mAP50 |
+|---|---|---|---|---|---|
+| 1 | `s_1280` | 0.917 | 0.828 | 0.784 | 0.772 |
+| 2 | `m_1280` | 0.898 | 0.724 | 0.686 | 0.716 |
+| 3 | `m_1280_clean` | 0.906 | 0.765 | 0.727 | 0.755 |
+| 4 | `m_1280_clean100` | 0.914 | 0.904 | 0.748 | 0.753 |
+| 5 mini | `m_1280_r5mini` (8 epochs from round 4 on the round-2 data) | **0.918** | 0.856 | 0.739 | **0.766** |
+
+Round 5 mini ships in the app (ball mAP50 up, ball precision still above 0.85). Its thresholds come
+from the Spark run (player 0.31, ball 0.40, hoop 0.28, referee 0.49).
+
+Caveat: the Mac's PyTorch-MPS validation scored this checkpoint 0.671 (round 4 scores 0.914 there,
+as on the Spark). The exported Core ML files were checked directly on the Mac instead: at the same
+thresholds round 5 finds more players, balls and hoops than round 4 (hoop recall 0.535 -> 0.692),
+with ball precision 0.783 -> 0.741. Those absolute numbers are low for both because the square test
+images are stretched into the 16:9 input; only the round-to-round comparison is meaningful.

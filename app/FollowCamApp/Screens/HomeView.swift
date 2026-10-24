@@ -161,7 +161,7 @@ struct HomeView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "cpu").font(.title3).foregroundStyle(Theme.accent)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("On-device detector · round 4").font(.system(.subheadline, design: .rounded).weight(.semibold))
+                            Text("On-device detector · round \(ModelCard.round)").font(.system(.subheadline, design: .rounded).weight(.semibold))
                             Text(String(format: "%.1f%% mAP50 · ball precision %.1f%% · player recall %.1f%%",
                                         ModelCard.map50 * 100, ModelCard.classes[1].precision * 100,
                                         ModelCard.classes[0].recall * 100))

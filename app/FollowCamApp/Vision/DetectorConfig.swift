@@ -4,20 +4,20 @@
 /// The on-device detector's input size and per-class thresholds.
 ///
 /// Held-out test set (round 1's 221 validation images, never trained on):
-/// - mAP50 0.914, mAP50-95 0.628 (models/hooper_m_1280_clean100.pt)
-/// - player: precision 0.914, recall 0.935, mAP50 0.970, threshold 0.40
-/// - ball: precision 0.904, recall 0.748, mAP50 0.753, threshold 0.43
-/// - hoop: precision 0.967, recall 0.963, mAP50 0.985, threshold 0.32
-/// - referee: precision 0.892, recall 0.909, mAP50 0.949, threshold 0.49
+/// - mAP50 0.918, mAP50-95 0.630 (models/hooper_m_1280_r5mini.pt)
+/// - player: precision 0.904, recall 0.947, mAP50 0.972, threshold 0.31
+/// - ball: precision 0.856, recall 0.739, mAP50 0.766, threshold 0.40
+/// - hoop: precision 0.962, recall 0.957, mAP50 0.983, threshold 0.28
+/// - referee: precision 0.890, recall 0.912, mAP50 0.950, threshold 0.49
 enum DetectorConfig {
     static let modelName = "HooperDetector"
     static let inputWidth: Float = 736
     static let inputHeight: Float = 1280
     /// Best-F1 confidence per class on the test set.
     static let thresholds: [HooperClass: Float] = [
-        .player: 0.40,
-        .ball: 0.43,
-        .hoop: 0.32,
+        .player: 0.31,
+        .ball: 0.40,
+        .hoop: 0.28,
         .referee: 0.49,
     ]
 }

@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// The shipped detector's measured scores (app/Models/export.json: round 4, models/hooper_m_1280_clean100.pt,
-/// held-out test set of 221 images never trained on). Update with `make app-model`.
+/// The shipped detector's measured scores (app/Models/export.json: round 5, models/hooper_m_1280_r5mini.pt,
+/// held-out test set of 221 images never trained on, scored on the Spark). Update after `make app-model`.
 enum ModelCard {
-    static let name = "HooperGPT detector, round 4"
+    static let round = 5
+    static let name = "HooperGPT detector, round \(round)"
     static let model = "YOLO26m, 1280 px, on-device Core ML"
     static let testSet = "221 held-out test images, never trained on"
-    static let map50 = 0.914
-    static let map50to95 = 0.628
+    static let map50 = 0.918
+    static let map50to95 = 0.630
 
     struct ClassScore: Identifiable {
         let id: String
@@ -17,10 +18,10 @@ enum ModelCard {
     }
 
     static let classes = [
-        ClassScore(id: "Player", precision: 0.914, recall: 0.935, map50: 0.970),
-        ClassScore(id: "Ball", precision: 0.904, recall: 0.748, map50: 0.753),
-        ClassScore(id: "Hoop", precision: 0.967, recall: 0.963, map50: 0.985),
-        ClassScore(id: "Referee", precision: 0.892, recall: 0.909, map50: 0.949),
+        ClassScore(id: "Player", precision: 0.904, recall: 0.947, map50: 0.972),
+        ClassScore(id: "Ball", precision: 0.856, recall: 0.739, map50: 0.766),
+        ClassScore(id: "Hoop", precision: 0.962, recall: 0.957, map50: 0.983),
+        ClassScore(id: "Referee", precision: 0.890, recall: 0.912, map50: 0.950),
     ]
 }
 
