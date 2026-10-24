@@ -33,6 +33,13 @@ final class CameraManager: NSObject, ObservableObject,
     @Published var isRecording = false
     @Published var saveState: SaveState = .idle
     @Published var hasAudio = false
+    /// Zoom as the Camera app shows it: 1 = the main wide lens, 0.5 = ultra wide when the phone has one.
+    @Published private(set) var zoom: CGFloat = 1
+    @Published private(set) var zoomRange: ClosedRange<CGFloat> = 1...6
+    @Published private(set) var hasUltraWide = false
+    private var device: AVCaptureDevice?
+    /// Device zoom factor that the Camera app calls 1x (2 on a dual-wide virtual camera).
+    private var baseFactor: CGFloat = 1
 
     private let queue = DispatchQueue(label: "followcam.camera")
     private let visionQueue = DispatchQueue(label: "followcam.vision", qos: .userInitiated)
@@ -53,13 +60,31 @@ final class CameraManager: NSObject, ObservableObject,
     private func configure() {
         session.beginConfiguration()
         session.sessionPreset = .hd1920x1080
-        guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
+        // The virtual camera switches lenses by zoom factor, which is what gives 0.5x.
+        let device = AVCaptureDevice.default(.builtInTripleCamera, for: .video, position: .back)
+            ?? AVCaptureDevice.default(.builtInDualWideCamera, for: .video, position: .back)
+            ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
+        guard let device,
               let input = try? AVCaptureDeviceInput(device: device),
               session.canAddInput(input) else {
             session.commitConfiguration()
             return
         }
         session.addInput(input)
+        self.device = device
+        let base = device.virtualDeviceSwitchOverVideoZoomFactors.first.map { CGFloat(truncating: $0) } ?? 1
+        baseFactor = base
+        let lo = device.minAvailableVideoZoomFactor / base
+        let hi = min(device.maxAvailableVideoZoomFactor, base * 10) / base
+        if (try? device.lockForConfiguration()) != nil {
+            device.videoZoomFactor = base   // start at 1x, the framing the app always had
+            device.unlockForConfiguration()
+        }
+        DispatchQueue.main.async {
+            self.hasUltraWide = base > 1
+            self.zoomRange = lo...hi
+            self.zoom = 1
+        }
 
         let output = AVCaptureVideoDataOutput()
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
@@ -76,6 +101,18 @@ final class CameraManager: NSObject, ObservableObject,
                 if self.session.inputs.isEmpty { self.configure() }
                 self.session.startRunning()
             }
+        }
+    }
+
+    /// Sets the zoom (Camera-app scale). `ramp` glides for the preset buttons; pinch sets directly.
+    func setZoom(_ z: CGFloat, ramp: Bool = false) {
+        let clamped = min(max(z, zoomRange.lowerBound), zoomRange.upperBound)
+        zoom = clamped
+        queue.async {
+            guard let device = self.device, (try? device.lockForConfiguration()) != nil else { return }
+            let factor = clamped * self.baseFactor
+            if ramp { device.ramp(toVideoZoomFactor: factor, withRate: 12) } else { device.videoZoomFactor = factor }
+            device.unlockForConfiguration()
         }
     }
 

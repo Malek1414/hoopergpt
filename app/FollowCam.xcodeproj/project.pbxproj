@@ -57,6 +57,7 @@
 		CD5261AC194487A829670331 /* AutoFollowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AD75F01AA9F7D33CB4541B /* AutoFollowTests.swift */; };
 		D011C47014ABC069FB8EB637 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91DEBE131F8B525DE0109C8 /* ContentView.swift */; };
 		D2DF8763AC8A9068AC292CC0 /* FollowCamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53DC5E9CC455A8436818171 /* FollowCamApp.swift */; };
+		E288B2F5F8C1FA5CCFD121E8 /* FrameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F234778ADAC30C6BBB4A99 /* FrameState.swift */; };
 		E4E7F4487A32BD1B25FBAD2A /* GameFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59DF935C0D2A1D023BAB77F6 /* GameFrame.swift */; };
 		E6C5EA4159D0CECC69E50C97 /* SyncedPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFE0D6ADD4EB76A7473AEE66 /* SyncedPreview.swift */; };
 		E868F147D7FB44E0CBE4F422 /* ShotDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49AA84980F35F6BD144D7246 /* ShotDetector.swift */; };
@@ -110,6 +111,7 @@
 		65B789895196F8DE749E3374 /* TrackOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackOverlay.swift; sourceTree = "<group>"; };
 		689392B0D8F4300F6AF7E9FF /* AutoFollow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoFollow.swift; sourceTree = "<group>"; };
 		6E7274F440D62E545D5597FC /* MultiCamMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiCamMessageTests.swift; sourceTree = "<group>"; };
+		73F234778ADAC30C6BBB4A99 /* FrameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameState.swift; sourceTree = "<group>"; };
 		75881C77A6D0D12952B965E9 /* CoverageFusion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverageFusion.swift; sourceTree = "<group>"; };
 		78134FB86D46E8F32D93E002 /* HooperVisionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HooperVisionTests.swift; sourceTree = "<group>"; };
 		805B42F40ED39666ABA83F03 /* ViewMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewMappingTests.swift; sourceTree = "<group>"; };
@@ -210,6 +212,7 @@
 		7C12D6EB8177114A45B1D9E8 /* Viewfinder */ = {
 			isa = PBXGroup;
 			children = (
+				73F234778ADAC30C6BBB4A99 /* FrameState.swift */,
 				EFE0D6ADD4EB76A7473AEE66 /* SyncedPreview.swift */,
 				65B789895196F8DE749E3374 /* TrackOverlay.swift */,
 			);
@@ -458,6 +461,7 @@
 				FF75599C16B557A8A297295F /* Detection.swift in Sources */,
 				57684433338C1075DF2B9FBF /* DetectorConfig.swift in Sources */,
 				D2DF8763AC8A9068AC292CC0 /* FollowCamApp.swift in Sources */,
+				E288B2F5F8C1FA5CCFD121E8 /* FrameState.swift in Sources */,
 				E4E7F4487A32BD1B25FBAD2A /* GameFrame.swift in Sources */,
 				38F74310285FBA9DEDF63933 /* GameReportView.swift in Sources */,
 				F1E4AA00EC0E196CA2185E5F /* GameStats.swift in Sources */,

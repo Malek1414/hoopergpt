@@ -15,7 +15,8 @@ final class HooperVision {
             return nil
         }
         let config = MLModelConfiguration()
-        config.computeUnits = .all
+        // Neural engine (and CPU): keeps the GPU free for the recorder and the stream encoder.
+        config.computeUnits = .cpuAndNeuralEngine
         guard let model = try? MLModel(contentsOf: url, configuration: config),
               let vn = try? VNCoreMLModel(for: model) else { return nil }
         return HooperVision(model: vn)
@@ -37,12 +38,8 @@ final class HooperVision {
               array.shape.count == 3, array.shape[2].intValue == 6 else { return [] }
         lastMillis = (CACurrentMediaTime() - start) * 1000
         let rows = array.shape[1].intValue
-        var values = [Float](repeating: 0, count: rows * 6)
-        for r in 0..<rows {
-            for c in 0..<6 {
-                values[r * 6 + c] = array[[0, r, c] as [NSNumber]].floatValue
-            }
-        }
+        // One bulk conversion (the output is float16); indexing with NSNumber per value cost ~2 ms.
+        let values = MLShapedArray<Float>(converting: array).scalars
         return Detection.decode(values, rows: rows, inputWidth: DetectorConfig.inputWidth,
                                 inputHeight: DetectorConfig.inputHeight, thresholds: DetectorConfig.thresholds)
     }

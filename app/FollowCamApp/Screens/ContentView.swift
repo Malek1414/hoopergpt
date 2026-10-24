@@ -15,27 +15,26 @@ struct ContentView: View {
     }
 
     @StateObject private var camera = CameraManager()
-    @StateObject private var pan = PanController()
+    // Held, not observed: the subviews that draw pan and level observe them (see FrameState.swift).
+    @State private var pan = PanController()
     @StateObject private var heart = HeartRateMonitor()
     @StateObject private var whoop = WhoopAuthCoordinator.shared
-    @StateObject private var level = MotionLevel()
+    @State private var level = MotionLevel()
     @State private var tracker = SubjectTracker()
     @State private var subjectBox: CGRect?
     @State private var players: [CGRect] = []   // Vision person boxes, only without the detector
     // HooperGPT detector: nil when app/Models/HooperDetector.mlpackage was not built in.
     @State private var hooper = HooperVision.load()
-    @State private var book = TrackBook()
-    /// Tracks of the frame on screen: seen in it, or missed for at most `holdDraw` (one blink).
-    @State private var visible: [Track] = []
     @State private var display = DisplayHandle()
-    @State private var frameSize = CGSize(width: 1080, height: 1920)
+    @State private var fs = FrameState()
+    @State private var pinchStart: CGFloat?
+    @State private var model = FrameModel()
+    @State private var homeScore = 0
+    @State private var awayScore = 0
     @State private var lockedID: Int?
-    @State private var lockLastCenter: CGPoint?
-    @State private var lockLostAt: TimeInterval?
-    @State private var ballTrail: [TrailPoint] = []
     @State private var numbers: [Int: Int] = [:]
-    @State private var follow = AutoFollow()
-    @State private var autoTarget: AutoFollow.Target?
+    @State private var autoSource: AutoFollow.Source?
+    @State private var autoActive = false
     @State private var inferMs: Double?
     @AppStorage("autoFollow") private var autoFollow = true
     // Remembered between launches: the laptop does not move between court tests.
@@ -47,12 +46,7 @@ struct ContentView: View {
     // auto-reacquire for the Vision-only fallback: retry the last known box for a short window
     @State private var reacquireBox: CGRect?
     @State private var reacquireUntil: Date = .distantPast
-    @State private var frameCount = 0
     // session summary counters (active while recording)
-    @State private var recFrames = 0
-    @State private var recTargetFrames = 0
-    @State private var recHRRange: ClosedRange<Int>?
-    @State private var recSwept: ClosedRange<Double> = 90...90
     @State private var summary: SessionSummary?
     @AppStorage("didOnboard") private var didOnboard = false
     @State private var showGuide = false
@@ -62,16 +56,11 @@ struct ContentView: View {
         ?? "fcdd77dd-47c5-4530-857a-014a480437b0"
     @State private var whoopSecret = ""
     @State private var whoopStatus: String?
-    // live stream, game stats, jersey numbers
+    // live stream, game fs.stats, jersey numbers
     @StateObject private var live = LiveStreamer()
     @StateObject private var multicam = SessionCoordinator()
-    @State private var lastSightingAt: TimeInterval = 0
-    @State private var lastThumbnailAt: TimeInterval = 0
     @State private var share = FrameShare()
     @State private var mode: CaptureMode
-    @State private var stats = GameStats()
-    @State private var votes = JerseyVotes()
-    @State private var lastJerseyRead: TimeInterval = 0
     @State private var toast: Toast?
     @State private var showBoxScore = false
     @State private var streamServer = StreamTarget.youtube
@@ -96,6 +85,8 @@ struct ContentView: View {
     static let relockRadius: CGFloat = 0.3
     static let tapRadius: CGFloat = 0.08
     static let holdDraw: TimeInterval = 0.15
+    /// Jersey OCR takes 50-100 ms: on its own queue it never holds up the detector or the picture.
+    private static let ocrQueue = DispatchQueue(label: "hooper.ocr", qos: .utility)
 
     var body: some View {
         ZStack {
@@ -111,29 +102,33 @@ struct ContentView: View {
                 }
                 .contentShape(Rectangle())
                 .onTapGesture { handleTap($0, viewSize: geo.size) }
+                .gesture(
+                    MagnifyGesture()
+                        .onChanged { v in
+                            let start = pinchStart ?? camera.zoom
+                            if pinchStart == nil { pinchStart = start }
+                            camera.setZoom(start * v.magnification)
+                        }
+                        .onEnded { _ in pinchStart = nil }
+                )
             }
             .ignoresSafeArea()
 
             if hooper != nil {
-                TrackOverlay(tracks: visible, frameSize: frameSize, lockedID: lockedID, numbers: numbers,
-                             trail: ballTrail.map(\.p))
+                TrackOverlayHost(model: model, lockedID: lockedID, numbers: numbers)
             } else {
-                PlayerRings(players: players, locked: subjectBox, frameSize: frameSize)
+                PlayerRings(players: players, locked: subjectBox, frameSize: fs.frameSize)
                 if let box = subjectBox {
-                    TargetBrackets(box: box, frameSize: frameSize)
+                    TargetBrackets(box: box, frameSize: fs.frameSize)
                 }
             }
 
             VStack(spacing: 10) {
                 statusStrip
-                PanScale(angle: pan.angle)
-                    .frame(height: 44)
-                    .glassEffect(.regular, in: .rect(cornerRadius: 16))
-                    .padding(.horizontal, 16)
-                LevelLine(roll: level.rollDegrees, isLevel: level.isLevel)
-                    .frame(height: 10)
+                PanHUD(pan: pan)
+                LevelHUD(level: level)
                 if hooper != nil {
-                    ScorePill(home: stats.score.home, away: stats.score.away) { showBoxScore = true }
+                    ScorePill(home: homeScore, away: awayScore) { showBoxScore = true }
                 }
                 if let t = toast, t.until > Date() {
                     Text(t.text)
@@ -159,10 +154,10 @@ struct ContentView: View {
                             .transition(.scale.combined(with: .opacity))
                     }
                     Spacer()
-                    CoverageWedge(angle: pan.angle, swept: sweptRange)
-                        .frame(width: 92, height: 58)
-                        .padding(6)
-                        .glassEffect(.regular, in: .rect(cornerRadius: 14))
+                    VStack(alignment: .trailing, spacing: 10) {
+                        ZoomControl(camera: camera)
+                        WedgeHUD(pan: pan, swept: sweptRange)
+                    }
                 }
                 .padding(.horizontal, 16)
                 bottomBar
@@ -171,7 +166,7 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .sheet(isPresented: $showSettings) { settingsSheet }
         .sheet(item: $summary) { s in SummaryCard(summary: s, camera: camera) }
-        .sheet(isPresented: $showBoxScore) { GameReportView(stats: $stats) }
+        .sheet(isPresented: $showBoxScore) { GameReportView(stats: statsBinding) }
         .animation(.snappy, value: toast)
         .onChange(of: live.state) { _, state in
             if case .failed(let message) = state {
@@ -181,7 +176,7 @@ struct ContentView: View {
         .overlay {
             if showGuide {
                 SetupGuide(rigLinked: pan.connected,
-                           targetSet: lockedID != nil || tracker.isTracking || autoTarget != nil,
+                           targetSet: lockedID != nil || tracker.isTracking || autoActive,
                            recording: camera.isRecording) {
                     showGuide = false
                     didOnboard = true
@@ -210,13 +205,16 @@ struct ContentView: View {
                     let found = hooper.detect(in: pixelBuffer)
                     let ms = hooper.lastMillis
                     let thumb = share.takeThumbnailRequest() ? Thumbnailer.jpeg(pixelBuffer) : nil
-                    let job = share.takeJerseyJob()
-                    let reads = job.map { JerseyReader.read(pixelBuffer, box: $0.box) }
+                    if let job = share.takeJerseyJob() {
+                        Self.ocrQueue.async {
+                            let reads = JerseyReader.read(pixelBuffer, box: job.box)
+                            DispatchQueue.main.async { handleJersey(reads, track: job.id) }
+                        }
+                    }
                     DispatchQueue.main.async {
-                        if frameSize != size { frameSize = size }
-                        inferMs = ms
+                        if fs.frameSize != size { fs.frameSize = size; model.frameSize = size }
+                        if pts - fs.lastInferPublish > 1 { inferMs = ms; fs.lastInferPublish = pts }
                         display.show(pixelBuffer, pts: pts)   // same run-loop turn as the boxes below
-                        if let job, let reads { handleJersey(reads, track: job.id) }
                         if let thumb { multicam.sendThumbnail(thumb) }
                         handleDetections(found, at: pts)
                     }
@@ -225,7 +223,7 @@ struct ContentView: View {
                     let box = tracker.track(in: pixelBuffer)
                     let detected = tracker.frameIndex % 3 == 0 ? tracker.humans(in: pixelBuffer) : nil
                     DispatchQueue.main.async {
-                        if frameSize != size { frameSize = size }
+                        if fs.frameSize != size { fs.frameSize = size; model.frameSize = size }
                         if let detected { players = detected }
                         handleFrame(box: box)
                     }
@@ -247,19 +245,19 @@ struct ContentView: View {
     // MARK: tap to lock
 
     private func handleTap(_ location: CGPoint, viewSize: CGSize) {
-        let map = ViewMapping(imageSize: frameSize, viewSize: viewSize)
+        let map = ViewMapping(imageSize: fs.frameSize, viewSize: viewSize)
         let p = map.visionPoint(fromView: location)
         lostFlashUntil = nil
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         if hooper != nil {
-            let candidates = visible.filter { $0.cls == .player || $0.cls == .ball }
+            let candidates = fs.visible.filter { $0.cls == .player || $0.cls == .ball }
             func d(_ t: Track) -> CGFloat { hypot(t.center.x - p.x, t.center.y - p.y) }
             let inside = candidates.filter { $0.box.insetBy(dx: -0.02, dy: -0.02).contains(p) }
             let pool = inside.isEmpty ? candidates.filter { d($0) < Self.tapRadius } : inside
             if let pick = pool.min(by: { d($0) < d($1) }) {
                 lockedID = pick.id
-                lockLastCenter = pick.center
-                lockLostAt = nil
+                fs.lockLastCenter = pick.center
+                fs.lockLostAt = nil
             } else {
                 lockedID = nil
             }
@@ -277,7 +275,7 @@ struct ContentView: View {
 
     private func clearLock() {
         lockedID = nil
-        lockLostAt = nil
+        fs.lockLostAt = nil
         tracker.clear()
         subjectBox = nil
         lostFlashUntil = nil
@@ -288,91 +286,96 @@ struct ContentView: View {
     // MARK: per-frame state with the detector (main thread)
 
     private func handleDetections(_ found: [Detection], at pts: TimeInterval) {
-        frameCount += 1
-        let tracks = book.update(found, at: pts)
-        visible = tracks.filter { pts - $0.lastSeen <= Self.holdDraw }
+        fs.frameCount += 1
+        let tracks = fs.book.update(found, at: pts)
+        fs.visible = tracks.filter { pts - $0.lastSeen <= Self.holdDraw }
+        model.visible = fs.visible
         if let ball = tracks.filter({ $0.cls == .ball && $0.lastSeen == pts }).max(by: { $0.confidence < $1.confidence }) {
-            ballTrail.append(TrailPoint(p: ball.center, t: pts))
+            fs.ballTrail.append(TrailPoint(p: ball.center, t: pts))
         }
-        ballTrail.removeAll { pts - $0.t > 0.4 }
+        fs.ballTrail.removeAll { pts - $0.t > 0.4 }
+        model.trail = fs.ballTrail.map(\.p)
         let players = tracks.filter { $0.cls == .player }
         let frame = GameFrame(t: pts,
                               ball: tracks.filter { $0.cls == .ball && $0.lastSeen == pts }
                                   .max(by: { $0.confidence < $1.confidence })?.box,
                               players: players,
                               hoops: tracks.filter { $0.cls == .hoop }.map(\.box))
-        for e in stats.push(frame) { announce(e) }
+        for e in fs.stats.push(frame) { announce(e) }
+        syncScore()
         // Read one jersey every half second: the biggest player seen this frame without a number yet.
-        if pts - lastJerseyRead > 0.5,
-           let pick = players.filter({ $0.lastSeen == pts && votes.needsRead($0.id) })
+        if pts - fs.lastJerseyRead > 0.5,
+           let pick = players.filter({ $0.lastSeen == pts && fs.votes.needsRead($0.id) })
                .max(by: { $0.box.height < $1.box.height }) {
             share.setJerseyJob(id: pick.id, box: pick.box)
-            lastJerseyRead = pts
+            fs.lastJerseyRead = pts
         }
-        if multicam.role != .idle, camera.isRecording, pts - lastSightingAt >= 0.1 {
-            lastSightingAt = pts
+        if multicam.role != .idle, camera.isRecording, pts - fs.lastSightingAt >= 0.1 {
+            fs.lastSightingAt = pts
             let ball = tracks.filter { $0.cls == .ball && $0.lastSeen == pts }.max(by: { $0.confidence < $1.confidence })
             let hostMs = multicam.hostNowMs() - (CACurrentMediaTime() - pts) * 1000
             multicam.send(Sighting(view: multicam.viewID, hostMs: hostMs, ball: ball?.box,
                                    ballConfidence: ball?.confidence, players: players.count))
         }
-        if case .joined = multicam.role, pts - lastThumbnailAt >= 0.5 {
-            lastThumbnailAt = pts
+        if case .joined = multicam.role, pts - fs.lastThumbnailAt >= 0.5 {
+            fs.lastThumbnailAt = pts
             share.requestThumbnail()
         }
         share.setBug(scoreOnStream ? ScoreBug(home: "HOME", away: "AWAY",
-                                              homeScore: stats.score.home, awayScore: stats.score.away) : nil)
+                                              homeScore: fs.stats.score.home, awayScore: fs.stats.score.away) : nil)
 
         var steerX: Double?
         if let id = lockedID {
             if let t = tracks.first(where: { $0.id == id }) {
                 steerX = Double(t.center.x)
-                lockLastCenter = t.center
-                if lockLostAt != nil {   // reacquired
-                    lockLostAt = nil
+                fs.lockLastCenter = t.center
+                if fs.lockLostAt != nil {   // reacquired
+                    fs.lockLostAt = nil
                     lostFlashUntil = nil
                     UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
                 }
             } else {
-                if lockLostAt == nil {
-                    lockLostAt = pts
+                if fs.lockLostAt == nil {
+                    fs.lockLostAt = pts
                     lostFlashUntil = Date().addingTimeInterval(2.5)
                     UINotificationFeedbackGenerator().notificationOccurred(.warning)
                 }
                 // The lock jumps to the nearest new player near where it was lost, for a few seconds.
-                if let last = lockLastCenter,
+                if let last = fs.lockLastCenter,
                    let near = tracks.filter({ $0.cls == .player })
                        .min(by: { hypot($0.center.x - last.x, $0.center.y - last.y) < hypot($1.center.x - last.x, $1.center.y - last.y) }),
                    hypot(near.center.x - last.x, near.center.y - last.y) < Self.relockRadius {
                     lockedID = near.id
-                    lockLastCenter = near.center
-                    lockLostAt = nil
+                    fs.lockLastCenter = near.center
+                    fs.lockLostAt = nil
                     lostFlashUntil = nil
                     steerX = Double(near.center.x)
                     UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
-                } else if let lost = lockLostAt, pts - lost > Self.relockWindow {
+                } else if let lost = fs.lockLostAt, pts - lost > Self.relockWindow {
                     lockedID = nil
-                    lockLostAt = nil
+                    fs.lockLostAt = nil
                 }
             }
         }
         // Auto-follow steers only while nobody has a target locked; a tap still wins.
         let auto = autoFollow && lockedID == nil
-        autoTarget = auto ? follow.update(found, at: pts) : nil
-        if let target = autoTarget { steerX = target.x }
+        let target = auto ? fs.follow.update(found, at: pts) : nil
+        if target?.source != autoSource { autoSource = target?.source }
+        if (target != nil) != autoActive { autoActive = target != nil }
+        if let target { steerX = target.x }
         if let steerX { pan.update(centerX: steerX) }
         countFrame(hasTarget: steerX != nil)
     }
 
     private func countFrame(hasTarget: Bool) {
         if recordingStarted != nil {
-            recFrames += 1
-            if hasTarget { recTargetFrames += 1 }
+            fs.recFrames += 1
+            if hasTarget { fs.recTargetFrames += 1 }
             if let bpm = heart.bpm {
-                recHRRange = recHRRange.map { min($0.lowerBound, bpm)...max($0.upperBound, bpm) } ?? bpm...bpm
+                fs.recHRRange = fs.recHRRange.map { min($0.lowerBound, bpm)...max($0.upperBound, bpm) } ?? bpm...bpm
             }
-            let swept = min(recSwept.lowerBound, pan.angle)...max(recSwept.upperBound, pan.angle)
-            if swept != recSwept { recSwept = swept }
+            let swept = min(fs.recSwept.lowerBound, pan.angle)...max(fs.recSwept.upperBound, pan.angle)
+            if swept != fs.recSwept { fs.recSwept = swept }
         }
         // Written only when it grows: a state write per frame re-renders the
         // wedge thirty times a second for a range that has not moved.
@@ -380,11 +383,22 @@ struct ContentView: View {
         if swept != sweptRange { sweptRange = swept }
     }
 
+    private func syncScore() {
+        let sc = fs.stats.score
+        if sc.home != homeScore { homeScore = sc.home }
+        if sc.away != awayScore { awayScore = sc.away }
+    }
+
+    /// The box score edits the stats in place; the score pill follows.
+    private var statsBinding: Binding<GameStats> {
+        Binding(get: { fs.stats }, set: { fs.stats = $0; syncScore() })
+    }
+
     private func handleJersey(_ reads: [(text: String, confidence: Float)], track: Int) {
-        votes.add(track: track, reads: reads)
-        if let n = votes.number(for: track), numbers[track] != n {
+        fs.votes.add(track: track, reads: reads)
+        if let n = fs.votes.number(for: track), numbers[track] != n {
             numbers[track] = n
-            stats.setNumber(n, track: track)
+            fs.stats.setNumber(n, track: track)
         }
     }
 
@@ -429,7 +443,7 @@ struct ContentView: View {
             }
             let quality = StreamQuality(rawValue: streamQuality) ?? .p720
             camera.prepareAudio {
-                live.start(target, quality: quality, landscape: frameSize.width > frameSize.height)
+                live.start(target, quality: quality, landscape: fs.frameSize.width > fs.frameSize.height)
             }
         default:
             live.stop()
@@ -445,7 +459,7 @@ struct ContentView: View {
     // MARK: per-frame state without the detector (main thread)
 
     private func handleFrame(box: CGRect?) {
-        frameCount += 1
+        fs.frameCount += 1
         defer { countFrame(hasTarget: subjectBox != nil) }
         guard let box = box else {
             if subjectBox != nil {   // just lost the target
@@ -457,7 +471,7 @@ struct ContentView: View {
             subjectBox = nil
             // auto-reacquire: prefer the detected player nearest the last known
             // spot; fall back to a widened blind reseed
-            if let lost = reacquireBox, Date() < reacquireUntil, frameCount % 10 == 0 {
+            if let lost = reacquireBox, Date() < reacquireUntil, fs.frameCount % 10 == 0 {
                 let near = players.min(by: {
                     hypot($0.midX - lost.midX, $0.midY - lost.midY) <
                     hypot($1.midX - lost.midX, $1.midY - lost.midY)
@@ -494,9 +508,7 @@ struct ContentView: View {
                 .glassEffect(.regular.interactive(), in: .circle)
                 .disabled(camera.isRecording || isLive)
                 .opacity(camera.isRecording || isLive ? 0.4 : 1)
-                GlassPill(label: "RIG", on: pan.connected, color: Theme.servo) {
-                    pan.connect(host: bridgeHost)
-                }
+                RigPill(pan: pan, host: bridgeHost)
                 // Tap starts the strap search; tap again to stop it.
                 GlassPill(label: "HR", on: heart.bpm != nil || heart.scanning, color: Theme.rec,
                           value: heart.bpm.map { "♥ \($0)" } ?? (heart.scanning ? "HR…" : nil),
@@ -504,10 +516,11 @@ struct ContentView: View {
                     if heart.isActive { heart.stop() } else { heart.startScan() }
                 }
                 if hooper != nil {
-                    GlassPill(label: "AUTO", on: autoFollow && autoTarget != nil, color: Theme.accent, value: autoLabel) {
+                    GlassPill(label: "AUTO", on: autoFollow && autoActive, color: Theme.accent, value: autoLabel) {
                         autoFollow.toggle()
-                        follow = AutoFollow()
-                        autoTarget = nil
+                        fs.follow = AutoFollow()
+                        autoSource = nil
+                        autoActive = false
                     }
                 }
                 if lockedID != nil || tracker.isTracking {
@@ -538,7 +551,7 @@ struct ContentView: View {
     private var autoLabel: String {
         guard autoFollow else { return "AUTO OFF" }
         let what: String
-        switch autoTarget?.source {
+        switch autoSource {
         case .ball: what = "BALL"
         case .predicted: what = "BALL~"
         case .handler: what = "HANDLER"
@@ -589,18 +602,18 @@ struct ContentView: View {
         if let started = recordingStarted {
             summary = SessionSummary(
                 duration: Date().timeIntervalSince(started),
-                coverageDeg: recSwept.upperBound - recSwept.lowerBound,
-                targetHeld: recFrames > 0 ? Double(recTargetFrames) / Double(recFrames) : 0,
-                hr: recHRRange)
+                coverageDeg: fs.recSwept.upperBound - fs.recSwept.lowerBound,
+                targetHeld: fs.recFrames > 0 ? Double(fs.recTargetFrames) / Double(fs.recFrames) : 0,
+                hr: fs.recHRRange)
         }
         recordingStarted = nil
     }
 
     private func startRecordingLocal() {
-        recFrames = 0
-        recTargetFrames = 0
-        recHRRange = nil
-        recSwept = pan.angle...pan.angle
+        fs.recFrames = 0
+        fs.recTargetFrames = 0
+        fs.recHRRange = nil
+        fs.recSwept = pan.angle...pan.angle
         heart.beginLog()
         camera.startRecording()
         recordingStarted = Date()

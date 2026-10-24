@@ -17,14 +17,23 @@ struct GlassPill: View {
     var pulsing = false
     let action: () -> Void
 
+    private var lamp: some View {
+        Circle()
+            .fill(on ? color : Color.white.opacity(0.25))
+            .frame(width: 7, height: 7)
+            .shadow(color: on ? color.opacity(0.8) : .clear, radius: 4)
+    }
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Circle()
-                    .fill(on ? color : Color.white.opacity(0.25))
-                    .frame(width: 7, height: 7)
-                    .shadow(color: on ? color.opacity(0.8) : .clear, radius: 4)
-                    .phaseAnimator([1.0, 0.35]) { c, phase in c.opacity(pulsing ? phase : 1) }
+                // Only a searching lamp animates; an always-running phase animator on every pill
+                // kept the main thread busy for nothing.
+                if pulsing {
+                    lamp.phaseAnimator([1.0, 0.35]) { c, phase in c.opacity(phase) }
+                } else {
+                    lamp
+                }
                 Text(value ?? label)
                     .font(.system(size: 13, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(on ? .white : Theme.muted)
