@@ -81,3 +81,8 @@ app/Models/
 edits/*/stills/
 node_modules/
 site/.shots/
+
+# the site hero video is part of the site
+!site/media/hoopr-hero.mp4
+cad/blender/hoopr_court/renders/frames/
+*.blend1
