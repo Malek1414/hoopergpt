@@ -1,0 +1,56 @@
+{
+  "visuals": [
+    {
+      "word": "10",
+      "nth": 1,
+      "kind": "capture",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/RESULTS.md?plain=1#L198",
+      "format": "browser",
+      "marks": [
+        {
+          "kind": "highlight",
+          "find": "Sami reviewed every shot the pipeline called on the 10 minute game10 clip",
+          "at_word": "10"
+        }
+      ],
+      "hold_s": 3.0,
+      "fact": "F3",
+      "beat": "B5"
+    },
+    {
+      "word": "22",
+      "nth": 1,
+      "kind": "capture",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/RESULTS.md?plain=1#L204",
+      "format": "browser",
+      "marks": [
+        {
+          "kind": "highlight",
+          "find": "Shot attempt detection | 22 real of 23 called, precision 96 %",
+          "at_word": "22"
+        }
+      ],
+      "hold_s": 3.0,
+      "fact": "F2",
+      "beat": "B5"
+    },
+    {
+      "word": "90.4percent",
+      "nth": 1,
+      "kind": "capture",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/48b270fde2a406f7305f532335e971b996ac38ea/app/FollowCamApp/Vision/DetectorConfig.swift#L9",
+      "format": "browser",
+      "marks": [
+        {
+          "kind": "highlight",
+          "find": "ball: precision 0.904, recall 0.748, mAP50 0.753, threshold 0.43",
+          "at_word": "90.4percent"
+        }
+      ],
+      "hold_s": 3.0,
+      "fact": "F8",
+      "beat": "B5"
+    }
+  ],
+  "images": []
+}

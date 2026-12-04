@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HooperGPT · Money slides</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --bg: #000; --card: #1d1d1d; --card2: #262626; --line: #333;
+    --fg: #f2f2f2; --mute: #8a8a8a; --dim: #5c5c5c;
+    --lime: #ccff66; --purple: #7b6cf6; --pink: #ff6ec7; --orange: #f26b2f; --green: #3ddc84;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--fg); font-family: "DM Sans", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 297mm; height: 210mm; position: relative; overflow: hidden; padding: 16mm 18mm 0; page-break-after: always; background: var(--bg); }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-family: "DM Mono", monospace; font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); margin-bottom: 3mm; }
+  h1 { font-weight: 400; font-size: 22pt; letter-spacing: -.01em; margin-bottom: 9mm; }
+  .mono { font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+  .label { font-family: "DM Mono", monospace; font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; align-items: center; gap: 6mm; }
+  .foot .brand { font-family: "DM Mono", monospace; font-weight: 500; font-size: 9pt; letter-spacing: .04em; }
+  .foot .sec { font-family: "DM Mono", monospace; font-size: 6.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+  .foot .num { margin-left: auto; font-family: "DM Mono", monospace; font-size: 6.5pt; color: var(--dim); }
+  .card { background: var(--card); padding: 5mm; }
+  .note { font-size: 8.5pt; color: var(--mute); line-height: 1.5; }
+  .src { font-family: "DM Mono", monospace; font-size: 6pt; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+
+  /* cover */
+  .cover { padding: 0; display: grid; grid-template-columns: 1fr 112mm; }
+  .cover .left { padding: 18mm; display: flex; flex-direction: column; }
+  .cover .left .brand { font-family: "DM Mono", monospace; font-weight: 500; font-size: 13pt; letter-spacing: .04em; margin-bottom: 9mm; }
+  .cover h1 { font-size: 46pt; font-weight: 300; margin: 6mm 0 6mm; line-height: 1; }
+  .cover .sub { font-size: 11pt; color: #cfcfcf; max-width: 120mm; line-height: 1.5; }
+  .cover .who { margin-top: auto; }
+  .cover .art { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.4fr 1fr 1fr; }
+  .cover .art .g { grid-column: 1 / 3; background: linear-gradient(135deg, #ff6ec7 0%, #b46cf6 45%, #f2a65a 100%); position: relative; }
+  .cover .art .g::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 60%); }
+  .cover .art .a { background: var(--lime); grid-row: 2 / 4; }
+  .cover .art .b { background: var(--purple); }
+  .cover .art .c { background: var(--orange); }
+
+  /* chain */
+  .chain { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm; margin-top: 4mm; }
+  .chain .step { background: var(--card); padding: 6mm 5mm; min-height: 68mm; display: flex; flex-direction: column; }
+  .chain .step .v { font-size: 24pt; font-weight: 400; margin: 3mm 0 2mm; }
+  .chain .step .d { font-size: 9pt; color: var(--mute); line-height: 1.45; }
+  .chain .step .tag { margin-top: auto; }
+  .chain .op { color: var(--lime); font-family: "DM Mono", monospace; font-size: 7pt; }
+  .callout { margin-top: 12mm; border: 1px solid var(--pink); padding: 6mm 7mm; font-size: 13pt; line-height: 1.45; }
+  .callout b { color: var(--pink); font-weight: 400; }
+
+  /* pricing */
+  .pricing { display: grid; grid-template-columns: 78mm 1fr; gap: 8mm; }
+  .price { background: var(--purple); padding: 6mm; color: #0b0b0b; display: flex; flex-direction: column; height: 128mm; }
+  .price .label { color: rgba(0,0,0,.6); }
+  .price .big { font-size: 44pt; font-weight: 400; line-height: 1; margin: 5mm 0 2mm; }
+  .price .unit { font-size: 9pt; margin-bottom: 7mm; }
+  .price .logic { font-size: 9pt; line-height: 1.55; }
+  .price .tiers { margin-top: auto; font-size: 8.5pt; }
+  .funnel .row { display: grid; grid-template-columns: 16mm 1fr 32mm; align-items: start; margin-bottom: 6mm; }
+  .funnel .tagc { font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .06em; padding-top: 1mm; }
+  .funnel .desc { font-size: 9pt; line-height: 1.4; }
+  .funnel .bar { height: 3.2mm; margin-top: 2.5mm; }
+  .funnel .val { text-align: right; font-size: 17pt; }
+  .funnel .calc { text-align: right; font-family: "DM Mono", monospace; font-size: 6pt; color: var(--dim); margin-top: 1mm; letter-spacing: .04em; }
+
+  /* financials */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 7mm; }
+  .kpi { background: var(--card); padding: 5mm; height: 32mm; display: flex; flex-direction: column; }
+  .kpi .v { font-size: 22pt; color: var(--lime); }
+  .kpi .n { font-size: 8.5pt; margin-top: 3mm; }
+  .kpi .c { margin-top: auto; }
+  .chart { position: relative; height: 62mm; display: grid; grid-template-columns: 1fr 44mm; gap: 6mm; }
+  .bars { position: relative; display: flex; align-items: flex-end; gap: 4mm; height: 52mm; border-bottom: 1px solid var(--line); }
+  .bars .b { flex: 1; background: #4a4a4a; position: relative; }
+  .bars .b.on { background: var(--lime); }
+  .bars .b span { position: absolute; bottom: -5mm; left: 0; right: 0; text-align: center; font-family: "DM Mono", monospace; font-size: 6pt; color: var(--mute); }
+  .fixed { position: absolute; left: 0; right: 0; border-top: 1.5px solid var(--orange); }
+  .fixed span { position: absolute; top: -4mm; left: 0; font-family: "DM Mono", monospace; font-size: 6pt; color: var(--orange); letter-spacing: .06em; }
+  .be { align-self: center; font-size: 11pt; line-height: 1.5; }
+
+  /* roadmap */
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .phase .head { font-family: "DM Mono", monospace; font-size: 7pt; letter-spacing: .08em; padding: 3mm 4mm; color: #0b0b0b; }
+  .phase .body { background: var(--card); padding: 6mm 5mm; height: 100mm; }
+  .phase .body .label { margin-bottom: 1.5mm; }
+  .phase .body .v { font-size: 11pt; margin-bottom: 5mm; line-height: 1.35; }
+  .phase .body .v.small { font-size: 9.5pt; color: #d4d4d4; }
+
+  /* ask */
+  .ask { border: 1px solid var(--pink); padding: 10mm 10mm; font-size: 19pt; line-height: 1.4; margin-bottom: 6mm; }
+  .ask b { color: var(--pink); font-weight: 400; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+  .four .card { height: 62mm; display: flex; flex-direction: column; }
+  .four .card .t { font-size: 10.5pt; margin: 2mm 0 2.5mm; }
+  .four .card .d { font-size: 9.5pt; color: #cfcfcf; line-height: 1.5; }
+  .split { display: flex; height: 3mm; margin-top: auto; }
+  .ix { font-family: "DM Mono", monospace; font-size: 7pt; color: var(--pink); }
+
+  /* assumptions */
+  .tbl { width: 100%; border-collapse: collapse; }
+  .tbl th { text-align: left; padding: 0 4mm 3mm 0; font-weight: 400; }
+  .tbl td { background: var(--card); padding: 6mm 4mm; font-size: 10pt; line-height: 1.45; vertical-align: top; border-bottom: 2mm solid var(--bg); }
+  .tbl td:first-child { font-family: "DM Mono", monospace; color: var(--lime); font-size: 8pt; width: 10mm; }
+  .tbl td.now { color: var(--fg); }
+  .tbl td.test { color: #cfcfcf; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide cover">
+  <div class="left">
+    <div class="brand">HOOPERGPT</div>
+    <div class="kicker">// Money slides · OS_03 Entrepreneurial Bootcamp</div>
+    <h1>Money slides</h1>
+    <p class="sub">The phone a family already owns films the game, keeps the score and builds every player's stats. Here are four slides, from price to ask, with numbers that hold together.</p>
+    <div class="who label">Malek Hassan · CODE University of Applied Sciences · November 2026</div>
+  </div>
+  <div class="art"><div class="g"></div><div class="a"></div><div class="b"></div><div class="c"></div></div>
+</section>
+
+<!-- 2 · THE CHAIN -->
+<section class="slide">
+  <div class="kicker">// One chain · price to ask</div>
+  <h1>From €4.99 a month to a €90k ask</h1>
+  <div class="chain">
+    <div class="step"><span class="label">Price</span><div class="v">€4.99</div><div class="d">per family per month, about 11 % of what Veo Family costs</div><span class="op tag">PRICING ×</span></div>
+    <div class="step"><span class="label">Customers</span><div class="v">6,000</div><div class="d">families in 3 years: 500 teams × 12 families (SOM)</div><span class="op tag">MARKET =</span></div>
+    <div class="step"><span class="label">Revenue</span><div class="v">€360k</div><div class="d">ARR at SOM. Contribution €4.00 per family per month</div><span class="op tag">− COSTS</span></div>
+    <div class="step"><span class="label">Break-even</span><div class="v">1,500</div><div class="d">paying families ≈ 125 teams ≈ €90k ARR</div><span class="op tag">→ BURN × MONTHS</span></div>
+    <div class="step"><span class="label">Funding need</span><div class="v">€90k</div><div class="d">12 months × €6k burn + 25 % buffer</div><span class="op tag">=</span></div>
+    <div class="step" style="background:#2a1b26"><span class="label" style="color:var(--pink)">The ask</span><div class="v">€90k</div><div class="d">convertible loan, to break-even within 12 months</div><span class="op tag" style="color:var(--pink)">MILESTONE</span></div>
+  </div>
+  <div class="callout">Each number comes from the one before it. The pod (about €20 in parts) is <b>optional and sold at cost</b>. The business is the software subscription, so hardware never sets the margin.</div>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Money slides · overview</span><span class="num">2</span></div>
+</section>
+
+<!-- 3 · PRICING & BEACHHEAD -->
+<section class="slide">
+  <div class="kicker">// Slide 02 · Pricing &amp; beachhead</div>
+  <h1>From a €459 status quo to a €360k SOM</h1>
+  <div class="pricing">
+    <div class="price">
+      <span class="label">// Price</span>
+      <div class="big">€4.99</div>
+      <div class="unit">per family / month · €60 per year</div>
+      <div class="logic">
+        <b style="font-weight:500">The alternative today:</b> Veo Family at €459/yr, a €2,000+ club camera, or a parent who films and misses the game.<br><br>
+        <b style="font-weight:500">Logic:</b> about 13 % of the cheapest camera option, low enough to pay without asking anyone. 20 % goes back to the club's Förderverein, so coaches have a reason to share it.
+      </div>
+      <div class="tiers">Free: live view · Family €4.99 · Club €19 / team / month</div>
+    </div>
+    <div class="funnel">
+      <div class="row"><span class="tagc" style="color:var(--mute)">TAM</span><div><div class="desc">≈ 100,000 youth team-sport teams in Germany</div><div class="bar" style="background:#6a6a6a;width:100%"></div></div><div><div class="val">€72m</div><div class="calc">× 12 FAMILIES × €60</div></div></div>
+      <div class="row"><span class="tagc" style="color:var(--purple)">SAM</span><div><div class="desc">≈ 10,000 youth basketball &amp; volleyball teams in cities with club structures like Berlin's</div><div class="bar" style="background:var(--purple);width:40%"></div></div><div><div class="val">€7.2m</div><div class="calc">× 12 FAMILIES × €60</div></div></div>
+      <div class="row"><span class="tagc" style="color:var(--pink)">SOM</span><div><div class="desc">5 % of SAM in 3 years = 500 teams, 6,000 families</div><div class="bar" style="background:var(--pink);width:16%"></div></div><div><div class="val">€360k</div><div class="calc">ARR</div></div></div>
+      <div class="row"><span class="tagc" style="color:var(--lime)">BEACH</span><div><div class="desc">U12–U16 teams at 23 Berlin basketball clubs (DBV Charlottenburg, TuS Lichterfelde, BG Zehlendorf …). Parents pay, coaches share, the club gets 20 %.</div><div class="bar" style="background:var(--lime);width:5%"></div></div><div><div class="val">first 30</div><div class="calc">TEAMS</div></div></div>
+      <p class="src" style="margin-top:4mm">Assumptions · team counts to verify against DBB / DVV / DOSB statistics · Veo Family price from Veo's published pricing</p>
+    </div>
+  </div>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Block 1 · Pricing &amp; beachhead</span><span class="num">3</span></div>
+</section>
+
+<!-- 4 · FINANCIALS -->
+<section class="slide">
+  <div class="kicker">// Slide 01 · Financial planning</div>
+  <h1>HooperGPT breaks even at about 1,500 paying families</h1>
+  <div class="kpis">
+    <div class="kpi"><div class="v">€4.00</div><div class="n">Contribution / family / month</div><div class="c src">€4.99 − €0.99 storage, stream &amp; fees</div></div>
+    <div class="kpi"><div class="v">€50</div><div class="n">LTV</div><div class="c src">€4.00 ÷ 8 % monthly churn (seasonal)</div></div>
+    <div class="kpi"><div class="v">4.2×</div><div class="n">LTV / CAC</div><div class="c src">CAC €12 · coach shares the link</div></div>
+    <div class="kpi"><div class="v">3 mo</div><div class="n">CAC payback</div><div class="c src">€12 ÷ €4.00</div></div>
+  </div>
+  <div class="label" style="margin-bottom:6mm">// Monthly contribution vs. fixed cost base (€6,000)</div>
+  <div class="chart">
+    <div class="bars">
+      <div class="fixed" style="bottom:28.6mm"><span>FIXED COSTS €6K / MONTH · FOUNDER SALARY, TOOLS, CLOUD BASE</span></div>
+      <div class="b" style="height:4.8mm"><span>250</span></div>
+      <div class="b" style="height:9.5mm"><span>500</span></div>
+      <div class="b" style="height:14.3mm"><span>750</span></div>
+      <div class="b" style="height:19mm"><span>1,000</span></div>
+      <div class="b" style="height:23.8mm"><span>1,250</span></div>
+      <div class="b on" style="height:28.6mm"><span>1,500</span></div>
+      <div class="b on" style="height:33.3mm"><span>1,750</span></div>
+      <div class="b on" style="height:38.1mm"><span>2,000</span></div>
+    </div>
+    <div class="be">≈ 1,500 families<br>≈ 125 teams<br>≈ €90k ARR<br><span class="note">to break even</span></div>
+  </div>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Block 2 · Financial planning</span><span class="num">4</span></div>
+</section>
+
+<!-- 5 · ROADMAP -->
+<section class="slide">
+  <div class="kicker">// Slide 03 · Financing roadmap</div>
+  <h1>Three phases, one milestone each</h1>
+  <div class="phases">
+    <div class="phase"><div class="head" style="background:var(--green)">PHASE 0 · 6 MONTHS</div><div class="body">
+      <div class="label">Source</div><div class="v">EXIST stipend + pilots</div>
+      <div class="label">Amount logic</div><div class="v small">€0 equity. Living costs through EXIST, pods at cost</div>
+      <div class="label">Milestone it buys</div><div class="v">10 Berlin teams, 120 paying families, churn &lt; 8 % through one season</div>
+    </div></div>
+    <div class="phase"><div class="head" style="background:var(--purple)">PHASE 1 · 12 MONTHS</div><div class="body">
+      <div class="label">Source</div><div class="v">€90k pre-seed (CODE Capital / angels)</div>
+      <div class="label">Amount logic</div><div class="v small">12 × €6k burn + 25 % buffer</div>
+      <div class="label">Milestone it buys</div><div class="v">1,500 paying families, break-even</div>
+    </div></div>
+    <div class="phase"><div class="head" style="background:var(--orange)">PHASE 2 · OPTIONAL</div><div class="body">
+      <div class="label">Source</div><div class="v">€1–2m seed from VC</div>
+      <div class="label">Amount logic</div><div class="v small">only if the stats and video layer shows a 10× path</div>
+      <div class="label">Milestone it buys</div><div class="v">5 German cities, plus volleyball and football</div>
+    </div></div>
+  </div>
+  <p class="note" style="margin-top:6mm">Phase 2 is a choice, not a default. At break-even, HooperGPT can grow from revenue. Break-even takes less than €500k, so VC only makes sense if the stats and video layer can grow past one sport and one city.</p>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Block 3 · Financing roadmap</span><span class="num">5</span></div>
+</section>
+
+<!-- 6 · THE ASK -->
+<section class="slide">
+  <div class="kicker">// Slide 04 · The ask</div>
+  <h1>The ask in one sentence</h1>
+  <div class="ask">“We are raising <b>€90k pre-seed</b> as a <b>convertible loan</b> to reach <b>1,500 paying families and break-even</b> within <b>12 months</b>.”</div>
+  <div class="four">
+    <div class="card"><span class="ix">01</span><div class="t">Amount &amp; round</div><div class="d">€90k pre-seed. 12 months × €6k burn plus a 25 % buffer.</div></div>
+    <div class="card"><span class="ix">02</span><div class="t">Instrument</div><div class="d">Convertible loan on the GESSI template. Cap and discount at market standard (15–25 %).</div></div>
+    <div class="card"><span class="ix">03</span><div class="t">Use of funds</div><div class="d">50 % product (on-device model, reliability) · 30 % club sales · 20 % ops &amp; legal (consent, GDPR)</div>
+      <div class="split"><span style="flex:50;background:var(--lime)"></span><span style="flex:30;background:var(--purple)"></span><span style="flex:20;background:var(--orange)"></span></div></div>
+    <div class="card"><span class="ix">04</span><div class="t">Beyond money</div><div class="d">Intros to Berlin club boards and federations (BBV), mentoring on pricing, and access to computer-vision operators.</div></div>
+  </div>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Block 4 · The ask</span><span class="num">6</span></div>
+</section>
+
+<!-- 7 · ASSUMPTIONS -->
+<section class="slide">
+  <div class="kicker">// Assumptions · what we test in the next 30 days</div>
+  <h1>Three numbers could break the chain</h1>
+  <table class="tbl">
+    <tr><th class="label">#</th><th class="label">Assumption</th><th class="label">What we know now</th><th class="label">How we test it</th></tr>
+    <tr><td>01</td><td class="now">Parents pay €4.99 / month. Churn stays &lt; 8 % / month in season.</td><td class="test">Parents already pay for Veo Family and testing days (€39–79). No HooperGPT payments yet.</td><td class="test">Pre-order link with a €5 refundable deposit through 3 coaches. Target ≥ 10 deposits from 40+ parents.</td></tr>
+    <tr><td>02</td><td class="now">CAC ≈ €12: one coach brings in about 12 families.</td><td class="test">23 Berlin clubs identified, with contact pages. Clubs are the gatekeeper.</td><td class="test">Club offer: a 4-week free pilot. Measure the share of parents per team who convert.</td></tr>
+    <tr><td>03</td><td class="now">The product is reliable enough to pay for.</td><td class="test">22 of 23 shot calls correct (96 %). Make/miss right 73 % of the time. Ball recall 53 %.</td><td class="test">More labelled footage from pilot games. Target ≥ 90 % make/miss with a human veto on 200 shots.</td></tr>
+  </table>
+  <p class="src" style="margin-top:3mm">Accuracy from HooperGPT QA on a 10-minute game · all market and cost figures are stated assumptions, not forecasts</p>
+  <div class="foot"><span class="brand">HOOPERGPT</span><span class="sec">// Backup · assumptions</span><span class="num">7</span></div>
+</section>
+
+</body>
+</html>

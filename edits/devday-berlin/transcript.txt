@@ -1,0 +1,16 @@
+# devday-berlin 276 tokens. [start-end] seconds, then the words. (+N.Ns) = the pause before a phrase. Quote words from here in spans.json; use "after": <a start time> when a phrase repeats.
+[0.00-1.48] Hi, I'm Malik.
+[1.72-4.90] When I moved to Germany, my family couldn't watch my games anymore.
+[5.36-6.22] My whole family.
+[6.46-10.02] After big games, they only got the score by text or on the phone.
+[10.54-11.86] They never saw me play.
+[12.72-14.20] A tripod loses the ball.
+[14.62-16.90] Filming by hand means someone misses the game.
+[17.30-21.36] A camera that follows the ball around costs over 2 ,000 euros.
+[21.74-23.00] We could never afford that.
+[23.24-24.40] Then I got into tech.
+[24.94-28.28] So, when I did get into tech, I built Hooper GPT.
+[28.28-47.16] It turns the phone you already own into a camera that follows the game and keeps score Opening eyes coding agent codex wrote the screen with every player's tab This is Malik's phone filming a game every player gets a box and the box stays on the player It reads the jersey number and keeps the score each players
+[47.68-69.32] points rebounds and assists fill in as they play now We go live on YouTube people watching at a clean picture this phone still shows the box I checked every shot it called in a 10 minute game 22 of 23 where rear shots and when it marks the ball It's right 90 point four percent of the time.
+[69.34-80.50] I'm still in Germany But now my whole family sees me play live from home Not just the score every shot every rebound with my number on it.
+[80.54-99.08] Hooper GPT connects them to my life something that I've been dreaming of having while I was in Germany and I get my own stats after every game to vote for Hooper GPT and my family gets a seat at every game and everyone else's family too

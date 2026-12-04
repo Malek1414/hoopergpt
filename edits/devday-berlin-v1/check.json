@@ -1,0 +1,555 @@
+{
+ "plan": {
+  "plan": "plan.json",
+  "counts": {
+   "FAIL": 0,
+   "WARN": 0,
+   "LOOK": 0
+  },
+  "findings": [],
+  "static_s": 6.0
+ },
+ "render": {
+  "plan": "plan.json",
+  "counts": {
+   "FAIL": 12,
+   "WARN": 9,
+   "LOOK": 4
+  },
+  "findings": [
+   {
+    "level": "FAIL",
+    "t": 12.12,
+    "what": "0.85 s of silence inside the speech (12.12-12.97 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 20.17,
+    "what": "the render repeats 3 frame(s) while the footage moves (20.17 s)",
+    "fix": "render again; if it stays, re-encode cut.mp4 with a keyframe every 15 frames (edit.py does) and check the source for dropped frames"
+   },
+   {
+    "level": "FAIL",
+    "t": 36.1,
+    "what": "0.76 s of silence inside the speech (36.10-36.87 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 40.93,
+    "what": "'Every' video_card AI tell 'glow-halo': 'Every' video_card: 41% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 44.21,
+    "what": "'jersey' video_card AI tell 'glow-halo': 'jersey' video_card: 38% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 47.4,
+    "what": "0.37 s of silence inside the speech (47.40-47.78 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 58.37,
+    "what": "1.92 s of silence inside the speech (58.37-60.29 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 66.64,
+    "what": "0.36 s of silence inside the speech (66.64-67.00 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 82.63,
+    "what": "0.43 s of silence inside the speech (82.63-83.06 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 86.37,
+    "what": "0.72 s of silence inside the speech (86.37-87.10 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 94.97,
+    "what": "0.59 s of silence inside the speech (94.97-95.57 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 100.33,
+    "what": "0.39 s of silence inside the speech (100.33-100.72 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "WARN",
+    "t": 0.0,
+    "what": "nothing moves for 10.3 s (0.0-10.3 s): no card in motion, no cut",
+    "fix": "a visual beat or a zoom in that stretch, or motion in the card that is up"
+   },
+   {
+    "level": "WARN",
+    "t": 19.57,
+    "what": "the render repeats 1 frame(s) while the footage moves (19.57 s)",
+    "fix": "render again; if it stays, re-encode cut.mp4 with a keyframe every 15 frames (edit.py does) and check the source for dropped frames"
+   },
+   {
+    "level": "WARN",
+    "t": 19.77,
+    "what": "the render repeats 1 frame(s) while the footage moves (19.77 s)",
+    "fix": "render again; if it stays, re-encode cut.mp4 with a keyframe every 15 frames (edit.py does) and check the source for dropped frames"
+   },
+   {
+    "level": "WARN",
+    "t": 24.81,
+    "what": "'HooperGPT' video_card: content runs into the card's left and right edge",
+    "fix": "shorten the text or give the card a bigger box in visuals.json, then plan again"
+   },
+   {
+    "level": "WARN",
+    "t": 79.12,
+    "what": "'every' video_card: content runs into the card's left and right edge",
+    "fix": "shorten the text or give the card a bigger box in visuals.json, then plan again"
+   },
+   {
+    "level": "WARN",
+    "t": 85.67,
+    "what": "captions read at 3.67:1 against what is around them (2 of 12 samples under 4.5:1)",
+    "fix": "plan again: plan.py reads this check and gives each page under 4.7:1 the next treatment (shadow, stroke, backing; contrast.json keeps it); then render"
+   },
+   {
+    "level": "WARN",
+    "t": 87.55,
+    "what": "'dreaming' video_card: content runs into the card's left and right edge",
+    "fix": "shorten the text or give the card a bigger box in visuals.json, then plan again"
+   },
+   {
+    "level": "WARN",
+    "t": 93.07,
+    "what": "nothing moves for 9.0 s (93.1-102.1 s): no card in motion, no cut",
+    "fix": "a visual beat or a zoom in that stretch, or motion in the card that is up"
+   },
+   {
+    "level": "WARN",
+    "t": 95.28,
+    "what": "the punch zoom at 95.28 s snaps in one frame",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "LOOK",
+    "t": 20.35,
+    "what": "caption shows '2,000', the cut's transcript heard '2 ,000'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 31.32,
+    "what": "caption shows 'OpenAI's', the cut's transcript heard 'opening eyes,'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 32.96,
+    "what": "caption shows 'Codex, wrote', the cut's transcript heard 'codecs, roll'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 52.09,
+    "what": "caption shows 'Now, we go live on YouTube. People watching get a clean picture, this phone still shows the boxes. I checked every shot it called in a 10 minute game, 22 of 23, were real shots. And when it marks the ball, it's right 90 point 4 percent of the time.', the cut's transcript heard '(nothing)'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   }
+  ],
+  "cards": {
+   "0:tripod": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "lands_s": 12.93,
+    "word_s": 13.03,
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "1:2,000": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "lands_s": 20.25,
+    "word_s": 20.35,
+    "spikes": []
+   },
+   "2:HooperGPT": {
+    "face_cover_max": 0.0,
+    "ink": [
+     40.0,
+     17.0,
+     96.1,
+     83.0
+    ],
+    "ink_centre_x": 68.1,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.921,
+     "right": 0.819,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "3:Codex": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": []
+   },
+   "4:This": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "5:Every": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'Every' video_card: 41% of the ring round bright shapes is halo"
+    ]
+   },
+   "6:jersey": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'jersey' video_card: 38% of the ring round bright shapes is halo"
+    ]
+   },
+   "7:Now": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "8:checked": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": []
+   },
+   "9:22": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": []
+   },
+   "10:ball": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": []
+   },
+   "11:90": {
+    "face_cover_max": 0,
+    "ink": [
+     0.0,
+     0.0,
+     100.0,
+     100.0
+    ],
+    "ink_centre_x": 50.0,
+    "still": [],
+    "spikes": []
+   },
+   "12:every": {
+    "face_cover_max": 0.0,
+    "ink": [
+     40.0,
+     17.0,
+     97.3,
+     82.8
+    ],
+    "ink_centre_x": 68.6,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.927,
+     "right": 0.83,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "13:dreaming": {
+    "face_cover_max": 0.0,
+    "ink": [
+     40.0,
+     19.8,
+     97.2,
+     83.0
+    ],
+    "ink_centre_x": 68.6,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.874,
+     "right": 0.83,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   }
+  },
+  "freezes": [
+   [
+    19.57,
+    1
+   ],
+   [
+    19.77,
+    1
+   ],
+   [
+    20.17,
+    3
+   ]
+  ],
+  "moving_share": 0.6,
+  "zoom_moves": [
+   {
+    "t": 0.0,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.52
+   },
+   {
+    "t": 2.86,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.49
+   },
+   {
+    "t": 5.26,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.44
+   },
+   {
+    "t": 7.8,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.49
+   },
+   {
+    "t": 10.48,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.2
+   },
+   {
+    "t": 27.36,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 1.13
+   },
+   {
+    "t": 31.32,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.87
+   },
+   {
+    "t": 74.79,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.48
+   },
+   {
+    "t": 77.99,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.59
+   },
+   {
+    "t": 82.41,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.83
+   },
+   {
+    "t": 86.62,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.47
+   },
+   {
+    "t": 90.64,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.25
+   },
+   {
+    "t": 95.28,
+    "kind": "punch",
+    "verdict": "snap",
+    "peak_share": 10.64
+   },
+   {
+    "t": 98.82,
+    "kind": "punch",
+    "verdict": null,
+    "peak_share": 0.44
+   }
+  ],
+  "rhythm": {
+   "cuts_per_min": 7.1,
+   "moves_per_min": 7.1,
+   "zooms_per_min": 8.2
+  },
+  "icons": {
+   "stock": 0,
+   "real": 14
+  },
+  "caption_contrast": {
+   "worst": 3.67,
+   "at": 85.67,
+   "median": 16.335,
+   "samples": 12,
+   "low_at": [
+    85.67,
+    94.17
+   ]
+  },
+  "caption_lines": {
+   "pages": 148,
+   "over": []
+  },
+  "loudness": {
+   "lufs": -16.3,
+   "true_peak_db": -1.3
+  },
+  "sfx": {
+   "lag_ms": 0.0,
+   "voice_gain_db": -0.0,
+   "cues_db": [
+    -4.8,
+    -4.0,
+    -5.0
+   ]
+  },
+  "audio": {
+   "noise_db": -39.6,
+   "threshold": "derived from the source, as the cut did"
+  }
+ }
+}

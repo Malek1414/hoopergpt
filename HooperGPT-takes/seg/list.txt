@@ -1,0 +1,5 @@
+file '/Users/malekhassan/Desktop/HooperGPT-takes/seg/B1.mp4'
+file '/Users/malekhassan/Desktop/HooperGPT-takes/seg/B3.mp4'
+file '/Users/malekhassan/Desktop/HooperGPT-takes/seg/B4.mp4'
+file '/Users/malekhassan/Desktop/HooperGPT-takes/seg/B6.mp4'
+file '/Users/malekhassan/Desktop/HooperGPT-takes/seg/B7.mp4'

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut check</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1d1d1b; --mute:#8a877f; --cut:#b3261e; --flag:#f3d36b; --line:#e6e3dc; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#161614; --ink:#ecebe6; --mute:#8d8a82; --cut:#ff8a80; --flag:#7a6420; --line:#2c2b28; } }
+:root[data-theme="dark"] { --bg:#161614; --ink:#ecebe6; --mute:#8d8a82; --cut:#ff8a80; --flag:#7a6420; --line:#2c2b28; }
+body { background:var(--bg); color:var(--ink); margin:0;
+  font:18px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width:760px; margin:0 auto; padding:32px 16px 80px; }
+h1 { font-size:22px; margin:0 0 4px; }
+.stats { color:var(--mute); font-size:15px; margin-bottom:20px; }
+.legend { font-size:14px; color:var(--mute); border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line); padding:8px 0; margin-bottom:24px; }
+video { width:100%; max-height:60vh; background:#000; border-radius:8px; margin-bottom:20px; }
+p { margin:0 0 1em; }
+del { color:var(--cut); text-decoration-thickness:2px; opacity:.75; }
+del.check { background:var(--flag); opacity:1; }
+del.clip { background:var(--cut); color:var(--bg); opacity:1; }
+sup { font-size:11px; color:var(--mute); margin-right:2px; }
+.pause { font-size:12px; color:var(--mute); white-space:nowrap; }
+</style></head><body><main>
+<h1>Cut check</h1>
+<div class="stats">109.2s raw &rarr; 102.1s cut (7.1s removed). 1 false start</div>
+
+<div class="legend">Normal text plays. <del>Struck text</del> is cut.
+<del class="check">Highlighted</del> cuts are judgement calls worth a second look.
+Small grey marks show long pauses and what they were shortened to.
+To keep something, say "keep" and quote the line.</div>
+<p>Hi, I&#x27;m Malik. <span class="pause">[0.5s &rarr; 0.5s]</span> When I moved to Germany, my family couldn&#x27;t watch my games anymore. <span class="pause">[0.6s &rarr; 0.6s]</span> My whole family, after big games, they only got the score by text or on the phone. <span class="pause">[0.6s &rarr; 0.6s]</span> They never saw me play. <span class="pause">[1.2s &rarr; 1.2s]</span> A tripod loses the ball. Filming by hand means someone misses the game. <span class="pause">[0.5s &rarr; 0.5s]</span> A camera that follows the ball around costs over 2 ,000 euros. We could never afford that. Then <span class="pause">[0.9s &rarr; 0.1s]</span> I got into tech, <sup>false start</sup><del class="" title="false_start: restart; keeper is &#x27;Then I got into tech, I built Hooper GPT&#x27;">so when I did get into tech</del> I built Hooper GPT. <span class="pause">[0.5s &rarr; 0.5s]</span> It turns the phone you already own into a camera that follows the game and keeps the score. Opening eyes, coding agent, codecs, roll the screen with every player&#x27;s stats. <span class="pause">[2.8s &rarr; 2.8s]</span></p>
+<p>This is Malek&#x27;s phone, filming a game. <span class="pause">[0.6s &rarr; 0.6s]</span> Every player gets a box and the box stays on the player. <span class="pause">[0.7s &rarr; 0.7s]</span> It reads the jersey number and keeps the score. for each player&#x27;s points, <span class="pause">[0.6s &rarr; 0.6s]</span> rebounds and assists, <span class="pause">[0.6s &rarr; 0.6s]</span> fill in as they play. <span class="pause">[0.9s &rarr; 0.9s]</span> Now, <span class="pause">[0.7s &rarr; 0.7s]</span> we go live on YouTube. <span class="pause">[0.9s &rarr; 0.9s]</span> People watching at a clean picture, this phone still shows the boxes. <span class="pause">[2.5s &rarr; 2.5s]</span></p>
+<p>I checked every shot. It called in a 10 minute game, <span class="pause">[0.6s &rarr; 0.6s]</span> 22 of 23, <span class="pause">[0.6s &rarr; 0.6s]</span> where rear shots and when it marks the ball. <span class="pause">[0.7s &rarr; 0.7s]</span> It&#x27;s right, <span class="pause">[0.9s &rarr; 0.9s]</span> 90 .4 <span class="pause">[0.6s &rarr; 0.6s]</span> % of the time. I&#x27;m <span class="pause">[2.5s &rarr; 0.1s]</span></p>
+<p>still in Germany, <span class="pause">[0.5s &rarr; 0.5s]</span> but now my whole family sees me play live from home. <span class="pause">[0.7s &rarr; 0.7s]</span> Not just the score, every shot, every rebound with my number on it. <span class="pause">[0.8s &rarr; 0.1s]</span> Hooper GPT connects them to my life. <span class="pause">[0.8s &rarr; 0.8s]</span> Something that I&#x27;ve been dreaming of having while I <span class="pause">[0.7s &rarr; 0.7s]</span> was in Germany. <span class="pause">[0.5s &rarr; 0.5s]</span> And I get my own stats after every game to <span class="pause">[0.9s &rarr; 0.9s]</span> vote for Hooper GPT. and my family gets a seat at every game and <span class="pause">[0.6s &rarr; 0.1s]</span> everyone else&#x27;s family too.</p>
+</main></body></html>

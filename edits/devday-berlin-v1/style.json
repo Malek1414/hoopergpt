@@ -1,0 +1,29 @@
+{
+ "handle": "default",
+ "pace": {
+  "median_shot_s": 2.4,
+  "max_pause_s": 0.25
+ },
+ "motion": "smooth",
+ "zoom": {
+  "per_min": 9.5,
+  "kind": "punch",
+  "scale": 1.18,
+  "duration_s": 0.0,
+  "on": "sentence_start",
+  "max_hold_s": 5.0
+ },
+ "captions": {
+  "present": true,
+  "words_per_caption": 2,
+  "y_pct": 66,
+  "size_pct": 5.5,
+  "case": "lower",
+  "weight": 800,
+  "color": "#FFFFFF",
+  "stroke": false,
+  "box": false,
+  "animation": "pop",
+  "effect": "pop"
+ }
+}

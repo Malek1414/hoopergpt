@@ -1,0 +1,785 @@
+{
+ "plan": {
+  "plan": "plan.json",
+  "counts": {
+   "FAIL": 1,
+   "WARN": 1,
+   "LOOK": 0
+  },
+  "findings": [
+   {
+    "level": "FAIL",
+    "t": null,
+    "what": "captions in the speaker's column span 42-94% of the width at 86.2% down: outside the column (0-36%) or under the app's UI",
+    "fix": "plan again (plan.py centres them in the column and sizes them to it)"
+   },
+   {
+    "level": "WARN",
+    "t": null,
+    "what": "AI tell 'same-entrance': cards: all 20 enter with 'scale'",
+    "fix": "vary entrances by what the card is (a post slides, a capture lifts, a logo pops)"
+   }
+  ],
+  "static_s": 6.0
+ },
+ "render": {
+  "plan": "plan.json",
+  "counts": {
+   "FAIL": 16,
+   "WARN": 8,
+   "LOOK": 8
+  },
+  "findings": [
+   {
+    "level": "FAIL",
+    "t": 6.34,
+    "what": "'After' video_card AI tell 'glow-halo': 'After' video_card: 61% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 37.32,
+    "what": "'every' video_card AI tell 'glow-halo': 'every' video_card: 53% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 44.18,
+    "what": "0.46 s of silence inside the speech (44.18-44.64 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 48.14,
+    "what": "'now' video_card AI tell 'glow-halo': 'now' video_card: 50% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 57.47,
+    "what": "0.31 s of silence inside the speech (57.47-57.78 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 60.95,
+    "what": "0.36 s of silence inside the speech (60.95-61.32 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 61.3,
+    "what": "'when' video_card AI tell 'glow-halo': 'when' video_card: 59% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 62.7,
+    "what": "0.31 s of silence inside the speech (62.70-63.02 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 63.51,
+    "what": "0.30 s of silence inside the speech (63.51-63.81 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 66.14,
+    "what": "'I'm' video_card AI tell 'glow-halo': 'I'm' video_card: 48% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 72.31,
+    "what": "0.48 s of silence inside the speech (72.31-72.79 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 80.82,
+    "what": "'something' video_card AI tell 'glow-halo': 'something' video_card: 63% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 81.06,
+    "what": "0.32 s of silence inside the speech (81.06-81.39 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 88.6,
+    "what": "'Vote' video_card AI tell 'glow-halo': 'Vote' video_card: 43% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "FAIL",
+    "t": 93.99,
+    "what": "0.33 s of silence inside the speech (93.99-94.32 s)",
+    "fix": "cut: tighten that splice or pause (spans.json / --max-pause), then rebuild the cut"
+   },
+   {
+    "level": "FAIL",
+    "t": 94.32,
+    "what": "'everyone' video_card AI tell 'glow-halo': 'everyone' video_card: 49% of the ring round bright shapes is halo",
+    "fix": "crisp edges; depth from a real shadow, never a coloured glow"
+   },
+   {
+    "level": "WARN",
+    "t": 7.47,
+    "what": "'After' video_card changes in one isolated frame at 1 point(s)",
+    "fix": "something pops in with no entrance: give that part a spring or a fade"
+   },
+   {
+    "level": "WARN",
+    "t": 10.52,
+    "what": "the push zoom at 10.52 s surges or reverses mid-move",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "WARN",
+    "t": 14.88,
+    "what": "the push zoom at 14.88 s surges or reverses mid-move",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "WARN",
+    "t": 30.44,
+    "what": "the push zoom at 30.44 s surges or reverses mid-move",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "WARN",
+    "t": 71.53,
+    "what": "'sees' video_card changes in one isolated frame at 1 point(s)",
+    "fix": "something pops in with no entrance: give that part a spring or a fade"
+   },
+   {
+    "level": "WARN",
+    "t": 77.38,
+    "what": "the push zoom at 77.38 s surges or reverses mid-move",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "WARN",
+    "t": 84.68,
+    "what": "the push zoom at 84.68 s surges or reverses mid-move",
+    "fix": "set \"kind\": \"push\" under \"zoom\" in style.json (an eased move of 0.8 s or more), then plan and render again"
+   },
+   {
+    "level": "WARN",
+    "t": 95.17,
+    "what": "'everyone' video_card changes in one isolated frame at 1 point(s)",
+    "fix": "something pops in with no entrance: give that part a spring or a fade"
+   },
+   {
+    "level": "LOOK",
+    "t": 19.44,
+    "what": "caption shows '2,000', the cut's transcript heard '2 ,000'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 24.3,
+    "what": "caption shows 'HooperGPT.', the cut's transcript heard 'Hooper GPT.'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 35.84,
+    "what": "caption shows 'Malek's', the cut's transcript heard 'Malik's'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 54.18,
+    "what": "caption shows 'boxes.', the cut's transcript heard 'box'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 59.38,
+    "what": "caption shows 'were real', the cut's transcript heard 'where rear'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 63.44,
+    "what": "caption shows '90.4 percent', the cut's transcript heard '90 .4'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 77.38,
+    "what": "caption shows 'HooperGPT', the cut's transcript heard 'Hooper GPT'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   },
+   {
+    "level": "LOOK",
+    "t": 89.72,
+    "what": "caption shows 'HooperGPT', the cut's transcript heard 'Hooper GPT'",
+    "fix": "listen: keep it if it is a correction, else put back what was said"
+   }
+  ],
+  "cards": {
+   "0:Hi,": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.4,
+     7.8,
+     91.8,
+     78.7
+    ],
+    "ink_centre_x": 68.1,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "1:After": {
+    "face_cover_max": 0.0,
+    "ink": [
+     47.9,
+     17.4,
+     84.8,
+     78.7
+    ],
+    "ink_centre_x": 66.4,
+    "still": [],
+    "spikes": [
+     7.47
+    ],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'After' video_card: 61% of the ring round bright shapes is halo"
+    ]
+   },
+   "2:tripod": {
+    "face_cover_max": 0.0,
+    "ink": [
+     52.4,
+     13.1,
+     86.7,
+     78.7
+    ],
+    "ink_centre_x": 69.5,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "3:camera": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.9,
+     22.8,
+     91.0,
+     78.5
+    ],
+    "ink_centre_x": 68.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "4:Then": {
+    "face_cover_max": 0.0,
+    "ink": [
+     48.5,
+     12.4,
+     87.4,
+     78.7
+    ],
+    "ink_centre_x": 68.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "5:OpenAI's": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.9,
+     23.0,
+     91.1,
+     78.5
+    ],
+    "ink_centre_x": 68.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "6:This": {
+    "face_cover_max": 0,
+    "ink": [
+     0.9,
+     1.7,
+     96.7,
+     98.7
+    ],
+    "ink_centre_x": 48.8,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "7:every": {
+    "face_cover_max": 0,
+    "ink": [
+     0.6,
+     1.5,
+     96.7,
+     98.9
+    ],
+    "ink_centre_x": 48.6,
+    "still": [],
+    "spikes": [],
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'every' video_card: 53% of the ring round bright shapes is halo"
+    ]
+   },
+   "8:reads": {
+    "face_cover_max": 0,
+    "ink": [
+     3.3,
+     5.6,
+     93.3,
+     98.9
+    ],
+    "ink_centre_x": 48.3,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "9:now": {
+    "face_cover_max": 0,
+    "ink": [
+     3.4,
+     7.4,
+     94.1,
+     98.9
+    ],
+    "ink_centre_x": 48.8,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'now' video_card: 50% of the ring round bright shapes is halo"
+    ]
+   },
+   "10:checked": {
+    "face_cover_max": 0,
+    "ink": [
+     1.4,
+     6.9,
+     93.6,
+     98.9
+    ],
+    "ink_centre_x": 47.5,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "11:when": {
+    "face_cover_max": 0,
+    "ink": [
+     1.7,
+     6.9,
+     93.8,
+     98.9
+    ],
+    "ink_centre_x": 47.7,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'when' video_card: 59% of the ring round bright shapes is halo"
+    ]
+   },
+   "12:I'm": {
+    "face_cover_max": 0.0,
+    "ink": [
+     48.4,
+     11.5,
+     88.1,
+     78.7
+    ],
+    "ink_centre_x": 68.3,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'I'm' video_card: 48% of the ring round bright shapes is halo"
+    ]
+   },
+   "13:sees": {
+    "face_cover_max": 0.0,
+    "ink": [
+     48.4,
+     12.2,
+     75.8,
+     78.7
+    ],
+    "ink_centre_x": 62.1,
+    "still": [],
+    "spikes": [
+     71.53
+    ],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "14:Not": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.4,
+     8.0,
+     91.7,
+     78.7
+    ],
+    "ink_centre_x": 68.0,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "15:with": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.4,
+     7.8,
+     91.8,
+     78.1
+    ],
+    "ink_centre_x": 68.1,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "16:something": {
+    "face_cover_max": 0.0,
+    "ink": [
+     52.1,
+     11.1,
+     88.2,
+     78.5
+    ],
+    "ink_centre_x": 70.2,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'something' video_card: 63% of the ring round bright shapes is halo"
+    ]
+   },
+   "17:get": {
+    "face_cover_max": 0.0,
+    "ink": [
+     47.1,
+     15.6,
+     87.6,
+     70.4
+    ],
+    "ink_centre_x": 67.3,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": []
+   },
+   "18:Vote": {
+    "face_cover_max": 0.0,
+    "ink": [
+     44.7,
+     8.0,
+     91.7,
+     78.7
+    ],
+    "ink_centre_x": 68.2,
+    "still": [],
+    "spikes": [],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'Vote' video_card: 43% of the ring round bright shapes is halo"
+    ]
+   },
+   "19:everyone": {
+    "face_cover_max": 0.0,
+    "ink": [
+     47.9,
+     17.6,
+     87.8,
+     78.7
+    ],
+    "ink_centre_x": 67.9,
+    "still": [],
+    "spikes": [
+     95.17
+    ],
+    "edges": {
+     "left": 0.0,
+     "right": 0.0,
+     "top": 0.0,
+     "bottom": 0.0
+    },
+    "contrast": null,
+    "generic": [
+     "glow-halo: 'everyone' video_card: 49% of the ring round bright shapes is halo"
+    ]
+   }
+  },
+  "freezes": [],
+  "moving_share": 0.67,
+  "zoom_moves": [
+   {
+    "t": 0.0,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.33
+   },
+   {
+    "t": 4.56,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 2.58
+   },
+   {
+    "t": 10.52,
+    "kind": "push",
+    "verdict": "jerk",
+    "peak_share": 0.11
+   },
+   {
+    "t": 14.88,
+    "kind": "push",
+    "verdict": "jerk",
+    "peak_share": 0.08
+   },
+   {
+    "t": 21.0,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.22
+   },
+   {
+    "t": 23.5,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.35
+   },
+   {
+    "t": 27.94,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.2
+   },
+   {
+    "t": 30.44,
+    "kind": "push",
+    "verdict": "jerk",
+    "peak_share": 0.25
+   },
+   {
+    "t": 70.08,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.18
+   },
+   {
+    "t": 72.88,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.25
+   },
+   {
+    "t": 77.38,
+    "kind": "push",
+    "verdict": "jerk",
+    "peak_share": 0.11
+   },
+   {
+    "t": 79.71,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.32
+   },
+   {
+    "t": 84.68,
+    "kind": "push",
+    "verdict": "jerk",
+    "peak_share": 0.17
+   },
+   {
+    "t": 87.49,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.49
+   },
+   {
+    "t": 92.26,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.15
+   },
+   {
+    "t": 95.37,
+    "kind": "push",
+    "verdict": null,
+    "peak_share": 0.28
+   }
+  ],
+  "rhythm": {
+   "cuts_per_min": 9.4,
+   "moves_per_min": 2.5,
+   "zooms_per_min": 7.5,
+   "creator": {
+    "cuts_per_min": null,
+    "cards_per_min": null,
+    "zooms_per_min": 6
+   }
+  },
+  "icons": {
+   "stock": 0,
+   "real": 20
+  },
+  "caption_contrast": {
+   "worst": 17.96,
+   "at": 11.2,
+   "median": 18.51,
+   "samples": 19,
+   "low_at": []
+  },
+  "caption_lines": {
+   "pages": 138,
+   "over": []
+  },
+  "loudness": {
+   "lufs": -16.3,
+   "true_peak_db": -1.2
+  },
+  "sfx": {
+   "lag_ms": 0.0,
+   "voice_gain_db": -0.0,
+   "cues_db": [
+    -4.8
+   ]
+  },
+  "audio": {
+   "noise_db": -36.4,
+   "threshold": "derived from the source, as the cut did"
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "source": "/Users/malekhassan/Desktop/Projects/hoopergpt/pitch/devday-berlin/devday-berlin.mp4",
+ "fps": 30.0,
+ "duration": 109.233,
+ "final_s": 102.13333399999999,
+ "max_pause_s": 0.15,
+ "frames": [
+  [
+   0,
+   699
+  ],
+  [
+   723,
+   756
+  ],
+  [
+   826,
+   2249
+  ],
+  [
+   2322,
+   2646
+  ],
+  [
+   2667,
+   3198
+  ],
+  [
+   3213,
+   3267
+  ]
+ ],
+ "model_cuts": [
+  {
+   "start": 25.55,
+   "end": 27.55,
+   "kind": "false_start",
+   "evidence": "so when I did get into tech",
+   "confidence": "high",
+   "note": "restart; keeper is 'Then I got into tech, I built Hooper GPT'"
+  }
+ ],
+ "cuts": [
+  {
+   "start": 23.310000000000002,
+   "end": 24.099999999999998,
+   "kind": "silence",
+   "confidence": "high",
+   "evidence": "0.89s silence",
+   "note": "tightened to 0.10s"
+  },
+  {
+   "start": 25.21,
+   "end": 27.55,
+   "kind": "false_start",
+   "evidence": "so when I did get into tech",
+   "confidence": "high",
+   "note": "restart; keeper is 'Then I got into tech, I built Hooper GPT'"
+  },
+  {
+   "start": 74.99,
+   "end": 77.39,
+   "kind": "silence",
+   "confidence": "high",
+   "evidence": "2.50s silence",
+   "note": "tightened to 0.10s"
+  },
+  {
+   "start": 88.23,
+   "end": 88.9,
+   "kind": "silence",
+   "confidence": "high",
+   "evidence": "0.77s silence",
+   "note": "tightened to 0.10s"
+  },
+  {
+   "start": 106.61,
+   "end": 107.08,
+   "kind": "silence",
+   "confidence": "high",
+   "evidence": "0.57s silence",
+   "note": "tightened to 0.10s"
+  },
+  {
+   "start": 109.09,
+   "end": 109.233,
+   "kind": "silence",
+   "confidence": "high",
+   "evidence": "after last word",
+   "note": "tail"
+  }
+ ],
+ "labels": {
+  "78": [
+   23.19,
+   23.26
+  ],
+  "212": [
+   66.66,
+   66.9
+  ],
+  "229": [
+   72.84,
+   73.02
+  ],
+  "234": [
+   74.76,
+   74.94
+  ],
+  "284": [
+   95.47,
+   95.64
+  ],
+  "298": [
+   100.45,
+   100.68
+  ],
+  "312": [
+   106.39,
+   106.56
+  ]
+ }
+}

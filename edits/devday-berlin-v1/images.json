@@ -1,0 +1,56 @@
+[
+ {
+  "src": "images/proof-F1-tight.png",
+  "word": "2,000",
+  "nth": 1,
+  "hold_s": 3.5,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "src": "images/proof-F7-tight.png",
+  "word": "Codex",
+  "nth": 1,
+  "hold_s": 4.91,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "src": "images/proof-F3-tight.png",
+  "word": "checked",
+  "nth": 1,
+  "hold_s": 3.1,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "src": "images/proof-F2-tight.png",
+  "word": "22",
+  "nth": 1,
+  "hold_s": 4.07,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "src": "images/proof-F8-tight.png",
+  "word": "ball",
+  "nth": 3,
+  "hold_s": 1.99,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "src": "images/proof-spark.png",
+  "word": "90",
+  "nth": 1,
+  "hold_s": 2.9,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ }
+]

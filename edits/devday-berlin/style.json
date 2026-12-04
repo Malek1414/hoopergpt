@@ -1,0 +1,11 @@
+{
+ "handle": "default",
+ "pace": {"median_shot_s": 2.6, "max_pause_s": 0.25},
+ "motion": "smooth",
+ "zoom": {"per_min": 6, "kind": "push", "scale": 1.1, "duration_s": 0.0, "on": "sentence_start", "max_hold_s": 6.0},
+ "captions": {"present": true, "words_per_caption": 2, "y_pct": 87, "size_pct": 5.0, "case": "lower", "weight": 800,
+              "color": "#FFFFFF", "stroke": false, "box": false, "animation": "pop", "effect": "pop", "emphasis_color": "#E8692F"},
+ "layout": {"ground": "#090E17"},
+ "look": {"preset": "editorial-dark", "accent": "#D4572A", "mark": "#D4572A", "ground": "#090E17", "ink": "#F3F1EC",
+          "font": "IBM Plex Sans", "texture": "grain", "texture_amount": 0.35}
+}

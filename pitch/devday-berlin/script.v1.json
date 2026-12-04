@@ -1,0 +1,69 @@
+{
+ "title": "HooperGPT",
+ "names": [
+  "HooperGPT",
+  "Malek",
+  "Sammy",
+  "YouTube",
+  "Germany",
+  "Codex",
+  "OpenAI",
+  "NVIDIA",
+  "DGX Spark"
+ ],
+ "explained": [],
+ "beats": [
+  {
+   "id": "B1",
+   "job": "person",
+   "speaker": "A",
+   "shot": "face",
+   "say": "I'm Malek. When I moved to Germany, my family couldn't watch my games anymore [I1]. My whole family [I5]. After big games, they only got the score, by text or on the phone [I6]. They never saw me play [I6]."
+  },
+  {
+   "id": "B2",
+   "job": "tried",
+   "speaker": "A",
+   "shot": "face",
+   "say": "A phone on a tripod loses the ball [I2]. Filming by hand means someone misses the game [I2]. A camera that follows the ball costs over 2,000 euros [F1]. We could never afford that [I2]."
+  },
+  {
+   "id": "B3",
+   "job": "thing",
+   "speaker": "A",
+   "shot": "face",
+   "say": "Then I got into tech [I4]. So I built HooperGPT [I4]. It turns the phone you already own into a camera that follows the game and keeps the score [F6]. OpenAI's coding agent, Codex, wrote the screen with every player's stats [F7]."
+  },
+  {
+   "id": "B4",
+   "job": "works",
+   "speaker": "B",
+   "shot": "demo",
+   "say": "This is Malek's phone, filming a game. Every player gets a box, and the box stays on that player [F4]. It reads the jersey numbers and keeps the score [F6]. Each player's points, rebounds and assists fill in as they play [F6]. Now we go live on YouTube. People watching get a clean picture [F5, I3]. This phone still shows the boxes [I3]."
+  },
+  {
+   "id": "B5",
+   "job": "proof",
+   "speaker": "B",
+   "shot": "proof",
+   "say": "I checked every shot it called in a 10-minute game [F3]. 22 of 23 were real shots [F2]. And when it marks the ball, it's right 90.4 percent of the time [F8]."
+  },
+  {
+   "id": "B6",
+   "job": "means",
+   "speaker": "A",
+   "shot": "face",
+   "say": "I'm still in Germany [I1]. But now my whole family sees me play, live from home [I5, F5]. Not just the score [I6]. Every shot, every rebound, with my number on it [F6]. HooperGPT connects them to my life [I7]. Something that I've been dreaming of having while I was in Germany [I8]. And I get my own stats after every game [F6]."
+  },
+  {
+   "id": "B7",
+   "job": "ask",
+   "speaker": "A",
+   "shot": "face",
+   "say": "Vote for HooperGPT, and my family gets a seat at every game, and everyone else's family too."
+  }
+ ],
+ "onscreen": {
+  "B5": "Trained on an NVIDIA DGX Spark [F9] · 4,496 labeled game images [F10] · 100 epochs [F11]"
+ }
+}

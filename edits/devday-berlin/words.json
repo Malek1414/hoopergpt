@@ -1,0 +1,1622 @@
+[
+ {
+  "text": "Hi,",
+  "type": "word",
+  "start": 0.0,
+  "end": 0.44
+ },
+ {
+  "text": "I'm",
+  "type": "word",
+  "start": 0.76,
+  "end": 1.06
+ },
+ {
+  "text": "Malik.",
+  "type": "word",
+  "start": 1.06,
+  "end": 1.48
+ },
+ {
+  "text": "When",
+  "type": "word",
+  "start": 1.72,
+  "end": 1.82
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 1.82,
+  "end": 2.0
+ },
+ {
+  "text": "moved",
+  "type": "word",
+  "start": 2.0,
+  "end": 2.18
+ },
+ {
+  "text": "to",
+  "type": "word",
+  "start": 2.18,
+  "end": 2.38
+ },
+ {
+  "text": "Germany,",
+  "type": "word",
+  "start": 2.38,
+  "end": 2.66
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 2.86,
+  "end": 2.98
+ },
+ {
+  "text": "family",
+  "type": "word",
+  "start": 2.98,
+  "end": 3.36
+ },
+ {
+  "text": "couldn't",
+  "type": "word",
+  "start": 3.36,
+  "end": 3.76
+ },
+ {
+  "text": "watch",
+  "type": "word",
+  "start": 3.76,
+  "end": 4.04
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 4.04,
+  "end": 4.22
+ },
+ {
+  "text": "games",
+  "type": "word",
+  "start": 4.22,
+  "end": 4.52
+ },
+ {
+  "text": "anymore.",
+  "type": "word",
+  "start": 4.52,
+  "end": 4.9
+ },
+ {
+  "text": "My",
+  "type": "word",
+  "start": 5.36,
+  "end": 5.48
+ },
+ {
+  "text": "whole",
+  "type": "word",
+  "start": 5.48,
+  "end": 5.78
+ },
+ {
+  "text": "family.",
+  "type": "word",
+  "start": 5.78,
+  "end": 6.22
+ },
+ {
+  "text": "After",
+  "type": "word",
+  "start": 6.46,
+  "end": 6.64
+ },
+ {
+  "text": "big",
+  "type": "word",
+  "start": 6.64,
+  "end": 6.9
+ },
+ {
+  "text": "games,",
+  "type": "word",
+  "start": 6.9,
+  "end": 7.34
+ },
+ {
+  "text": "they",
+  "type": "word",
+  "start": 7.46,
+  "end": 7.6
+ },
+ {
+  "text": "only",
+  "type": "word",
+  "start": 7.6,
+  "end": 7.92
+ },
+ {
+  "text": "got",
+  "type": "word",
+  "start": 7.92,
+  "end": 8.1
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 8.1,
+  "end": 8.28
+ },
+ {
+  "text": "score",
+  "type": "word",
+  "start": 8.28,
+  "end": 8.56
+ },
+ {
+  "text": "by",
+  "type": "word",
+  "start": 8.56,
+  "end": 8.84
+ },
+ {
+  "text": "text",
+  "type": "word",
+  "start": 8.84,
+  "end": 9.16
+ },
+ {
+  "text": "or",
+  "type": "word",
+  "start": 9.16,
+  "end": 9.42
+ },
+ {
+  "text": "on",
+  "type": "word",
+  "start": 9.42,
+  "end": 9.62
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 9.62,
+  "end": 9.74
+ },
+ {
+  "text": "phone.",
+  "type": "word",
+  "start": 9.74,
+  "end": 10.02
+ },
+ {
+  "text": "They",
+  "type": "word",
+  "start": 10.54,
+  "end": 10.64
+ },
+ {
+  "text": "never",
+  "type": "word",
+  "start": 10.64,
+  "end": 10.9
+ },
+ {
+  "text": "saw",
+  "type": "word",
+  "start": 10.9,
+  "end": 11.24
+ },
+ {
+  "text": "me",
+  "type": "word",
+  "start": 11.24,
+  "end": 11.48
+ },
+ {
+  "text": "play.",
+  "type": "word",
+  "start": 11.48,
+  "end": 11.86
+ },
+ {
+  "text": "A",
+  "type": "word",
+  "start": 11.987,
+  "end": 12.087
+ },
+ {
+  "text": "tripod",
+  "type": "word",
+  "start": 12.087,
+  "end": 12.427
+ },
+ {
+  "text": "loses",
+  "type": "word",
+  "start": 12.427,
+  "end": 12.947
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 12.947,
+  "end": 13.207
+ },
+ {
+  "text": "ball.",
+  "type": "word",
+  "start": 13.207,
+  "end": 13.467
+ },
+ {
+  "text": "Filming",
+  "type": "word",
+  "start": 13.887,
+  "end": 14.087
+ },
+ {
+  "text": "by",
+  "type": "word",
+  "start": 14.087,
+  "end": 14.307
+ },
+ {
+  "text": "hand",
+  "type": "word",
+  "start": 14.307,
+  "end": 14.627
+ },
+ {
+  "text": "means",
+  "type": "word",
+  "start": 14.627,
+  "end": 14.847
+ },
+ {
+  "text": "someone",
+  "type": "word",
+  "start": 14.847,
+  "end": 15.407
+ },
+ {
+  "text": "misses",
+  "type": "word",
+  "start": 15.407,
+  "end": 15.687
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 15.687,
+  "end": 15.907
+ },
+ {
+  "text": "game.",
+  "type": "word",
+  "start": 15.907,
+  "end": 16.167
+ },
+ {
+  "text": "A",
+  "type": "word",
+  "start": 16.567,
+  "end": 16.667
+ },
+ {
+  "text": "camera",
+  "type": "word",
+  "start": 16.667,
+  "end": 16.967
+ },
+ {
+  "text": "that",
+  "type": "word",
+  "start": 16.967,
+  "end": 17.207
+ },
+ {
+  "text": "follows",
+  "type": "word",
+  "start": 17.207,
+  "end": 17.527
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 17.527,
+  "end": 17.767
+ },
+ {
+  "text": "ball",
+  "type": "word",
+  "start": 17.767,
+  "end": 18.087
+ },
+ {
+  "text": "around",
+  "type": "word",
+  "start": 18.087,
+  "end": 18.467
+ },
+ {
+  "text": "costs",
+  "type": "word",
+  "start": 18.467,
+  "end": 19.147
+ },
+ {
+  "text": "over",
+  "type": "word",
+  "start": 19.147,
+  "end": 19.447
+ },
+ {
+  "text": "2",
+  "type": "word",
+  "start": 19.447,
+  "end": 19.787
+ },
+ {
+  "text": ",000",
+  "type": "word",
+  "start": 19.787,
+  "end": 20.287
+ },
+ {
+  "text": "euros.",
+  "type": "word",
+  "start": 20.287,
+  "end": 20.627
+ },
+ {
+  "text": "We",
+  "type": "word",
+  "start": 21.007,
+  "end": 21.167
+ },
+ {
+  "text": "could",
+  "type": "word",
+  "start": 21.167,
+  "end": 21.327
+ },
+ {
+  "text": "never",
+  "type": "word",
+  "start": 21.327,
+  "end": 21.607
+ },
+ {
+  "text": "afford",
+  "type": "word",
+  "start": 21.607,
+  "end": 21.967
+ },
+ {
+  "text": "that.",
+  "type": "word",
+  "start": 21.967,
+  "end": 22.267
+ },
+ {
+  "text": "Then",
+  "type": "word",
+  "start": 22.34,
+  "end": 22.56
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 22.56,
+  "end": 22.82
+ },
+ {
+  "text": "got",
+  "type": "word",
+  "start": 22.82,
+  "end": 23.02
+ },
+ {
+  "text": "into",
+  "type": "word",
+  "start": 23.02,
+  "end": 23.24
+ },
+ {
+  "text": "tech.",
+  "type": "word",
+  "start": 23.24,
+  "end": 23.5
+ },
+ {
+  "text": "So,",
+  "type": "word",
+  "start": 23.573,
+  "end": 23.833
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 23.96,
+  "end": 24.02
+ },
+ {
+  "text": "built",
+  "type": "word",
+  "start": 24.02,
+  "end": 24.3
+ },
+ {
+  "text": "Hooper",
+  "type": "word",
+  "start": 24.3,
+  "end": 24.62
+ },
+ {
+  "text": "GPT.",
+  "type": "word",
+  "start": 24.62,
+  "end": 25.18
+ },
+ {
+  "text": "It",
+  "type": "word",
+  "start": 25.18,
+  "end": 25.64
+ },
+ {
+  "text": "turns",
+  "type": "word",
+  "start": 25.64,
+  "end": 25.84
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 25.84,
+  "end": 26.04
+ },
+ {
+  "text": "phone",
+  "type": "word",
+  "start": 26.04,
+  "end": 26.28
+ },
+ {
+  "text": "you",
+  "type": "word",
+  "start": 26.28,
+  "end": 26.42
+ },
+ {
+  "text": "already",
+  "type": "word",
+  "start": 26.42,
+  "end": 26.7
+ },
+ {
+  "text": "own",
+  "type": "word",
+  "start": 26.7,
+  "end": 27.02
+ },
+ {
+  "text": "into",
+  "type": "word",
+  "start": 27.02,
+  "end": 27.34
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 27.34,
+  "end": 27.46
+ },
+ {
+  "text": "camera",
+  "type": "word",
+  "start": 27.46,
+  "end": 27.74
+ },
+ {
+  "text": "that",
+  "type": "word",
+  "start": 27.74,
+  "end": 27.96
+ },
+ {
+  "text": "follows",
+  "type": "word",
+  "start": 27.96,
+  "end": 28.36
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 28.36,
+  "end": 28.66
+ },
+ {
+  "text": "game",
+  "type": "word",
+  "start": 28.66,
+  "end": 28.98
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 28.98,
+  "end": 29.46
+ },
+ {
+  "text": "keeps",
+  "type": "word",
+  "start": 29.46,
+  "end": 29.74
+ },
+ {
+  "text": "score",
+  "type": "word",
+  "start": 29.74,
+  "end": 30.18
+ },
+ {
+  "text": "Opening",
+  "type": "word",
+  "start": 30.18,
+  "end": 30.96
+ },
+ {
+  "text": "eyes",
+  "type": "word",
+  "start": 30.96,
+  "end": 31.26
+ },
+ {
+  "text": "coding",
+  "type": "word",
+  "start": 31.26,
+  "end": 31.58
+ },
+ {
+  "text": "agent",
+  "type": "word",
+  "start": 31.58,
+  "end": 31.96
+ },
+ {
+  "text": "codex",
+  "type": "word",
+  "start": 31.96,
+  "end": 32.62
+ },
+ {
+  "text": "wrote",
+  "type": "word",
+  "start": 32.62,
+  "end": 33.06
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 33.06,
+  "end": 33.26
+ },
+ {
+  "text": "screen",
+  "type": "word",
+  "start": 33.26,
+  "end": 33.52
+ },
+ {
+  "text": "with",
+  "type": "word",
+  "start": 33.52,
+  "end": 33.76
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 33.76,
+  "end": 34.06
+ },
+ {
+  "text": "player's",
+  "type": "word",
+  "start": 34.06,
+  "end": 34.6
+ },
+ {
+  "text": "tab",
+  "type": "word",
+  "start": 34.6,
+  "end": 34.82
+ },
+ {
+  "text": "This",
+  "type": "word",
+  "start": 34.82,
+  "end": 35.7
+ },
+ {
+  "text": "is",
+  "type": "word",
+  "start": 35.7,
+  "end": 35.84
+ },
+ {
+  "text": "Malik's",
+  "type": "word",
+  "start": 35.84,
+  "end": 36.24
+ },
+ {
+  "text": "phone",
+  "type": "word",
+  "start": 36.24,
+  "end": 36.44
+ },
+ {
+  "text": "filming",
+  "type": "word",
+  "start": 36.44,
+  "end": 36.98
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 36.98,
+  "end": 37.18
+ },
+ {
+  "text": "game",
+  "type": "word",
+  "start": 37.18,
+  "end": 37.42
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 37.42,
+  "end": 38.0
+ },
+ {
+  "text": "player",
+  "type": "word",
+  "start": 38.0,
+  "end": 38.22
+ },
+ {
+  "text": "gets",
+  "type": "word",
+  "start": 38.22,
+  "end": 38.42
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 38.42,
+  "end": 38.54
+ },
+ {
+  "text": "box",
+  "type": "word",
+  "start": 38.54,
+  "end": 38.74
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 38.74,
+  "end": 39.22
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 39.22,
+  "end": 39.32
+ },
+ {
+  "text": "box",
+  "type": "word",
+  "start": 39.32,
+  "end": 39.46
+ },
+ {
+  "text": "stays",
+  "type": "word",
+  "start": 39.46,
+  "end": 39.64
+ },
+ {
+  "text": "on",
+  "type": "word",
+  "start": 39.64,
+  "end": 39.84
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 39.84,
+  "end": 39.92
+ },
+ {
+  "text": "player",
+  "type": "word",
+  "start": 39.92,
+  "end": 40.24
+ },
+ {
+  "text": "It",
+  "type": "word",
+  "start": 40.24,
+  "end": 40.32
+ },
+ {
+  "text": "reads",
+  "type": "word",
+  "start": 40.92,
+  "end": 41.12
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 41.12,
+  "end": 41.28
+ },
+ {
+  "text": "jersey",
+  "type": "word",
+  "start": 41.28,
+  "end": 41.44
+ },
+ {
+  "text": "number",
+  "type": "word",
+  "start": 41.44,
+  "end": 41.8
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 41.8,
+  "end": 42.38
+ },
+ {
+  "text": "keeps",
+  "type": "word",
+  "start": 42.38,
+  "end": 42.66
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 42.66,
+  "end": 42.82
+ },
+ {
+  "text": "score",
+  "type": "word",
+  "start": 42.82,
+  "end": 43.06
+ },
+ {
+  "text": "each",
+  "type": "word",
+  "start": 43.06,
+  "end": 43.74
+ },
+ {
+  "text": "players",
+  "type": "word",
+  "start": 43.74,
+  "end": 44.06
+ },
+ {
+  "text": "points",
+  "type": "word",
+  "start": 44.58,
+  "end": 44.94
+ },
+ {
+  "text": "rebounds",
+  "type": "word",
+  "start": 44.94,
+  "end": 45.92
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 45.92,
+  "end": 46.34
+ },
+ {
+  "text": "assists",
+  "type": "word",
+  "start": 46.34,
+  "end": 46.76
+ },
+ {
+  "text": "fill",
+  "type": "word",
+  "start": 46.76,
+  "end": 47.48
+ },
+ {
+  "text": "in",
+  "type": "word",
+  "start": 47.48,
+  "end": 47.62
+ },
+ {
+  "text": "as",
+  "type": "word",
+  "start": 47.62,
+  "end": 47.84
+ },
+ {
+  "text": "they",
+  "type": "word",
+  "start": 47.84,
+  "end": 47.96
+ },
+ {
+  "text": "play",
+  "type": "word",
+  "start": 47.96,
+  "end": 48.26
+ },
+ {
+  "text": "now",
+  "type": "word",
+  "start": 48.26,
+  "end": 48.36
+ },
+ {
+  "text": "We",
+  "type": "word",
+  "start": 49.18,
+  "end": 49.28
+ },
+ {
+  "text": "go",
+  "type": "word",
+  "start": 49.84,
+  "end": 50.0
+ },
+ {
+  "text": "live",
+  "type": "word",
+  "start": 50.0,
+  "end": 50.16
+ },
+ {
+  "text": "on",
+  "type": "word",
+  "start": 50.16,
+  "end": 50.32
+ },
+ {
+  "text": "YouTube",
+  "type": "word",
+  "start": 50.32,
+  "end": 50.52
+ },
+ {
+  "text": "people",
+  "type": "word",
+  "start": 50.52,
+  "end": 51.34
+ },
+ {
+  "text": "watching",
+  "type": "word",
+  "start": 51.34,
+  "end": 51.68
+ },
+ {
+  "text": "at",
+  "type": "word",
+  "start": 51.68,
+  "end": 51.86
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 51.86,
+  "end": 51.94
+ },
+ {
+  "text": "clean",
+  "type": "word",
+  "start": 51.94,
+  "end": 52.16
+ },
+ {
+  "text": "picture",
+  "type": "word",
+  "start": 52.16,
+  "end": 52.48
+ },
+ {
+  "text": "this",
+  "type": "word",
+  "start": 52.48,
+  "end": 53.18
+ },
+ {
+  "text": "phone",
+  "type": "word",
+  "start": 53.18,
+  "end": 53.46
+ },
+ {
+  "text": "still",
+  "type": "word",
+  "start": 53.46,
+  "end": 53.74
+ },
+ {
+  "text": "shows",
+  "type": "word",
+  "start": 53.74,
+  "end": 54.02
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 54.02,
+  "end": 54.18
+ },
+ {
+  "text": "box",
+  "type": "word",
+  "start": 54.18,
+  "end": 54.38
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 54.38,
+  "end": 54.76
+ },
+ {
+  "text": "checked",
+  "type": "word",
+  "start": 54.76,
+  "end": 55.04
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 55.04,
+  "end": 55.38
+ },
+ {
+  "text": "shot",
+  "type": "word",
+  "start": 55.38,
+  "end": 55.7
+ },
+ {
+  "text": "it",
+  "type": "word",
+  "start": 55.7,
+  "end": 56.08
+ },
+ {
+  "text": "called",
+  "type": "word",
+  "start": 56.08,
+  "end": 56.34
+ },
+ {
+  "text": "in",
+  "type": "word",
+  "start": 56.34,
+  "end": 56.56
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 56.56,
+  "end": 56.68
+ },
+ {
+  "text": "10",
+  "type": "word",
+  "start": 56.68,
+  "end": 56.86
+ },
+ {
+  "text": "minute",
+  "type": "word",
+  "start": 56.86,
+  "end": 57.04
+ },
+ {
+  "text": "game",
+  "type": "word",
+  "start": 57.04,
+  "end": 57.36
+ },
+ {
+  "text": "22",
+  "type": "word",
+  "start": 57.36,
+  "end": 57.46
+ },
+ {
+  "text": "of",
+  "type": "word",
+  "start": 58.14,
+  "end": 58.38
+ },
+ {
+  "text": "23",
+  "type": "word",
+  "start": 58.8,
+  "end": 59.38
+ },
+ {
+  "text": "where",
+  "type": "word",
+  "start": 59.38,
+  "end": 60.2
+ },
+ {
+  "text": "rear",
+  "type": "word",
+  "start": 60.2,
+  "end": 60.5
+ },
+ {
+  "text": "shots",
+  "type": "word",
+  "start": 60.5,
+  "end": 60.84
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 60.84,
+  "end": 61.4
+ },
+ {
+  "text": "when",
+  "type": "word",
+  "start": 61.4,
+  "end": 61.56
+ },
+ {
+  "text": "it",
+  "type": "word",
+  "start": 61.56,
+  "end": 61.68
+ },
+ {
+  "text": "marks",
+  "type": "word",
+  "start": 61.68,
+  "end": 61.94
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 61.94,
+  "end": 62.14
+ },
+ {
+  "text": "ball",
+  "type": "word",
+  "start": 62.14,
+  "end": 62.4
+ },
+ {
+  "text": "It's",
+  "type": "word",
+  "start": 62.4,
+  "end": 62.44
+ },
+ {
+  "text": "right",
+  "type": "word",
+  "start": 63.2,
+  "end": 63.44
+ },
+ {
+  "text": "90",
+  "type": "word",
+  "start": 63.44,
+  "end": 63.48
+ },
+ {
+  "text": "point",
+  "type": "word",
+  "start": 64.26,
+  "end": 64.8
+ },
+ {
+  "text": "four",
+  "type": "word",
+  "start": 64.8,
+  "end": 65.12
+ },
+ {
+  "text": "percent",
+  "type": "word",
+  "start": 65.12,
+  "end": 65.56
+ },
+ {
+  "text": "of",
+  "type": "word",
+  "start": 65.56,
+  "end": 65.8
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 65.8,
+  "end": 65.94
+ },
+ {
+  "text": "time.",
+  "type": "word",
+  "start": 65.94,
+  "end": 66.22
+ },
+ {
+  "text": "I'm",
+  "type": "word",
+  "start": 66.24,
+  "end": 66.6
+ },
+ {
+  "text": "still",
+  "type": "word",
+  "start": 66.6,
+  "end": 66.86
+ },
+ {
+  "text": "in",
+  "type": "word",
+  "start": 66.86,
+  "end": 67.08
+ },
+ {
+  "text": "Germany",
+  "type": "word",
+  "start": 67.08,
+  "end": 67.36
+ },
+ {
+  "text": "But",
+  "type": "word",
+  "start": 67.36,
+  "end": 67.86
+ },
+ {
+  "text": "now",
+  "type": "word",
+  "start": 67.86,
+  "end": 68.1
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 68.1,
+  "end": 68.3
+ },
+ {
+  "text": "whole",
+  "type": "word",
+  "start": 68.3,
+  "end": 68.6
+ },
+ {
+  "text": "family",
+  "type": "word",
+  "start": 68.6,
+  "end": 69.06
+ },
+ {
+  "text": "sees",
+  "type": "word",
+  "start": 69.06,
+  "end": 69.54
+ },
+ {
+  "text": "me",
+  "type": "word",
+  "start": 69.54,
+  "end": 69.76
+ },
+ {
+  "text": "play",
+  "type": "word",
+  "start": 69.76,
+  "end": 70.1
+ },
+ {
+  "text": "live",
+  "type": "word",
+  "start": 70.1,
+  "end": 70.98
+ },
+ {
+  "text": "from",
+  "type": "word",
+  "start": 70.98,
+  "end": 71.64
+ },
+ {
+  "text": "home",
+  "type": "word",
+  "start": 71.64,
+  "end": 72.16
+ },
+ {
+  "text": "Not",
+  "type": "word",
+  "start": 72.16,
+  "end": 72.28
+ },
+ {
+  "text": "just",
+  "type": "word",
+  "start": 72.96,
+  "end": 73.2
+ },
+ {
+  "text": "the",
+  "type": "word",
+  "start": 73.2,
+  "end": 73.38
+ },
+ {
+  "text": "score",
+  "type": "word",
+  "start": 73.38,
+  "end": 73.64
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 73.64,
+  "end": 74.18
+ },
+ {
+  "text": "shot",
+  "type": "word",
+  "start": 74.18,
+  "end": 74.58
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 74.58,
+  "end": 74.96
+ },
+ {
+  "text": "rebound",
+  "type": "word",
+  "start": 74.96,
+  "end": 75.5
+ },
+ {
+  "text": "with",
+  "type": "word",
+  "start": 75.5,
+  "end": 76.28
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 76.28,
+  "end": 76.54
+ },
+ {
+  "text": "number",
+  "type": "word",
+  "start": 76.54,
+  "end": 76.8
+ },
+ {
+  "text": "on",
+  "type": "word",
+  "start": 76.8,
+  "end": 77.2
+ },
+ {
+  "text": "it.",
+  "type": "word",
+  "start": 77.2,
+  "end": 77.4
+ },
+ {
+  "text": "Hooper",
+  "type": "word",
+  "start": 77.44,
+  "end": 78.02
+ },
+ {
+  "text": "GPT",
+  "type": "word",
+  "start": 78.02,
+  "end": 78.56
+ },
+ {
+  "text": "connects",
+  "type": "word",
+  "start": 78.56,
+  "end": 79.14
+ },
+ {
+  "text": "them",
+  "type": "word",
+  "start": 79.14,
+  "end": 79.86
+ },
+ {
+  "text": "to",
+  "type": "word",
+  "start": 79.86,
+  "end": 80.18
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 80.18,
+  "end": 80.42
+ },
+ {
+  "text": "life",
+  "type": "word",
+  "start": 80.42,
+  "end": 80.92
+ },
+ {
+  "text": "something",
+  "type": "word",
+  "start": 80.92,
+  "end": 81.62
+ },
+ {
+  "text": "that",
+  "type": "word",
+  "start": 81.62,
+  "end": 81.88
+ },
+ {
+  "text": "I've",
+  "type": "word",
+  "start": 81.88,
+  "end": 82.12
+ },
+ {
+  "text": "been",
+  "type": "word",
+  "start": 82.12,
+  "end": 82.32
+ },
+ {
+  "text": "dreaming",
+  "type": "word",
+  "start": 82.32,
+  "end": 82.84
+ },
+ {
+  "text": "of",
+  "type": "word",
+  "start": 82.84,
+  "end": 83.18
+ },
+ {
+  "text": "having",
+  "type": "word",
+  "start": 83.18,
+  "end": 83.48
+ },
+ {
+  "text": "while",
+  "type": "word",
+  "start": 83.48,
+  "end": 83.76
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 83.76,
+  "end": 83.92
+ },
+ {
+  "text": "was",
+  "type": "word",
+  "start": 84.92,
+  "end": 85.06
+ },
+ {
+  "text": "in",
+  "type": "word",
+  "start": 85.06,
+  "end": 85.22
+ },
+ {
+  "text": "Germany",
+  "type": "word",
+  "start": 85.22,
+  "end": 85.52
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 85.52,
+  "end": 86.08
+ },
+ {
+  "text": "I",
+  "type": "word",
+  "start": 86.08,
+  "end": 86.22
+ },
+ {
+  "text": "get",
+  "type": "word",
+  "start": 86.22,
+  "end": 86.36
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 86.36,
+  "end": 86.54
+ },
+ {
+  "text": "own",
+  "type": "word",
+  "start": 86.54,
+  "end": 86.84
+ },
+ {
+  "text": "stats",
+  "type": "word",
+  "start": 86.84,
+  "end": 87.26
+ },
+ {
+  "text": "after",
+  "type": "word",
+  "start": 87.26,
+  "end": 88.06
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 88.06,
+  "end": 88.42
+ },
+ {
+  "text": "game",
+  "type": "word",
+  "start": 88.42,
+  "end": 88.7
+ },
+ {
+  "text": "to",
+  "type": "word",
+  "start": 88.7,
+  "end": 89.0
+ },
+ {
+  "text": "vote",
+  "type": "word",
+  "start": 89.0,
+  "end": 89.34
+ },
+ {
+  "text": "for",
+  "type": "word",
+  "start": 89.34,
+  "end": 89.72
+ },
+ {
+  "text": "Hooper",
+  "type": "word",
+  "start": 89.72,
+  "end": 90.5
+ },
+ {
+  "text": "GPT",
+  "type": "word",
+  "start": 90.5,
+  "end": 91.1
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 91.1,
+  "end": 91.66
+ },
+ {
+  "text": "my",
+  "type": "word",
+  "start": 91.66,
+  "end": 91.86
+ },
+ {
+  "text": "family",
+  "type": "word",
+  "start": 91.86,
+  "end": 92.26
+ },
+ {
+  "text": "gets",
+  "type": "word",
+  "start": 92.26,
+  "end": 92.6
+ },
+ {
+  "text": "a",
+  "type": "word",
+  "start": 92.6,
+  "end": 92.76
+ },
+ {
+  "text": "seat",
+  "type": "word",
+  "start": 92.76,
+  "end": 92.98
+ },
+ {
+  "text": "at",
+  "type": "word",
+  "start": 92.98,
+  "end": 93.36
+ },
+ {
+  "text": "every",
+  "type": "word",
+  "start": 93.36,
+  "end": 93.56
+ },
+ {
+  "text": "game",
+  "type": "word",
+  "start": 93.56,
+  "end": 93.84
+ },
+ {
+  "text": "and",
+  "type": "word",
+  "start": 93.84,
+  "end": 94.42
+ },
+ {
+  "text": "everyone",
+  "type": "word",
+  "start": 94.42,
+  "end": 94.74
+ },
+ {
+  "text": "else's",
+  "type": "word",
+  "start": 94.74,
+  "end": 95.36
+ },
+ {
+  "text": "family",
+  "type": "word",
+  "start": 95.36,
+  "end": 95.68
+ },
+ {
+  "text": "too",
+  "type": "word",
+  "start": 95.68,
+  "end": 95.98
+ }
+]

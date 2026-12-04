@@ -1,0 +1,516 @@
+[
+ {
+  "word": "Hi,",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s01-route.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 6.46
+ },
+ {
+  "word": "After",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s02-games.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 5.68
+ },
+ {
+  "word": "tripod",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s03-tried.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 4.6
+ },
+ {
+  "word": "camera",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s04-price.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 5.68
+ },
+ {
+  "word": "Then",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s05-built.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 7.86
+ },
+ {
+  "word": "OpenAI's",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s06-codex.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 4.66
+ },
+ {
+  "word": "This",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s07-hero.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 2.62,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "every",
+  "nth": 2,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s08-every.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 3.52,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "reads",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s09-stats.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 7.34,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "now",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s10-live.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 6.54,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "checked",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s11-sammy.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 6.66,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "when",
+  "nth": 2,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s12-ball.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1920,
+    1080
+   ]
+  },
+  "hold_s": 4.86,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut",
+  "box": [
+   0,
+   0,
+   99.9,
+   100
+  ]
+ },
+ {
+  "word": "I'm",
+  "nth": 2,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s13-cologne.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 2.84
+ },
+ {
+  "word": "sees",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s14-home.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 3.14
+ },
+ {
+  "word": "Not",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s15-shot.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 3.34
+ },
+ {
+  "word": "with",
+  "nth": 2,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s16-back.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 5.44
+ },
+ {
+  "word": "something",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s17-dream.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 5.32
+ },
+ {
+  "word": "get",
+  "nth": 2,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s18-mystats.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 2.5
+ },
+ {
+  "word": "Vote",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s19-vote.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 5.74
+ },
+ {
+  "word": "everyone",
+  "nth": 1,
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/s20-everyone.mp4",
+   "enter": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "exit": {
+    "kind": "cut",
+    "dur": 0
+   },
+   "ambient": "still",
+   "size": [
+    1200,
+    1000
+   ]
+  },
+  "hold_s": 1.866
+ }
+]

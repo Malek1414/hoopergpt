@@ -1,0 +1,35 @@
+# devday-berlin 277 tokens. [start-end] seconds, then the words. (+N.Ns) = the pause before a phrase. Quote words from here in spans.json; use "after": <a start time> when a phrase repeats.
+[0.00-1.18] Hi, I'm Malik.
+[1.72-4.70] When I moved to Germany, my family couldn't watch my games anymore.
+[5.26-9.92] My whole family, after big games, they only got the score by text or on the phone.
+[10.48-11.76] They never saw me play.
+(+1.2s) [12.95-14.39] A tripod loses the ball.
+[14.87-17.09] Filming by hand means someone misses the game.
+[17.61-21.59] A camera that follows the ball around costs over 2 ,000 euros.
+[22.07-23.19] We could never afford that.
+[23.19-28.91] Then I got into tech, so when I did get into tech I built Hooper GPT.
+[29.45-34.01] It turns the phone you already own into a camera that follows the game and keeps the score.
+[34.45-38.65] Opening eyes, coding agent, codecs, roll the screen with every player's stats.
+(+2.8s) [41.40-43.52] This is Malek's phone, filming a game.
+[44.16-46.38] Every player gets a box and the box stays on the player.
+[47.06-49.22] It reads the jersey number and keeps the score.
+[49.22-51.08] for each player's points,
+[51.72-52.80] rebounds and assists,
+[53.44-54.36] fill in as they play.
+[55.22-55.32] Now,
+[56.00-56.68] we go live on YouTube.
+[57.54-60.64] People watching at a clean picture, this phone still shows the boxes.
+(+2.5s) [63.12-64.22] I checked every shot.
+[64.62-65.90] It called in a 10 minute game,
+[66.48-67.76] 22 of 23,
+[68.40-70.90] where rear shots and when it marks the ball.
+[71.64-71.94] It's right,
+[72.84-74.76] 90 .4 % of the time.
+[74.76-75.84] I'm
+(+1.6s) [77.44-78.06] still in Germany,
+[78.60-82.84] but now my whole family sees me play live from home.
+[83.56-88.18] Not just the score, every shot, every rebound with my number on it.
+[88.95-92.11] Hooper GPT connects them to my life.
+[92.89-97.19] Something that I've been dreaming of having while I was in Germany.
+[97.69-103.51] And I get my own stats after every game to vote for Hooper GPT.
+[103.51-108.69] and my family gets a seat at every game and everyone else's family too.

@@ -1,0 +1,7 @@
+{"beats":[
+ {"id":"B1","audio":"b1.mov","layout":"split","right":[{"src":"problem.mp4"}]},
+ {"id":"B3","audio":"b3.mov","layout":"split","right":[{"src":"proto.mp4","weight":2},{"src":"F7.png","weight":1}]},
+ {"id":"B4","audio":"sammy.opus","layout":"scene","right":[{"src":"ingame.mp4","weight":20},{"src":"F3.png","weight":4},{"src":"F2.png","weight":4},{"src":"F8.png","weight":4}]},
+ {"id":"B6","audio":"b6.mov","layout":"split","right":[{"src":"dunk.mp4","weight":1},{"src":"ingame.mp4","from":10,"weight":1}]},
+ {"id":"B7","audio":"b7.mov","layout":"full"}
+]}

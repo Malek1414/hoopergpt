@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HooperGPT</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --white: #FFFFFF; --ink: #121317; --grey: #6E6F75; --line: #E4E2DD;
+    --orange: #EB6A12; --orange-ink: #C2540A; --night: #0B0D12;
+    --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --light: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--white); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: tabular-nums lining-nums; }
+  .s { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 112px 144px; page-break-after: always; background: var(--white); }
+  .s:last-child { page-break-after: auto; }
+  .t { font-size: 34px; font-weight: 500; color: var(--orange-ink); letter-spacing: -.005em; }
+  .h { font-size: 76px; font-weight: 500; letter-spacing: -.025em; line-height: 1.08; margin-top: 28px; max-width: 1500px; }
+  .num { font-family: var(--light); font-size: 156px; font-weight: 400; letter-spacing: -.045em; line-height: .95; white-space: nowrap; }
+  .cap { font-size: 28px; font-weight: 400; color: var(--grey); line-height: 1.4; margin-top: 22px; max-width: 460px; }
+  .pn { position: absolute; right: 144px; bottom: 64px; font-size: 20px; color: #A9AAAE; }
+  .wm { position: absolute; left: 144px; bottom: 64px; font-size: 20px; font-weight: 700; letter-spacing: .02em; color: #A9AAAE; }
+  .row { display: grid; gap: 96px; margin-top: 120px; }
+  .note { position: absolute; left: 144px; bottom: 120px; font-size: 26px; font-weight: 400; color: var(--grey); }
+  .orange { background: var(--orange); color: var(--white); }
+  .orange .wm, .orange .pn { color: rgba(255,255,255,.75); }
+  .night { background: var(--night); color: var(--white); }
+  .night .wm, .night .pn { color: rgba(255,255,255,.55); }
+  .bleed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  img { display: block; }
+  .rule { height: 2px; background: var(--line); }
+  .feat { font-size: 38px; font-family: var(--light); }
+  .feat b { color: var(--orange-ink); font-weight: 500; display: inline-block; width: 190px; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="s orange" style="display:flex; flex-direction:column; justify-content:center;">
+  <div style="font-size:150px; font-weight:700; letter-spacing:-.045em; line-height:1;">HooperGPT</div>
+  <div style="font-size:48px; font-family:var(--light); margin-top:36px; letter-spacing:-.01em;">The box score from one phone.</div>
+  <div class="wm" style="font-weight:400;">Pre-seed · Berlin · 2026</div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="s">
+  <div class="t">Problem</div>
+  <div class="h">Amateur games are played, then lost.</div>
+  <div class="row" style="grid-template-columns: 1.7fr 1fr 1fr;">
+    <div><div class="num">€2,000<span style="color:var(--orange)">+</span></div><div class="cap">for a camera that follows the ball. Most teams can't pay it.</div></div>
+    <div><div class="num">1</div><div class="cap">parent misses every game to film it by hand.</div></div>
+    <div><div class="num">0</div><div class="cap">player stats or video in the official German league results.</div></div>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">2</div>
+</section>
+
+<!-- 3 WHY -->
+<section class="s night" style="padding:0;">
+  <img class="bleed" src="../img/live-boxes.jpg" style="opacity:.6; object-position:center 35%;">
+  <div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(11,13,18,.94) 0%, rgba(11,13,18,.6) 55%, rgba(11,13,18,.2) 100%);"></div>
+  <div style="position:relative; padding:112px 144px; height:100%; display:flex; flex-direction:column; justify-content:center;">
+    <div class="t" style="color:#FF9A4D;">Why we built it</div>
+    <div style="font-size:72px; font-weight:400; letter-spacing:-.02em; line-height:1.18; margin-top:32px; max-width:1180px;">“When I moved to Germany, my family stopped seeing me play. All they got was the score in a text.”</div>
+    <div style="font-size:28px; font-family:var(--light); margin-top:40px; color:rgba(255,255,255,.72);">Malek Hassan, co-founder</div>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">3</div>
+</section>
+
+<!-- 4 SOLUTION -->
+<section class="s" style="display:grid; grid-template-columns: 1fr 400px; gap:120px; align-items:center; padding-top:0; padding-bottom:0;">
+  <div>
+    <div class="t">Solution</div>
+    <div class="h">Set a phone down. Get the whole game.</div>
+    <div style="margin-top:72px; display:grid; gap:34px;">
+      <div class="feat"><b>Follows</b>the ball, from any tripod</div>
+      <div class="rule"></div>
+      <div class="feat"><b>Tracks</b>every player and jersey number</div>
+      <div class="rule"></div>
+      <div class="feat"><b>Scores</b>every shot into a box score</div>
+      <div class="rule"></div>
+      <div class="feat"><b>Streams</b>it live, with the score on screen</div>
+    </div>
+  </div>
+  <img src="../img/app-home.jpg" style="width:400px; border-radius:56px; box-shadow: 0 40px 80px -30px rgba(18,19,23,.45);">
+  <div class="wm">HooperGPT</div><div class="pn">4</div>
+</section>
+
+<!-- 5 PRODUCT -->
+<section class="s night" style="padding:0; background:#0E1116;">
+  <img src="../img/shot_chart.png" style="position:absolute; left:144px; right:144px; top:72px; width:1632px; height:858px; object-fit:contain;">
+  <div style="position:absolute; left:144px; right:144px; bottom:56px; display:flex; justify-content:space-between; align-items:baseline;">
+    <div style="font-size:30px; font-family:var(--light);">A real game after the final whistle: every shot placed, every player counted.</div>
+    <div style="font-size:20px; color:rgba(255,255,255,.55);">5</div>
+  </div>
+</section>
+
+<!-- 6 PROOF -->
+<section class="s">
+  <div class="t">It works today</div>
+  <div class="h">Measured on real games, checked by hand.</div>
+  <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div><div class="num">96<span style="font-size:96px">%</span></div><div class="cap">of the shots it called were real shots (22 of 23)</div></div>
+    <div><div class="num">91<span style="font-size:96px">%</span></div><div class="cap">detection accuracy (mAP50), running on the phone</div></div>
+    <div><div class="num">93<span style="font-size:96px">%</span></div><div class="cap">of frames placed on the 2D court</div></div>
+  </div>
+  <div class="note">Next: make / miss from 73% to 90%, and shooter identity from 40% to 80%.</div>
+  <div class="wm">HooperGPT</div><div class="pn">6</div>
+</section>
+
+<!-- 7 MARKET -->
+<section class="s">
+  <div class="t">Market</div>
+  <div class="h">Any team, any league. We start in Germany.</div>
+  <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div><div class="num">1,999</div><div class="cap">basketball clubs in the German federation (DBB)</div></div>
+    <div><div class="num">242k</div><div class="cap">registered players in Germany</div></div>
+    <div><div class="num">36,677</div><div class="cap">US high-school basketball teams, our second market</div></div>
+  </div>
+  <div class="note">First: adult leagues and 3x3 in Germany, where registrations grew 94% in a year.</div>
+  <div class="wm">HooperGPT</div><div class="pn">7</div>
+</section>
+
+<!-- 8 GO-TO-MARKET -->
+<section class="s">
+  <div class="t">Go-to-market</div>
+  <div class="h">We start with ten Berlin teams and grow through the leagues.</div>
+  <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div><div style="font-size:30px; color:var(--orange-ink); margin-bottom:24px;">Months 1–3</div><div class="num">10</div><div class="cap">Berlin adult and 3x3 teams on a free four-week pilot, signed by us courtside</div></div>
+    <div><div style="font-size:30px; color:var(--orange-ink); margin-bottom:24px;">Months 4–9</div><div class="num">30</div><div class="cap">paying teams at €100 a month, with a share of family plans for the club’s Förderverein</div></div>
+    <div><div style="font-size:30px; color:var(--orange-ink); margin-bottom:24px;">Months 10–12</div><div class="num">60</div><div class="cap">paying teams, and a first Landesverband pilot that feeds our box scores into league results</div></div>
+  </div>
+  <div class="note">Our wedge: no install, and a GDPR consent flow for filming minors built in.</div>
+  <div class="wm">HooperGPT</div><div class="pn">8</div>
+</section>
+
+<!-- 9 BUSINESS MODEL -->
+<section class="s">
+  <div class="t">Business model</div>
+  <div class="h">The phone is free. The intelligence is paid.</div>
+  <div class="row" style="grid-template-columns: repeat(3, 1fr);">
+    <div><div class="num">€13</div><div class="cap">per player per month, for their stats, highlights and live games</div></div>
+    <div><div class="num">€100</div><div class="cap">per team per month, for box scores, stream and archive</div></div>
+    <div><div class="num">€899</div><div class="cap">per league per month, for every game counted, with consent built in</div></div>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">9</div>
+</section>
+
+<!-- 10 COMPETITION -->
+<section class="s">
+  <div class="t">Competition</div>
+  <div class="h" style="max-width:820px;">Only one needs no camera and counts the game.</div>
+  <svg viewBox="0 0 1000 720" style="position:absolute; right:120px; top:170px; width:900px;" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <line x1="500" y1="40" x2="500" y2="680" stroke="#D6D3CD" stroke-width="2"/>
+    <line x1="30" y1="360" x2="970" y2="360" stroke="#D6D3CD" stroke-width="2"/>
+    <text x="500" y="26" text-anchor="middle" font-size="22" fill="#6E6F75">Automatic game stats</text>
+    <text x="500" y="712" text-anchor="middle" font-size="22" fill="#6E6F75">Video only</text>
+    <text x="30" y="394" font-size="22" fill="#6E6F75">Extra hardware</text>
+    <text x="970" y="394" text-anchor="end" font-size="22" fill="#6E6F75">Just a phone</text>
+    <g font-size="28" fill="#121317">
+      <circle cx="120" cy="160" r="9" fill="#9A9BA0"/><text x="140" y="170">ShotTracker · Hudl</text>
+      <circle cx="120" cy="500" r="9" fill="#9A9BA0"/><text x="140" y="510">Veo · Pixellot</text>
+      <circle cx="260" cy="610" r="9" fill="#9A9BA0"/><text x="280" y="620">Pivo · XbotGo</text>
+      <circle cx="660" cy="520" r="9" fill="#9A9BA0"/><text x="680" y="530">GameChanger</text>
+      <text x="680" y="562" font-size="22" fill="#6E6F75">stats typed by hand</text>
+      <circle cx="620" cy="270" r="9" fill="#9A9BA0"/><text x="640" y="280">HomeCourt</text>
+      <text x="640" y="312" font-size="22" fill="#6E6F75">drills only</text>
+    </g>
+    <circle cx="860" cy="130" r="20" fill="#EB6A12"/>
+    <text x="860" y="90" font-size="34" font-weight="700" fill="#121317" text-anchor="middle">HooperGPT</text>
+  </svg>
+  <div class="note" style="max-width:720px; line-height:1.5;">Sensor systems are more accurate and Veo covers more sports. We win on cost, setup and the stats.</div>
+  <div class="wm">HooperGPT</div><div class="pn">10</div>
+</section>
+
+<!-- 11 UNIT ECONOMICS -->
+<section class="s">
+  <div class="t">Unit economics</div>
+  <div class="h">Each team pays back its cost in about three months.</div>
+  <div class="row" style="grid-template-columns: 1fr 1.2fr 1.1fr;">
+    <div><div class="num">€76</div><div class="cap">contribution per team per month, after Apple, payments and cloud</div></div>
+    <div><div class="num">€2,540</div><div class="cap">lifetime value at 3% monthly churn</div></div>
+    <div><div class="num">10–17×</div><div class="cap">LTV / CAC, at €150–250 to win a team</div></div>
+  </div>
+  <div class="note">Modelled from public pricing and costs. The first pilots measure churn, attach rate and CAC.</div>
+  <div class="wm">HooperGPT</div><div class="pn">11</div>
+</section>
+
+<!-- 12 FINANCIALS -->
+<section class="s">
+  <div class="t">Financials</div>
+  <div class="h">A profitable floor. A venture-scale ceiling.</div>
+  <svg viewBox="0 0 1630 470" style="width:100%; margin-top:64px;" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <line x1="0" y1="420" x2="1630" y2="420" stroke="#E4E2DD" stroke-width="2"/>
+    <g font-size="24" fill="#6E6F75" text-anchor="middle">
+      <text x="163" y="462">Year 1</text><text x="489" y="462">Year 2</text><text x="815" y="462">Year 3</text><text x="1141" y="462">Year 4</text><text x="1467" y="462">Year 5</text>
+    </g>
+    <g fill="#D6D3CD">
+      <rect x="103" y="418.5" width="54" height="1.5"/><rect x="429" y="413.9" width="54" height="6.1"/><rect x="755" y="404.2" width="54" height="15.8"/><rect x="1081" y="392.8" width="54" height="27.2"/><rect x="1407" y="384.8" width="54" height="35.2"/>
+    </g>
+    <g fill="#EB6A12">
+      <rect x="169" y="416.3" width="54" height="3.7"/><rect x="495" y="398.4" width="54" height="21.6"/><rect x="821" y="335.6" width="54" height="84.4"/><rect x="1147" y="215.6" width="54" height="204.4"/><rect x="1473" y="40.0" width="54" height="380.0"/>
+    </g>
+    <g font-size="26" text-anchor="middle" fill="#121317">
+      <text x="196" y="400">€92k</text><text x="522" y="382">€0.5M</text><text x="848" y="319">€2.1M</text><text x="1174" y="199">€5.1M</text><text x="1500" y="26">€9.4M ARR</text>
+      <text x="1434" y="369" fill="#6E6F75" font-size="22">€0.9M</text>
+    </g>
+  </svg>
+  <div style="display:flex; gap:72px; margin-top:28px; font-size:26px; font-family:var(--light); color:var(--grey);">
+    <span><span style="display:inline-block; width:18px; height:18px; background:var(--orange); margin-right:14px; vertical-align:-2px;"></span>Venture path: €7.6M raised over three rounds</span>
+    <span><span style="display:inline-block; width:18px; height:18px; background:#D6D3CD; margin-right:14px; vertical-align:-2px;"></span>Profit-first: €120k, profitable from month 25</span>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">12</div>
+</section>
+
+<!-- 13 TEAM -->
+<section class="s">
+  <div class="t">Team</div>
+  <div class="h">We play the game, and we built every part of this.</div>
+  <div class="row" style="grid-template-columns: 1fr 1fr; gap:144px;">
+    <div><div style="font-size:56px; font-weight:500; letter-spacing:-.02em;">Malek Hassan</div><div style="font-size:30px; color:var(--orange-ink); margin-top:12px;">Co-founder, tech</div>
+      <div class="cap" style="max-width:640px; font-size:28px;">Basketball player, CODE student. Built the detection models, the iOS app, the live stats and the pan pod.</div></div>
+    <div><div style="font-size:56px; font-weight:500; letter-spacing:-.02em;">Sami Magdouli</div><div style="font-size:30px; color:var(--orange-ink); margin-top:12px;">Co-founder, product &amp; QA</div>
+      <div class="cap" style="max-width:640px; font-size:28px;">Checked every shot call by hand and built the evaluation set behind our numbers.</div></div>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">13</div>
+</section>
+
+<!-- 14 ASK -->
+<section class="s orange" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="t" style="color:rgba(255,255,255,.88);">The ask</div>
+  <div style="font-size:84px; font-weight:500; letter-spacing:-.025em; line-height:1.12; margin-top:32px; max-width:1560px;">€100k pre-seed to reach 60 paying teams and €90k ARR in 12 months.</div>
+  <div style="display:flex; gap:120px; margin-top:88px; font-size:30px; font-family:var(--light);">
+    <div><div style="font-weight:500;">Convertible loan</div><div style="opacity:.85; margin-top:8px;">GESSI standard terms</div></div>
+    <div><div style="font-weight:500;">50 · 30 · 20</div><div style="opacity:.85; margin-top:8px;">product · sales · operations</div></div>
+    <div><div style="font-weight:500;">Next</div><div style="opacity:.85; margin-top:8px;">a seed round to launch in the US</div></div>
+  </div>
+  <div class="wm">HooperGPT</div><div class="pn">14</div>
+</section>
+
+</body>
+</html>

@@ -70,3 +70,14 @@ data/spark/
 
 # HooperGPT detector for the iOS app (make app-model); weights stay out of git
 app/Models/
+
+# media: videos, renders and stills stay local (too big for git)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.exr
+.render/
+edits/*/stills/
+node_modules/
+site/.shots/

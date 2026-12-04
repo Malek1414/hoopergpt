@@ -1,0 +1,179 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "cameras that follow the ball automatically cost over 2,000 euros",
+      "value": "€2,000+",
+      "say": [
+        "2,000 euros",
+        "over 2,000 euros"
+      ],
+      "file": "README.md",
+      "line": 5,
+      "quote": "an auto-tracking sports camera, instead of a €2,000+ Veo/Pixellot unit.",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/README.md#L5"
+    },
+    {
+      "id": "F2",
+      "claim": "22 of the 23 shots it called were real shots",
+      "value": "22 real of 23 called",
+      "say": [
+        "22 of 23",
+        "22 of the 23"
+      ],
+      "file": "docs/RESULTS.md",
+      "line": 204,
+      "quote": "Shot attempt detection | 22 real of 23 called, precision 96 %",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/RESULTS.md#L204"
+    },
+    {
+      "id": "F3",
+      "claim": "Sammy checked every shot it called in a 10 minute game",
+      "value": "10 minute",
+      "say": [
+        "10-minute",
+        "10 minute"
+      ],
+      "file": "docs/RESULTS.md",
+      "line": 198,
+      "quote": "Sami reviewed every shot the pipeline called on the 10 minute game10 clip",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/RESULTS.md#L198"
+    },
+    {
+      "id": "F4",
+      "claim": "boxes sit exactly on the ball and the players, each player keeps the same label",
+      "file": "docs/superpowers/specs/2026-10-24-app-v2-design.md",
+      "line": 8,
+      "quote": "Boxes, rings and brackets that sit exactly on the ball and the players, with stable IDs.",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/superpowers/specs/2026-10-24-app-v2-design.md#L8"
+    },
+    {
+      "id": "F5",
+      "claim": "you can go live on YouTube and viewers get the clean picture",
+      "file": "docs/superpowers/specs/2026-10-24-app-v2-design.md",
+      "line": 10,
+      "quote": "Optional live streaming to YouTube or Twitch over RTMP. The stream is the clean camera picture.",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/superpowers/specs/2026-10-24-app-v2-design.md#L10"
+    },
+    {
+      "id": "F6",
+      "claim": "the phone reads jersey numbers and keeps the score and each player's points, rebounds and assists",
+      "file": "docs/superpowers/specs/2026-10-24-app-v2-design.md",
+      "line": 12,
+      "quote": "Game stats on the phone: jersey numbers, a scoreboard, points, rebounds and assists per player.",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/912fc091775a384c29ce5623f60bc8dab3182cc0/docs/superpowers/specs/2026-10-24-app-v2-design.md#L12"
+    },
+    {
+      "id": "I2",
+      "claim": "a tripod loses the ball, filming by hand misses the game, and they could never afford a tracking camera",
+      "file": "interview.json",
+      "quote": "we could never afford"
+    },
+    {
+      "id": "I3",
+      "claim": "live viewers see it clean, the recording phone shows the boxes",
+      "file": "interview.json",
+      "quote": "on live viewers see it clean on the device that is recording it is shown with the boxes"
+    },
+    {
+      "id": "I1",
+      "claim": "after Malek moved to Germany, his family couldn't watch his games",
+      "file": "interview.json",
+      "quote": "I moved after a certain amount of time and then that's when it started to be like that people couldn't watch and like my family couldn't watch"
+    },
+    {
+      "id": "I4",
+      "claim": "after becoming interested in tech, Malek built HooperGPT",
+      "file": "interview.json",
+      "quote": "after becoming interested in tech or whatever that I built Hooper GPT"
+    },
+    {
+      "id": "I5",
+      "claim": "Malek's whole family misses his games",
+      "file": "interview.json",
+      "quote": "My whole family"
+    },
+    {
+      "id": "I6",
+      "claim": "after big games his family only got the result by text or phone and never saw it",
+      "file": "interview.json",
+      "quote": "After big games they only got the result by text or phone, never saw it."
+    },
+    {
+      "id": "I7",
+      "claim": "Malek wants to connect his family to his life",
+      "file": "interview.json",
+      "quote": "I can connect them to my life"
+    },
+    {
+      "id": "F7",
+      "claim": "Codex built HooperGPT's box score screen",
+      "file": "pitch/devday-berlin/proof/codex-run.log",
+      "quote": "Created app/FollowCamApp/Screens/GameReportView.swift: 156 lines",
+      "line": 662
+    },
+    {
+      "id": "F8",
+      "claim": "when the detector puts a box on a player, it is right 90.4% of the time",
+      "value": "0.904",
+      "say": [
+        "90.4 percent",
+        "90.4%"
+      ],
+      "file": "app/FollowCamApp/Vision/DetectorConfig.swift",
+      "line": 8,
+      "quote": "player: precision 0.904, recall 0.947, mAP50 0.972, threshold 0.31",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/b6165d66d1379b25c86c5fcb45cda77ec5e7936e/app/FollowCamApp/Vision/DetectorConfig.swift#L8"
+    },
+    {
+      "id": "F9",
+      "claim": "the detector was trained on an NVIDIA DGX Spark",
+      "file": "ml/spark/SETUP.md",
+      "line": 1,
+      "quote": "Spark setup (DGX Spark, GB10, 128 GB unified, ARM64 DGX OS)",
+      "url": "https://github.com/Malek1414/hoopergpt/blob/5fa311330d1f068f3a88ec06843b7d2bbc0fbd0a/ml/spark/SETUP.md#L1"
+    },
+    {
+      "id": "F10",
+      "claim": "the round-4 detector trained on 4,496 labeled game images",
+      "value": "4496",
+      "say": [
+        "4,496"
+      ],
+      "file": "pitch/devday-berlin/proof/spark_dataset_r3_manifest.json",
+      "quote": "\"train\": 4496",
+      "line": 234
+    },
+    {
+      "id": "F11",
+      "claim": "the round-4 detector trained for 100 epochs",
+      "value": "100",
+      "say": [
+        "100 epochs",
+        "100 rounds"
+      ],
+      "file": "pitch/devday-berlin/proof/spark_round4_log.txt",
+      "quote": "training YOLO26m (round 4, 100 epochs)",
+      "line": 1
+    },
+    {
+      "id": "I8",
+      "claim": "Malek had been dreaming of this while in Germany",
+      "file": "interview.json",
+      "quote": "something that I've been dreaming of having while I was in Germany"
+    },
+    {
+      "id": "F12",
+      "claim": "the detector was tested on 221 game images it was never trained on",
+      "file": "docs/RESULTS.md",
+      "quote": "221 held-out images, never trained on",
+      "line": 242,
+      "url": "https://github.com/Malek1414/hoopergpt/blob/b6165d66d1379b25c86c5fcb45cda77ec5e7936e/docs/RESULTS.md#L242",
+      "value": "221",
+      "say": [
+        "221 game images",
+        "221"
+      ]
+    }
+  ]
+}

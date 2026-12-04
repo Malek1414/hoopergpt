@@ -1,0 +1,110 @@
+[
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/problem.mp4",
+   "label": "A phone on a tripod"
+  },
+  "word": "tripod",
+  "nth": 1,
+  "hold_s": 6.6,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/app-intro.mp4",
+   "label": "HooperGPT"
+  },
+  "word": "HooperGPT",
+  "nth": 1,
+  "hold_s": 7.6,
+  "entrance": "slide"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/app-new.mp4",
+   "label": "The new app"
+  },
+  "word": "This",
+  "nth": 1,
+  "hold_s": 2.7,
+  "layout": "scene",
+  "transition_in": "push",
+  "transition_out": "cut"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/hooper-game.mp4",
+   "label": "HooperGPT tracking a real game",
+   "start_s": 2
+  },
+  "word": "Every",
+  "nth": 2,
+  "hold_s": 3.2,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/ingame.mp4",
+   "label": "Jersey numbers, score, stats"
+  },
+  "word": "jersey",
+  "nth": 1,
+  "hold_s": 7.63,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/clean-vs-boxes.mp4",
+   "label": "Viewers: clean picture  |  Phone: tracking"
+  },
+  "word": "Now",
+  "nth": 1,
+  "hold_s": 7.95,
+  "layout": "scene",
+  "transition_in": "cut",
+  "transition_out": "cut"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/hooper-dunk.mp4",
+   "label": "HooperGPT on my dunk clip",
+   "start_s": 5
+  },
+  "word": "every",
+  "nth": 4,
+  "hold_s": 5.0,
+  "entrance": "scale"
+ },
+ {
+  "kind": "anim",
+  "type": "video_card",
+  "props": {
+   "src": "images/ig-dunk.mp4",
+   "start_s": 20
+  },
+  "word": "dreaming",
+  "nth": 1,
+  "hold_s": 5.0,
+  "entrance": "fade"
+ }
+]

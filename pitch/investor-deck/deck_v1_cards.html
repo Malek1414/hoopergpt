@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HooperGPT · Investor deck</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  :root {
+    --bg: #0B0D12; --panel: #12151C; --raised: #181C25; --line: #232936;
+    --text: #EEF0F4; --muted: #A3AABB; --faint: #7C8598;
+    --accent: #F0761E; --accent-deep: #9A4A12; --accent-wash: rgba(240,118,30,.10);
+    --sans: -apple-system, "SF Pro Display", Inter, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+    --r-in: 12px; --r-out: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-numeric: tabular-nums; }
+  .s { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 96px 128px 0; page-break-after: always; background: var(--bg); }
+  .s:last-child { page-break-after: auto; }
+  .k { font-family: var(--mono); font-size: 20px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+  h1 { font-size: 72px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; max-width: 1500px; }
+  h2 { font-size: 56px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; max-width: 1560px; margin-bottom: 64px; }
+  p.lead { font-size: 32px; color: var(--muted); line-height: 1.45; max-width: 1200px; }
+  .foot { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; gap: 32px; align-items: baseline;
+    font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .foot b { color: var(--text); font-weight: 600; letter-spacing: .04em; }
+  .foot .n { margin-left: auto; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-out); padding: 40px; }
+  .lab { font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .big { font-size: 88px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+  .acc { color: var(--accent); }
+  .mut { color: var(--muted); }
+  .src { font-family: var(--mono); font-size: 15px; letter-spacing: .04em; color: var(--faint); line-height: 1.6; }
+  .grid { display: grid; gap: 24px; }
+  img { display: block; }
+  .shot { border-radius: var(--r-out); border: 1px solid var(--line); object-fit: cover; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-family: var(--mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 400; padding: 0 24px 20px 0; }
+  td { font-size: 26px; padding: 20px 24px 20px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  tr.us td { color: var(--text); background: var(--accent-wash); }
+  tr.us td:first-child { box-shadow: inset 4px 0 0 var(--accent); padding-left: 20px; }
+  .pill { display: inline-block; font-family: var(--mono); font-size: 16px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="s" style="padding:0; display:grid; grid-template-columns: 1fr 760px;">
+  <div style="padding:120px 128px; display:flex; flex-direction:column;">
+    <div style="font-family:var(--mono); font-size:22px; letter-spacing:.06em; font-weight:600;">HOOPERGPT</div>
+    <div style="margin-top:auto;">
+      <div class="k">Pre-seed · November 2026</div>
+      <h1 style="font-size:104px;">The box score<br>from one phone.</h1>
+      <p class="lead" style="margin-top:40px;">HooperGPT films a basketball game on the phone a team already owns. It follows the ball, tracks every player, keeps the score and streams it live.</p>
+    </div>
+    <div class="lab" style="margin-top:96px;">Malek Hassan · CODE University of Applied Sciences, Berlin</div>
+  </div>
+  <div style="position:relative; background:var(--panel);">
+    <img src="img/live-boxes.jpg" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.92;">
+    <div style="position:absolute; inset:0; background:linear-gradient(90deg, var(--bg) 0%, rgba(11,13,18,0) 28%);"></div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="s">
+  <div class="k">The problem</div>
+  <h2>Almost every amateur game is played, then gone.</h2>
+  <div class="grid" style="grid-template-columns: 1.15fr 1fr 1fr;">
+    <div class="card" style="height:500px; display:flex; flex-direction:column;">
+      <span class="lab">Why I built it</span>
+      <p style="font-size:30px; line-height:1.45; margin-top:28px;">When I moved to Germany, my family stopped seeing me play. After big games, all they got was the score in a text.</p>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:auto;">Every player has someone who wants to see the game, and a coach who wants the numbers.</p>
+    </div>
+    <div class="card" style="height:500px; display:flex; flex-direction:column;">
+      <span class="lab">Today's options</span>
+      <div class="big" style="margin-top:28px;">€2,000<span class="acc">+</span></div>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:20px;">for a camera that follows the ball (Veo, Pixellot). A phone on a tripod loses the play. Filming by hand means one parent misses the game.</p>
+    </div>
+    <div class="card" style="height:500px; display:flex; flex-direction:column;">
+      <span class="lab">Stats today</span>
+      <div class="big" style="margin-top:28px;">0 <span style="font-size:40px;" class="mut">video</span></div>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:20px;">German amateur results live on basketball-bund.net as text-only box scores, typed in by hand. No video, no player stats.</p>
+    </div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Problem</span><span class="n">02</span></div>
+</section>
+
+<!-- 3 PRODUCT -->
+<section class="s" style="display:grid; grid-template-columns: 1fr 420px; gap:96px;">
+  <div>
+    <div class="k">The product</div>
+    <h2 style="margin-bottom:48px;">One phone films the game, tracks every player and keeps the score.</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="card" style="padding:32px;"><span class="lab">01 · Follow</span><p style="font-size:26px; margin-top:16px; line-height:1.4;">Follows the ball. An optional €20 pod turns any tripod into a pan head.</p></div>
+      <div class="card" style="padding:32px;"><span class="lab">02 · Track</span><p style="font-size:26px; margin-top:16px; line-height:1.4;">Boxes every player, reads jersey numbers and maps them to the 2D court.</p></div>
+      <div class="card" style="padding:32px;"><span class="lab">03 · Score</span><p style="font-size:26px; margin-top:16px; line-height:1.4;">Calls shots, builds each player's box score, and lets a human veto any call with one tap.</p></div>
+      <div class="card" style="padding:32px;"><span class="lab">04 · Stream</span><p style="font-size:26px; margin-top:16px; line-height:1.4;">Goes live on YouTube with a clean feed and a score overlay. The model runs on the phone.</p></div>
+    </div>
+    <img src="img/shot_chart.png" class="shot" style="width:100%; height:240px; margin-top:24px; object-position:center 30%;">
+  </div>
+  <img src="img/app-home.jpg" class="shot" style="width:420px; height:888px; border-radius:48px; margin-top:8px;">
+  <div class="foot"><b>HOOPERGPT</b><span>Product</span><span class="n">03</span></div>
+</section>
+
+<!-- 4 PROOF -->
+<section class="s">
+  <div class="k">Measured, not promised</div>
+  <h2>It works on real games today. Here is where it is still weak.</h2>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="card"><span class="lab">Shot attempts called</span><div class="big" style="margin-top:24px;">96<span style="font-size:48px">%</span></div><p class="mut" style="font-size:22px; margin-top:16px;">22 of 23 calls were real shots, with no attempts missed</p></div>
+    <div class="card"><span class="lab">On-device detector</span><div class="big" style="margin-top:24px;">91.4<span style="font-size:48px">%</span></div><p class="mut" style="font-size:22px; margin-top:16px;">mAP50, round 4 · ball precision 90.4%</p></div>
+    <div class="card"><span class="lab">Court calibration</span><div class="big" style="margin-top:24px;">92.7<span style="font-size:48px">%</span></div><p class="mut" style="font-size:22px; margin-top:16px;">of frames mapped to the 2D court</p></div>
+    <div class="card"><span class="lab">Live overlay</span><div class="big" style="margin-top:24px;">14<span style="font-size:48px"> fps</span></div><p class="mut" style="font-size:22px; margin-top:16px;">with the score called automatically and a human veto</p></div>
+  </div>
+  <table style="margin-top:56px;">
+    <tr><th style="width:28%">Still weak</th><th style="width:14%">Today</th><th style="width:14%">Target</th><th>How we close it</th></tr>
+    <tr><td>Make / miss</td><td>73%</td><td class="acc">≥ 90%</td><td class="mut">A rim depth check stops rim-outs being called makes, and a human vetoes in one tap</td></tr>
+    <tr><td>Shooter identity</td><td>40%</td><td class="acc">≥ 80%</td><td class="mut">A pose signal (wrists above the head) plus jersey OCR at the release</td></tr>
+    <tr><td>Stream frame rate</td><td>14 fps</td><td class="acc">30 fps</td><td class="mut">Record at 30 fps and run detection on every Nth frame on the Neural Engine</td></tr>
+  </table>
+  <div class="foot"><b>HOOPERGPT</b><span>QA on a 10-minute game, human-checked · docs/RESULTS.md</span><span class="n">04</span></div>
+</section>
+
+<!-- 5 WHY NOW -->
+<section class="s">
+  <div class="k">Why now</div>
+  <h2>The camera crew now fits in a phone.</h2>
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="card" style="height:440px;"><span class="lab">On-device AI</span><p style="font-size:34px; line-height:1.35; margin-top:28px;">Phone neural chips now run detection and tracking live, so there's no camera to install and no server.</p></div>
+    <div class="card" style="height:440px;"><span class="lab">Free distribution</span><p style="font-size:34px; line-height:1.35; margin-top:28px;">Live streaming to YouTube costs nothing, and families abroad already watch there.</p></div>
+    <div class="card" style="height:440px;"><span class="lab">A growing format</span><p style="font-size:34px; line-height:1.35; margin-top:28px;">3x3 registrations in Germany rose <span class="acc">94%</span> in a year to 48,761 profiles.</p></div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>3x3: DBB factsheet · docs/research/customer_segments.md</span><span class="n">05</span></div>
+</section>
+
+<!-- INSIGHT -->
+<section class="s">
+  <div class="k">Our insight</div>
+  <h2>Video is a commodity. The box score is the asset.</h2>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr;">
+    <div class="card" style="height:470px; display:flex; flex-direction:column;"><span class="lab">Every game</span><div class="big" style="margin-top:28px;">→ data</div><p class="mut" style="font-size:26px; line-height:1.45; margin-top:auto;">Each game filmed turns into structured data: shots, players, lineups and court positions. Plain cameras throw that away.</p></div>
+    <div class="card" style="height:470px; display:flex; flex-direction:column;"><span class="lab">Every season</span><div class="big" style="margin-top:28px;">→ profile</div><p class="mut" style="font-size:26px; line-height:1.45; margin-top:auto;">Stats add up into a player's career record that follows them across teams, which is what scouts and colleges ask for.</p></div>
+    <div class="card" style="height:470px; display:flex; flex-direction:column; border-color:var(--accent-deep);"><span class="lab acc">Every league</span><div class="big acc" style="margin-top:28px;">→ moat</div><p class="mut" style="font-size:26px; line-height:1.45; margin-top:auto;">More games mean more labelled amateur footage, which means better models. A new entrant would start from zero.</p></div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Insight</span><span class="n">06</span></div>
+</section>
+
+<!-- 6 MARKET -->
+<section class="s">
+  <div class="k">Who it is for</div>
+  <h2>Any team, any league. We start where the official system has no video.</h2>
+  <div class="grid" style="grid-template-columns: 1.1fr 1fr 1fr;">
+    <div class="card" style="height:520px; border-color:var(--accent-deep); display:flex; flex-direction:column;">
+      <span class="lab acc">Beachhead · Germany</span>
+      <p style="font-size:34px; line-height:1.3; margin-top:24px;">Adult amateur leagues and 3x3, sold through the regional federations</p>
+      <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+        <div><div style="font-size:48px; font-weight:600;">1,999</div><div class="mut" style="font-size:20px;">DBB clubs</div></div>
+        <div><div style="font-size:48px; font-weight:600;">242k</div><div class="mut" style="font-size:20px;">DBB members</div></div>
+      </div>
+    </div>
+    <div class="card" style="height:520px; display:flex; flex-direction:column;">
+      <span class="lab">Next · recruiting</span>
+      <p style="font-size:34px; line-height:1.3; margin-top:24px;">German players chasing US college scholarships need film plus stats</p>
+      <div style="margin-top:auto;"><div style="font-size:48px; font-weight:600;">$250–6,000</div><div class="mut" style="font-size:20px;">a year paid for recruiting services today</div></div>
+    </div>
+    <div class="card" style="height:520px; display:flex; flex-direction:column;">
+      <span class="lab">Then · US</span>
+      <p style="font-size:34px; line-height:1.3; margin-top:24px;">AAU and travel teams, where families already pay for streams and stats separately</p>
+      <div style="margin-top:auto;"><div style="font-size:48px; font-weight:600;">36,677</div><div class="mut" style="font-size:20px;">US high-school basketball teams (NFHS 2023-24)</div></div>
+    </div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>DBB 2023 · NFHS 2023-24 · NCSA / SportsRecruits pricing · docs/research/customer_segments.md</span><span class="n">07</span></div>
+</section>
+
+<!-- 7 COMPETITION -->
+<section class="s">
+  <div class="k">Competition</div>
+  <h2>Others sell cameras or a spreadsheet. We sell the box score.</h2>
+  <table>
+    <tr><th style="width:24%">Product</th><th style="width:22%">Cost</th><th style="width:18%">Follows the ball</th><th style="width:18%">Auto box score</th><th>Hardware needed</th></tr>
+    <tr><td>Veo / Pixellot</td><td class="mut">~$2,400–2,900 / yr + camera</td><td>Yes</td><td class="mut">No</td><td class="mut">Dedicated camera</td></tr>
+    <tr><td>GameChanger</td><td class="mut">$100–180 / yr</td><td class="mut">No</td><td class="mut">Typed by hand</td><td class="mut">None</td></tr>
+    <tr><td>HomeCourt+</td><td class="mut">$69.99 / yr</td><td class="mut">No</td><td class="mut">Drills only</td><td class="mut">None</td></tr>
+    <tr><td>Pivo</td><td class="mut">$160–250 + $24.99 / mo</td><td>Yes</td><td class="mut">No</td><td class="mut">Gimbal</td></tr>
+    <tr class="us"><td><b style="font-weight:600">HooperGPT</b></td><td>€12.99 / mo player · €39.99 team</td><td>Yes</td><td class="acc">Yes, automatic</td><td>The phone (pod optional, €20)</td></tr>
+  </table>
+  <p class="mut" style="font-size:24px; margin-top:40px; max-width:1500px;">Where we lose today: sensor systems (ShotTracker, Catapult) are more accurate, and Veo, Pixellot and Hudl cover more sports. We win on price, setup and the stats themselves.</p>
+  <div class="foot"><b>HOOPERGPT</b><span>Competitor research 2026-11-04, Veo figure estimated · docs/research/competitors_pricing.md</span><span class="n">08</span></div>
+</section>
+
+<!-- 8 BUSINESS MODEL -->
+<section class="s">
+  <div class="k">Business model</div>
+  <h2>Three plans. The phone is free, the intelligence is paid.</h2>
+  <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="card" style="height:520px; display:flex; flex-direction:column;">
+      <span class="lab">Player / family</span>
+      <div class="big" style="margin-top:32px;">€12.99</div><div class="mut" style="font-size:22px; margin-top:8px;">per month</div>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:auto;">Your stats, highlights and a shareable player card. Watch every game live from anywhere.</p>
+    </div>
+    <div class="card" style="height:520px; display:flex; flex-direction:column; border-color:var(--accent-deep);">
+      <span class="lab acc">Team</span>
+      <div class="big" style="margin-top:32px;">€39.99</div><div class="mut" style="font-size:22px; margin-top:8px;">per team per month</div>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:auto;">Box score for every game, scouting clips, a stream with the score overlay and a private team archive.</p>
+    </div>
+    <div class="card" style="height:520px; display:flex; flex-direction:column;">
+      <span class="lab">League / federation</span>
+      <div class="big" style="margin-top:32px;">€349</div><div class="mut" style="font-size:22px; margin-top:8px;">per programme per month</div>
+      <p class="mut" style="font-size:24px; line-height:1.5; margin-top:auto;">Stats and video for every league game, with a consent workflow (GDPR) built in.</p>
+    </div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Prices anchored on competitor research · to be validated in pilots</span><span class="n">09</span></div>
+</section>
+
+<!-- 9 UNIT ECONOMICS -->
+<section class="s">
+  <div class="k">Unit economics · per team</div>
+  <h2>Each team earns back its acquisition cost in about 4–6 months.</h2>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="card"><span class="lab">Revenue / team / month</span><div class="big" style="margin-top:24px;">€52</div><p class="src" style="margin-top:16px;">Team plan × 60% + 2.5 player plans, net of VAT</p></div>
+    <div class="card"><span class="lab">Contribution / month</span><div class="big" style="margin-top:24px;">€41</div><p class="src" style="margin-top:16px;">After the App Store 15%, payment fees and €6 cloud</p></div>
+    <div class="card"><span class="lab">LTV / CAC</span><div class="big acc" style="margin-top:24px;">5.5–9<span style="font-size:48px">×</span></div><p class="src" style="margin-top:16px;">LTV €1,376 at 3% monthly churn · CAC €150–250</p></div>
+    <div class="card"><span class="lab">CAC payback</span><div class="big" style="margin-top:24px;">4–6 <span style="font-size:48px">mo</span></div><p class="src" style="margin-top:16px;">Benchmark: under 12 months is excellent</p></div>
+  </div>
+  <div class="card" style="margin-top:24px; background:var(--accent-wash); border-color:var(--accent-deep);">
+    <p style="font-size:28px; line-height:1.45;">These come from our model, not from customers yet. The three numbers that could break them are <b style="font-weight:600">attach rate (25%)</b>, <b style="font-weight:600">churn (3% a month)</b> and <b style="font-weight:600">CAC</b>. The first 30 days of pilots measure all three.</p>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>HooperGPT_Capital_Model.xlsx · Apple Small Business Program · Cloudflare R2 / Stream pricing</span><span class="n">10</span></div>
+</section>
+
+<!-- 10 GO TO MARKET -->
+<section class="s">
+  <div class="k">Go-to-market</div>
+  <h2>Club by club in Berlin, then one federation deal at a time.</h2>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="card" style="height:440px;"><span class="lab acc">Months 0–3</span><p style="font-size:30px; line-height:1.35; margin-top:24px;">Free 4-week pilots with Berlin clubs. We already have a list of 23 clubs.</p></div>
+    <div class="card" style="height:440px;"><span class="lab">Months 4–12</span><p style="font-size:30px; line-height:1.35; margin-top:24px;">Paid team plans; coaches share the player plan with their roster.</p></div>
+    <div class="card" style="height:440px;"><span class="lab">Year 2</span><p style="font-size:30px; line-height:1.35; margin-top:24px;">A pilot with a regional federation: every league game, with consent built in.</p></div>
+    <div class="card" style="height:440px;"><span class="lab">Year 2+</span><p style="font-size:30px; line-height:1.35; margin-top:24px;">Recruiting export, then US AAU / travel teams.</p></div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Go-to-market</span><span class="n">11</span></div>
+</section>
+
+<!-- 11 FINANCIALS -->
+<section class="s">
+  <div class="k">Financials · two honest paths</div>
+  <h2>A profitable floor, and a venture-scale ceiling.</h2>
+  <div class="grid" style="grid-template-columns: 1.35fr 1fr; gap:48px;">
+    <div class="card" style="padding:48px 48px 32px;">
+      <span class="lab">Year-end ARR (€)</span>
+      <svg viewBox="0 0 900 470" style="width:100%; margin-top:24px;" font-family="ui-monospace, SF Mono, monospace">
+        <line x1="0" y1="420" x2="900" y2="420" stroke="#232936" stroke-width="2"/>
+        <!-- scale: 5.49M -> 360px -->
+        <g fill="#7C8598" font-size="18" text-anchor="middle">
+          <text x="90" y="452">Y1</text><text x="270" y="452">Y2</text><text x="450" y="452">Y3</text><text x="630" y="452">Y4</text><text x="810" y="452">Y5</text>
+        </g>
+        <g fill="#3A4152">
+          <rect x="52" y="418.6" width="34" height="1.4"/><rect x="232" y="414.5" width="34" height="5.5"/><rect x="412" y="405.4" width="34" height="14.6"/><rect x="592" y="394.8" width="34" height="25.2"/><rect x="772" y="387.3" width="34" height="32.7"/>
+        </g>
+        <g fill="#F0761E">
+          <rect x="94" y="416.8" width="34" height="3.2"/><rect x="274" y="400.4" width="34" height="19.6"/><rect x="454" y="341.1" width="34" height="78.9"/><rect x="634" y="227.1" width="34" height="192.9"/><rect x="814" y="60" width="34" height="360"/>
+        </g>
+        <g font-size="18" text-anchor="middle">
+          <text x="111" y="404" fill="#EEF0F4">50k</text><text x="291" y="388" fill="#EEF0F4">0.3M</text><text x="471" y="329" fill="#EEF0F4">1.2M</text><text x="651" y="215" fill="#EEF0F4">2.9M</text><text x="831" y="48" fill="#EEF0F4">5.5M</text>
+          <text x="789" y="375" fill="#A3AABB">0.5M</text>
+        </g>
+      </svg>
+      <div style="display:flex; gap:40px; margin-top:16px; font-size:20px;" class="mut">
+        <span><span style="display:inline-block;width:14px;height:14px;background:var(--accent);border-radius:3px;margin-right:10px;"></span>VC path</span>
+        <span><span style="display:inline-block;width:14px;height:14px;background:#3A4152;border-radius:3px;margin-right:10px;"></span>Profit-first</span>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <div class="card" style="flex:1;"><span class="lab">Profit-first</span><p style="font-size:28px; line-height:1.4; margin-top:16px;"><b style="font-weight:600">≈ €174k</b> total. Profitable from <b style="font-weight:600">month 43</b>; €0.5M ARR and 767 teams by year 5, with 4 people.</p></div>
+      <div class="card" style="flex:1; border-color:var(--accent-deep);"><span class="lab acc">VC path</span><p style="font-size:28px; line-height:1.4; margin-top:16px;"><b style="font-weight:600">€7.6M</b> over 3 rounds. €5.5M ARR and 8,788 teams in Germany and the US by year 5, still investing in growth.</p></div>
+    </div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>HooperGPT_Capital_Model.xlsx · inputs marked untested until pilots</span><span class="n">12</span></div>
+</section>
+
+<!-- 12 RETURN -->
+<section class="s">
+  <div class="k">The 10× question</div>
+  <h2>What it takes to return 10× on a €100k pre-seed cheque.</h2>
+  <div style="display:flex; align-items:center; gap:24px;">
+    <div class="card" style="flex:1;"><span class="lab">Pre-seed</span><div style="font-size:56px; font-weight:600; margin-top:20px;">€100k</div><p class="mut" style="font-size:22px; margin-top:12px;">at a €2M cap = 5%</p></div>
+    <div class="acc" style="font-size:48px;">→</div>
+    <div class="card" style="flex:1;"><span class="lab">After seed, A, B/C</span><div style="font-size:56px; font-weight:600; margin-top:20px;">2.2%</div><p class="mut" style="font-size:22px; margin-top:12px;">after 20% / 20% / 30% dilution</p></div>
+    <div class="acc" style="font-size:48px;">→</div>
+    <div class="card" style="flex:1;"><span class="lab">Exit needed</span><div style="font-size:56px; font-weight:600; margin-top:20px;">€45M</div><p class="mut" style="font-size:22px; margin-top:12px;">for €1M back (10×)</p></div>
+    <div class="acc" style="font-size:48px;">→</div>
+    <div class="card" style="flex:1; border-color:var(--accent-deep);"><span class="lab acc">ARR needed</span><div style="font-size:56px; font-weight:600; margin-top:20px;">€7.4M</div><p class="mut" style="font-size:22px; margin-top:12px;">at 6× ARR · VC path reaches it ≈ year 6</p></div>
+  </div>
+  <p style="font-size:30px; line-height:1.45; margin-top:64px; max-width:1500px;">Germany alone makes a good business, not a 10× fund return. The US recruiting and travel-team market is what makes it venture-scale. That's why the seed round funds the US launch, not more German clubs.</p>
+  <div class="foot"><b>HOOPERGPT</b><span>VC 10x check sheet · dilution: Carta State of Seed 2025 · exit multiple is an assumption</span><span class="n">13</span></div>
+</section>
+
+<!-- 13 TEAM -->
+<section class="s">
+  <div class="k">Team</div>
+  <h2>Builders who play the game.</h2>
+  <div class="grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="card" style="height:460px; display:flex; flex-direction:column;">
+      <span class="lab acc">Malek Hassan · founder</span>
+      <p style="font-size:30px; line-height:1.45; margin-top:28px;">Basketball player, CODE student. Built the full stack himself: detection models, the iOS app with an on-device model, live stats and the 3D-printed pan pod.</p>
+      <p class="mut" style="font-size:22px; margin-top:auto;">Retrained the detector through five rounds · CODE hackathon builder</p>
+    </div>
+    <div class="card" style="height:460px; display:flex; flex-direction:column;">
+      <span class="lab">Sammy · product &amp; QA</span>
+      <p style="font-size:30px; line-height:1.45; margin-top:28px;">Quality and operations. Checked every shot call by hand to build the evaluation set behind our accuracy numbers, and runs the game-day demos.</p>
+      <p class="mut" style="font-size:22px; margin-top:auto;">Human-checked QA on a 10-minute game</p>
+    </div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Team</span><span class="n">14</span></div>
+</section>
+
+<!-- VISION -->
+<section class="s" style="display:flex; flex-direction:column; justify-content:center;">
+  <div class="k">Vision</div>
+  <h1 style="font-size:120px; line-height:1.02;">Every amateur game,<br><span class="acc">counted.</span></h1>
+  <p class="lead" style="margin-top:48px; max-width:1300px;">In ten years, every player in Europe and the US has a stats record from their first youth game on, filmed by a phone at the side of the court.</p>
+  <div class="foot"><b>HOOPERGPT</b><span>Vision</span><span class="n">15</span></div>
+</section>
+
+<!-- 14 ASK -->
+<section class="s">
+  <div class="k">The ask</div>
+  <div style="border:1px solid var(--accent); border-radius:var(--r-out); padding:64px 72px; margin-bottom:48px;">
+    <p style="font-size:52px; line-height:1.3; font-weight:400; letter-spacing:-.01em;">We are raising <span class="acc">€100k pre-seed</span> as a <span class="acc">convertible loan</span> to reach <span class="acc">60+ paying teams and €50k ARR</span> within <span class="acc">12 months</span>.</p>
+  </div>
+  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="card"><span class="lab">Amount</span><p style="font-size:26px; line-height:1.4; margin-top:16px;">€100k: 12 months of runway, plus EXIST for the founders</p></div>
+    <div class="card"><span class="lab">Instrument</span><p style="font-size:26px; line-height:1.4; margin-top:16px;">Convertible loan on the GESSI template, market-standard discount</p></div>
+    <div class="card"><span class="lab">Use of funds</span><p style="font-size:26px; line-height:1.4; margin-top:16px;">50% product &amp; accuracy · 30% club sales · 20% legal &amp; ops</p>
+      <div style="display:flex; height:8px; border-radius:4px; overflow:hidden; margin-top:20px;"><span style="flex:50;background:var(--accent)"></span><span style="flex:30;background:var(--accent-deep)"></span><span style="flex:20;background:#3A4152"></span></div></div>
+    <div class="card"><span class="lab">Beyond money</span><p style="font-size:26px; line-height:1.4; margin-top:16px;">Introductions to federations and clubs, plus a seed lead for the US launch</p></div>
+  </div>
+  <div class="foot"><b>HOOPERGPT</b><span>Milestones match the VC path, month 12: 67 teams, €50k ARR</span><span class="n">16</span></div>
+</section>
+
+</body>
+</html>

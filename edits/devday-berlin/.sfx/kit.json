@@ -1,0 +1,26 @@
+{
+ "speech_db": -19.4,
+ "cut_mtime": 1792948849.3241758,
+ "cues": {
+  "whoosh-in": {
+   "attack_s": 0.195,
+   "db": -23.4
+  },
+  "whoosh-out": {
+   "attack_s": 0.453,
+   "db": -23.4
+  },
+  "pop": {
+   "attack_s": 0.005,
+   "db": -23.4
+  },
+  "hit": {
+   "attack_s": 0.515,
+   "db": -23.4
+  },
+  "zoom": {
+   "attack_s": 0.21,
+   "db": -24.4
+  }
+ }
+}

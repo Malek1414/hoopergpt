@@ -1,0 +1,94 @@
+{
+  "pass": true,
+  "personas": {
+    "gtm": {
+      "answers": {
+        "who": "A basketball player living abroad (in Germany) whose family back home can't watch him play, and more broadly other players/families in the same situation",
+        "broken": "Family couldn't watch his games, only got scores after the fact by text or phone. DIY filming options didn't work well: a phone on a tripod loses the ball, filming by hand means someone misses the game, and real ball-tracking cameras cost over 2,000 euros, which they couldn't afford",
+        "changed": "HooperGPT turns a regular phone into a camera that automatically follows the game and tracks live stats, putting a box on each player that reads jersey numbers and keeps score (points, rebounds, assists) in real time, while also allowing him to go live on YouTube so family can watch from home",
+        "proof": "A friend (Sammy) checked every shot called during a 10-minute game: 22 of 23 were real shots; also stated the player-box identification is right 90.4 percent of the time, trained on an NVIDIA DGX Spark",
+        "lost": []
+      },
+      "grades": {
+        "who": {
+          "ok": true,
+          "why": "Captures player moved to Germany, family can't attend games."
+        },
+        "broken": {
+          "ok": true,
+          "why": "Includes all three broken options with same specifics."
+        },
+        "changed": {
+          "ok": true,
+          "why": "Captures phone-to-tracking-camera, box/number per player, and stats/score tracking."
+        },
+        "proof": {
+          "ok": true,
+          "why": "States Sammy checked 22 of 23 shots real in 10-minute game, matching key."
+        }
+      },
+      "ok": 4
+    },
+    "community": {
+      "answers": {
+        "who": "Malek's family back home, and other players' families, who can't attend games in person",
+        "broken": "Family couldn't watch him play after he moved to Germany—they only got the final score by text or phone call, never saw the actual game; a phone on a tripod loses the ball, filming by hand means someone misses the game, and real ball-tracking cameras cost over 2,000 euros which they couldn't afford",
+        "changed": "Turns a regular phone into a camera that follows the ball/game and automatically keeps score, putting a labeled box on each player that reads jersey numbers and tracks points, rebounds, and assists live, with the ability to go live on YouTube",
+        "proof": "A friend (Sammy) checked every shot called in a 10-minute game and 22 of 23 were correctly identified; also stated the player-tracking box is right 90.4 percent of the time",
+        "lost": [
+          "NVIDIA DGX Spark (unclear exactly what this device/spec means in context)"
+        ]
+      },
+      "grades": {
+        "who": {
+          "ok": true,
+          "why": "Player moved to Germany, family can't attend games - matches."
+        },
+        "broken": {
+          "ok": true,
+          "why": "Captures all three broken pieces: tripod loses ball, hand-filming misses game, $2000+ cameras."
+        },
+        "changed": {
+          "ok": true,
+          "why": "Phone becomes ball-following camera with per-player boxes/numbers and live score/stats."
+        },
+        "proof": {
+          "ok": true,
+          "why": "Sammy checked every shot in 10-min game, 22/23 correct - matches key exactly."
+        }
+      },
+      "ok": 4
+    },
+    "founder": {
+      "answers": {
+        "who": "People who move away from home (like Malek moving to Germany) whose families back home can't watch them play sports in person anymore",
+        "broken": "Family could only get the final score by text or phone call after games, never actually seeing him play. DIY filming options all failed: a phone on a tripod loses the ball, filming by hand means someone has to miss the game, and real ball-tracking cameras cost over 2,000 euros, which they couldn't afford.",
+        "changed": "HooperGPT turns a regular phone into a camera that automatically follows the game and tracks the score live, showing each player's stats (points, rebounds, assists) in boxes that stay on them by reading jersey numbers, and it can stream live to YouTube.",
+        "proof": "His friend Sammy checked every shot call in a 10-minute game and 22 of 23 were correct. The player-box tracking is right 90.4 percent of the time.",
+        "lost": [
+          "DGX Spark (not clear exactly what this is beyond 'a small supercomputer')"
+        ]
+      },
+      "grades": {
+        "who": {
+          "ok": true,
+          "why": "Basketball player who moved to Germany, family can't attend games - matches."
+        },
+        "broken": {
+          "ok": true,
+          "why": "Includes all three broken DIY options matching key, plus extra detail."
+        },
+        "changed": {
+          "ok": true,
+          "why": "Phone becomes auto-following camera with per-player boxes and stats - matches key."
+        },
+        "proof": {
+          "ok": true,
+          "why": "Sammy checked every shot in 10-min game, 22/23 correct - matches key exactly."
+        }
+      },
+      "ok": 4
+    }
+  },
+  "lost_by_two": []
+}

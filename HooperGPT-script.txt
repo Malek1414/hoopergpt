@@ -1,0 +1,19 @@
+HooperGPT pitch script (final, about 1:38 spoken)
+Takes go in ~/Desktop/HooperGPT-takes/ named B1-1.mov, B1-2.mov ...
+
+--- MALEK ---
+B1: I'm Malek. When I moved to Germany, my family couldn't watch my games anymore. My whole family. After big games, they only got the score, by text or on the phone. They never saw me play.
+
+B2: A phone on a tripod loses the ball. Filming by hand means someone misses the game. A camera that follows the ball costs over 2,000 euros. We could never afford that.
+
+B3: Then I got into tech. So I built HooperGPT. It turns the phone you already own into a camera that follows the game and keeps the score. OpenAI's coding agent, Codex, wrote the screen with every player's stats.
+
+--- SAMMY ---
+B4: This is Malek's phone, filming a game. Every player gets a box, and the box stays on that player. It reads the jersey numbers and keeps the score. Each player's points, rebounds and assists fill in as they play. Now we go live on YouTube. People watching get a clean picture. This phone still shows the boxes.
+
+B5: I checked every shot it called in a 10-minute game. 22 of 23 were real shots. And when it marks the ball, it's right 90.4 percent of the time.
+
+--- MALEK ---
+B6: I'm still in Germany. But now my whole family sees me play, live from home. Not just the score. Every shot, every rebound, with my number on it. HooperGPT connects them to my life. And I get my own stats after every game.
+
+B7: Vote for HooperGPT, and my family gets a seat at every game.
