@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoopr · The box score from one phone</title>
+<meta name="description" content="Hoopr films your basketball game on the phone you already own. It follows the ball, tracks every player, keeps the score and streams it live.">
+<meta name="theme-color" content="#030303">
+<meta property="og:title" content="Hoopr · The box score from one phone">
+<meta property="og:description" content="Every amateur game, counted. Built in Berlin.">
+<meta property="og:image" content="media/hoopr-hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23030303%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%229%22 fill=%22none%22 stroke=%22%23F2A65A%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030303; --ink:#F4EFE8; --dim:#A39C93; --faint:#6B655E; --line:rgba(244,239,232,.08);
+  --glow:#F2A65A; --hot:#FFD9A8; --brand:#EB6414;
+  --wood:radial-gradient(120% 80% at 50% 100%, rgba(242,166,90,.16), rgba(242,166,90,0) 60%);
+  --pad:clamp(16px,4vw,56px); --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--dim)} .faint{color:var(--faint)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--ink);color:#000;padding:8px 12px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,backdrop-filter .3s}
+header.scrolled{background:rgba(3,3,3,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-stretch:125%;letter-spacing:.06em;text-decoration:none;font-size:18px}
+.logo i{font-style:normal;color:var(--glow);text-shadow:0 0 18px rgba(242,166,90,.8)}
+nav.top{display:flex;gap:28px;align-items:center}
+nav.top a{text-decoration:none;color:var(--dim);font-size:14px}
+nav.top a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(244,239,232,.18);transition:transform .2s,box-shadow .3s,background .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--glow);color:#140C04;border-color:transparent;box-shadow:0 0 0 1px rgba(255,217,168,.4),0 10px 40px -8px rgba(242,166,90,.7)}
+.btn.primary:hover{box-shadow:0 0 0 1px rgba(255,217,168,.6),0 14px 60px -6px rgba(242,166,90,.9)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}
+@media (max-width:900px){nav.top a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero .poster{background:#000 url(media/hoopr-hero.jpg) center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,3,3,.55) 0%,rgba(3,3,3,0) 18%,rgba(3,3,3,0) 80%,rgba(3,3,3,1) 100%);pointer-events:none}
+.intro{padding:clamp(56px,8vw,110px) 0 clamp(72px,10vw,130px);background:radial-gradient(90% 120% at 50% 0%,rgba(242,166,90,.10),transparent 60%)}
+.scrollcue{position:absolute;z-index:3;left:50%;bottom:clamp(24px,5vh,48px);transform:translateX(-50%);color:var(--dim);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrollcue::after{content:"";width:1px;height:38px;background:linear-gradient(var(--glow),transparent);box-shadow:0 0 8px var(--glow)}
+@media (max-aspect-ratio:1/1){.hero{height:auto;min-height:0;aspect-ratio:4/3}.scrollcue{display:none}}
+.intro h1{font-weight:800;font-stretch:112%;font-size:clamp(38px,6.4vw,92px);margin-top:16px;line-height:.98;letter-spacing:-.02em;max-width:13ch}
+.intro p{margin-top:18px;max-width:52ch;color:var(--dim);font-size:clamp(16px,1.4vw,19px)}
+.intro .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.intro .chips{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+.vid-toggle{position:absolute;z-index:3;right:var(--pad);bottom:clamp(28px,7vh,80px);width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,239,232,.25);background:rgba(3,3,3,.4);color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
+.vid-toggle::before{content:"❚❚";font-size:11px}
+.vid-toggle[aria-pressed="true"]::before{content:"▶"}
+
+/* sections */
+section{position:relative;overflow:clip;padding:clamp(88px,13vw,170px) 0}
+.eyebrow{color:var(--glow);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--glow);box-shadow:0 0 10px var(--glow)}
+h2{font-weight:800;font-stretch:108%;font-size:clamp(32px,4.6vw,64px);line-height:1.02;letter-spacing:-.02em;margin-top:18px;max-width:18ch}
+.lead{color:var(--dim);font-size:clamp(17px,1.5vw,20px);max-width:56ch;margin-top:20px}
+
+/* the court line: a glowing hairline used to divide sections */
+.courtline{height:1px;background:linear-gradient(90deg,transparent,rgba(242,166,90,.65) 20%,var(--hot) 50%,rgba(242,166,90,.65) 80%,transparent);box-shadow:0 0 18px rgba(242,166,90,.55),0 0 60px rgba(242,166,90,.25)}
+.lit{background:var(--wood)}
+
+/* giant letters behind sections */
+.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;font-stretch:125%;font-size:clamp(140px,30vw,460px);line-height:.8;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(244,239,232,.05);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.lit > .wrap{position:relative;z-index:1}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);margin-top:64px}
+.step{padding-top:22px;border-top:1px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-1px;left:0;width:36px;height:1px;background:var(--glow);box-shadow:0 0 12px var(--glow)}
+.step h3{font-size:21px;font-weight:700;margin:12px 0 8px}
+.step p{color:var(--dim);font-size:15.5px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+.media2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.media2 img{width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 40px 80px -40px rgba(242,166,90,.35)}
+@media (max-width:760px){.media2{grid-template-columns:1fr}}
+
+/* results */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px}
+.stat .n{white-space:nowrap;font-weight:800;font-stretch:115%;font-size:clamp(44px,5.6vw,80px);line-height:1;color:var(--hot);text-shadow:0 0 28px rgba(242,166,90,.55)}
+.stat .k{margin-top:10px;font-weight:600}
+.stat p{color:var(--dim);font-size:14.5px;margin-top:4px}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr;row-gap:40px}}
+table{width:100%;border-collapse:collapse;margin-top:56px;font-size:15px}
+th,td{text-align:left;padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:400}
+td.num{font-weight:700;white-space:nowrap}
+td.tgt{color:var(--glow);font-weight:700}
+td.how{color:var(--dim)}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x table{min-width:640px}
+tr.us td{color:var(--hot);font-weight:700}
+
+/* plugin */
+.term{margin-top:48px;max-width:760px;border-radius:14px;background:#0A0908;box-shadow:0 0 0 1px rgba(242,166,90,.16),0 40px 100px -40px rgba(242,166,90,.45);overflow:hidden}
+.term .tb{display:flex;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.term .tb i{width:11px;height:11px;border-radius:50%;background:#2A2622}
+.term pre{padding:22px 20px;font:14px/1.75 "JetBrains Mono",monospace;color:var(--dim);white-space:pre-wrap;word-break:break-word}
+.term .u{color:var(--ink)} .term .g{color:var(--glow)} .term .h{color:var(--hot)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.flow span{font:12px "JetBrains Mono",monospace;padding:7px 11px;border-radius:999px;border:1px solid rgba(242,166,90,.3);color:var(--glow)}
+
+/* who / pricing cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.card{padding:30px 26px;border-radius:18px;background:linear-gradient(180deg,rgba(244,239,232,.035),rgba(244,239,232,.01));box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.card h3{font-size:22px;font-weight:700;margin:10px 0 10px}
+.card p,.card li{color:var(--dim);font-size:15.5px}
+.card ul{list-style:none;margin:18px 0 26px;display:grid;gap:9px}
+.card li::before{content:"—  ";color:var(--glow)}
+.card .price{font-weight:800;font-stretch:112%;font-size:44px;line-height:1;margin-top:14px}
+.card .per{color:var(--faint);font-size:14px;margin-top:6px}
+.card.hot{box-shadow:inset 0 0 0 1px rgba(242,166,90,.45),0 40px 90px -40px rgba(242,166,90,.55)}
+.card.hot::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:1px;background:var(--glow);box-shadow:0 0 16px var(--glow)}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+
+/* quote */
+blockquote{font-weight:700;font-stretch:104%;font-size:clamp(28px,3.8vw,52px);line-height:1.12;letter-spacing:-.015em;max-width:24ch}
+blockquote::before{content:"“";color:var(--glow)} blockquote::after{content:"”";color:var(--glow)}
+figcaption{display:flex;align-items:center;gap:14px;margin-top:30px}
+figcaption img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;font-weight:600;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--glow);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--dim);margin-top:12px;max-width:70ch}
+.faq{margin-top:48px;max-width:900px}
+
+/* team / investors */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.person .face{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:16px}
+.person .mark{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:28px;background:rgba(242,166,90,.12);color:var(--glow);margin-bottom:16px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.terms div{border-top:1px solid var(--line);padding-top:16px}
+.terms b{display:block;font-size:26px;font-weight:800;margin-top:6px}
+@media (max-width:760px){.terms{grid-template-columns:1fr 1fr}}
+
+/* final */
+.final{text-align:center;overflow:hidden}
+.final h2{margin-left:auto;margin-right:auto}
+.final .lead{margin-left:auto;margin-right:auto}
+.final .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
+footer{padding:40px 0 56px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:14px}
+footer a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Hoopr home">HOOP<i>R</i></a>
+    <nav class="top" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#claude">In Claude</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#team">Team</a>
+      <a href="#investors">Investors</a>
+      <a class="btn primary" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot&amp;body=Team%3A%0ALeague%3A%0ANext%20home%20game%3A">Run a pilot</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero: the Blender court (court is the only light, HOOPR in the dark behind it) -->
+  <div class="hero">
+    <div class="poster" aria-hidden="true"></div>
+    <video id="heroVid" muted playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="media/hoopr-hero.jpg" aria-label="A glowing basketball court in the dark, with the word HOOPR standing behind it">
+      <source src="media/hoopr-hero.webm" type="video/webm">
+      <source src="media/hoopr-hero.mp4" type="video/mp4">
+    </video>
+    <a class="scrollcue mono" href="#intro" aria-label="Scroll down">Scroll</a>
+    <button class="vid-toggle" type="button" aria-pressed="false" aria-label="Pause video"></button>
+  </div>
+    <section id="intro" class="intro">
+      <div class="wrap">
+        <div class="mono dim rv">Basketball · Built in Berlin</div>
+        <h1 class="rv">The box score from one phone.</h1>
+        <p class="rv">Hoopr films your game on the phone you already own. It follows the ball, tracks every player, keeps the score and streams it live, so the people who can't be there still see you play.</p>
+        <div class="cta rv">
+          <a class="btn primary" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot&amp;body=Team%3A%0ALeague%3A%0ANext%20home%20game%3A">Run a free pilot <span aria-hidden="true">→</span></a>
+          <a class="btn" href="#how">See how it works</a>
+        </div>
+        <div class="chips mono faint rv"><span>No camera to buy</span><span>Model runs on the phone</span><span>Live to YouTube</span></div>
+      </div>
+    </section>
+  <div class="courtline"></div>
+
+  <section id="how" class="lit">
+    <div class="ghost" aria-hidden="true">PLAY</div>
+    <div class="wrap">
+      <div class="eyebrow mono rv">How it works</div>
+      <h2 class="rv">Set the phone down. Play your game.</h2>
+      <div class="steps">
+        <div class="step rv"><span class="mono faint">01 · Follow</span><h3>It follows the ball</h3><p>From any tripod. An optional €20 pod adds a motor that pans with the play.</p></div>
+        <div class="step rv"><span class="mono faint">02 · Track</span><h3>It knows every player</h3><p>A box on every player, jersey numbers read, positions mapped to the court.</p></div>
+        <div class="step rv"><span class="mono faint">03 · Score</span><h3>It keeps the score</h3><p>Shots are called and box scores fill in as you play. Any call can be fixed with one tap.</p></div>
+        <div class="step rv"><span class="mono faint">04 · Stream</span><h3>It goes live</h3><p>A clean picture with a score overlay on YouTube, for family anywhere in the world.</p></div>
+      </div>
+      <div class="media2">
+        <img class="rv" src="media/clean-vs-tracked.jpg" alt="The same moment of a league game twice: the clean picture viewers see, and what Hoopr sees, with every player and the ball tracked" loading="lazy" width="1320" height="1080">
+        <img class="rv" src="media/box-score.jpg" alt="Shot chart and per-player box score built automatically from a game" loading="lazy" width="1600" height="900">
+      </div>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="results">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Results</div>
+      <h2 class="rv">Measured on real games, then checked by hand.</h2>
+      <p class="lead rv">We publish where it's weak, and we work on it in public.</p>
+      <div class="stats">
+        <div class="stat rv"><div class="n">96%</div><div class="k">Shot attempts</div><p>22 of 23 calls were real shots</p></div>
+        <div class="stat rv"><div class="n">91.8%</div><div class="k">On-device detector</div><p>mAP50 on 221 held-out frames · ball 76.6%</p></div>
+        <div class="stat rv"><div class="n">92.7%</div><div class="k">Court mapping</div><p>of frames placed on the 2D court</p></div>
+        <div class="stat rv"><div class="n">14 fps</div><div class="k">Live overlay</div><p>with the score called automatically</p></div>
+      </div>
+      <div class="scroll-x rv">
+        <table>
+          <thead><tr><th>Still improving</th><th>Today</th><th>Target</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td>Make / miss</td><td class="num">73%</td><td class="tgt">90%</td><td class="how">A rim depth check stops rim-outs being called makes, and you can fix any call with one tap</td></tr>
+            <tr><td>Who took the shot</td><td class="num">40%</td><td class="tgt">80%</td><td class="how">Shooting pose plus the jersey number at the release</td></tr>
+            <tr><td>Stream frame rate</td><td class="num">14 fps</td><td class="tgt">30 fps</td><td class="how">The video records at 30 fps and the model runs alongside it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="claude" class="lit">
+    <div class="ghost" aria-hidden="true">STATS</div>
+    <div class="wrap">
+      <div class="eyebrow mono rv">Hoopr in Claude Code and Codex · early access</div>
+      <h2 class="rv">Drop in a game video. Get your stats in the chat.</h2>
+      <p class="lead rv">The analysis runs on your own computer and the video never leaves it. You say who you are, confirm your shots, and get a stat line you can trust, marked "confirmed by player".</p>
+      <div class="term rv" role="img" aria-label="A chat in Claude Code: the player asks Hoopr to analyse a game, confirms their shots and gets their stats">
+        <div class="tb"><i></i><i></i><i></i></div>
+<pre><span class="g">$</span> <span class="u">claude mcp add hoopr -- uvx hoopr</span>
+
+<span class="g">›</span> <span class="u">analyze ~/Movies/sunday-run.mov, I'm #23 in white</span>
+  analysing locally … 412 frames tracked, 31 shots found
+  found you: #23, white team. 9 shots look like yours.
+<span class="g">›</span> <span class="u">shot 4 was a miss, the rest are right</span>
+  <span class="h">#23 · 5/9 FG · 2/4 3PT · 12 PTS</span>   confirmed by player</pre>
+      </div>
+      <div class="flow rv"><span>analyze_video</span><span>list_players</span><span>identify</span><span>review_shots</span><span>get_stats</span></div>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Who it's for</div>
+      <h2 class="rv">Any team, any league.</h2>
+      <div class="cards">
+        <div class="card rv"><span class="mono faint">Teams &amp; leagues</span><h3>Every game, on the record</h3><p>Adult amateur leagues, 3x3 and youth clubs get video and a real box score for every game, without a camera crew.</p></div>
+        <div class="card rv"><span class="mono faint">Players</span><h3>Your stats, your film</h3><p>Season stats and highlights that follow you from team to team. They're ready when a coach or college asks for them.</p></div>
+        <div class="card rv"><span class="mono faint">Family &amp; friends</span><h3>Watch from anywhere</h3><p>A live stream with the score, for the people who can't be in the gym. That's why we built it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lit" aria-label="Why we built it">
+    <div class="wrap">
+      <figure class="rv">
+        <blockquote>When I moved to Germany, my family stopped seeing me play. All they got was the score in a text.</blockquote>
+        <figcaption><img src="media/malek.jpg" alt="" width="56" height="56" loading="lazy"><span><b>Malek Hassan</b><br><span class="faint">Founder, still plays every week</span></span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Pricing</div>
+      <h2 class="rv">The phone is free. The intelligence is the product.</h2>
+      <div class="cards">
+        <div class="card rv"><span class="mono faint">Player / family</span><div class="price">€12.99</div><div class="per">per month</div><ul><li>Personal stats and highlights</li><li>Shareable player card</li><li>Watch every game live</li></ul><a class="btn" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot">Join the pilot</a></div>
+        <div class="card hot rv"><span class="mono" style="color:var(--glow)">Team</span><div class="price">€100</div><div class="per">per team per month</div><ul><li>Box score for every game</li><li>Live stream with score overlay</li><li>Private team archive and scouting clips</li></ul><a class="btn primary" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot&amp;body=Team%3A%0ALeague%3A%0ANext%20home%20game%3A">Start a free pilot</a></div>
+        <div class="card rv"><span class="mono faint">League / federation</span><div class="price">€899</div><div class="per">per programme per month</div><ul><li>Every league game counted</li><li>Consent workflow (GDPR) built in</li><li>Results and stats export</li></ul><a class="btn" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20league">Talk to us</a></div>
+      </div>
+      <p class="faint rv" style="margin-top:24px;font-size:14px">Pilot pricing, for teams joining in 2026. Player prices include VAT; team and league prices are net.</p>
+
+      <h2 class="rv" style="margin-top:110px;font-size:clamp(26px,3.2vw,44px)">Others sell a camera or a spreadsheet. We give you the box score.</h2>
+      <div class="scroll-x rv">
+        <table>
+          <thead><tr><th>Product</th><th>Cost</th><th>Follows the ball</th><th>Automatic box score</th><th>Hardware</th></tr></thead>
+          <tbody>
+            <tr><td>Veo / Pixellot</td><td>~$2,400–2,900 / yr + camera</td><td>Yes</td><td>No</td><td>Dedicated camera</td></tr>
+            <tr><td>GameChanger</td><td>$100–180 / yr</td><td>No</td><td>Typed by hand</td><td>None</td></tr>
+            <tr><td>HomeCourt+</td><td>$69.99 / yr</td><td>No</td><td>Drills only</td><td>None</td></tr>
+            <tr><td>Pivo</td><td>$160–250 + $24.99 / mo</td><td>Yes</td><td>No</td><td>Gimbal</td></tr>
+            <tr class="us"><td>Hoopr</td><td>From €12.99 / mo</td><td>Yes</td><td>Yes</td><td>Your phone · pod optional</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="faint" style="margin-top:16px;font-size:13px">Competitor prices from public pricing pages, November 2026. The Veo figure is an estimate.</p>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Questions</div>
+      <h2 class="rv">Good to know</h2>
+      <div class="faq">
+        <details><summary>Do I need the pod?</summary><p>No. Hoopr works from any tripod or a fixed spot at the side of the court. The pod is an optional 3D-printed head with a small motor that turns the phone to follow the play.</p></details>
+        <details><summary>Where does the video go?</summary><p>The model runs on the phone. Games stay in a private team archive, and they're only streamed when the team chooses to go live.</p></details>
+        <details><summary>What about filming minors?</summary><p>Youth games need consent from a parent or guardian under GDPR. Hoopr includes a consent roster, and we start with adult leagues and teams that opt in.</p></details>
+        <details><summary>How accurate is it?</summary><p>We publish our numbers above, including the weak ones. Every automatic call can be corrected with one tap, and corrections make the model better.</p></details>
+      </div>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="team" class="lit">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Team</div>
+      <h2 class="rv">We play the game, and we built every part of this.</h2>
+      <div class="duo">
+        <div class="card person rv"><img class="face" src="media/malek.jpg" alt="Malek Hassan on an outdoor court" width="72" height="72" loading="lazy"><span class="mono faint">Founder</span><h3>Malek Hassan</h3><p>Basketball player and CODE student. Built the detection models, the iOS app, the live stats and the pan pod.</p></div>
+        <div class="card person rv"><div class="mark" aria-hidden="true">S</div><span class="mono faint">Product &amp; QA</span><h3>Sammy</h3><p>Checked every shot call by hand and built the evaluation set behind our numbers.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="courtline"></div>
+
+  <section id="investors">
+    <div class="wrap">
+      <div class="eyebrow mono rv">Investors</div>
+      <h2 class="rv">Every amateur game, counted.</h2>
+      <p class="lead rv">Each game we film becomes structured data. Each season becomes a player's record. We are raising a pre-seed round to reach our first 60 paying teams and €90k ARR.</p>
+      <div class="terms rv">
+        <div><span class="mono faint">Raising</span><b>€100k</b></div>
+        <div><span class="mono faint">Instrument</span><b>Convertible</b></div>
+        <div><span class="mono faint">In 12 months</span><b>60 teams</b></div>
+        <div><span class="mono faint">ARR goal</span><b>€90k</b></div>
+      </div>
+      <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:40px">
+        <a class="btn primary" href="HooperGPT_Investor_Deck.pdf">Read the deck <span aria-hidden="true">→</span></a>
+        <a class="btn" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20investor%20intro">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final lit">
+    <div class="ghost" aria-hidden="true">HOOPR</div>
+    <div class="wrap">
+      <h2 class="rv">Run a free 4&#8209;week pilot with your team.</h2>
+      <p class="lead rv">We set it up at your next home game, and you keep the box scores either way.</p>
+      <div class="cta rv"><a class="btn primary" href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot&amp;body=Team%3A%0ALeague%3A%0ANext%20home%20game%3A">Book a pilot <span aria-hidden="true">→</span></a><a class="btn" href="#pricing">See pricing</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="logo">HOOP<i>R</i></span> <span class="faint" style="margin-left:14px;font-size:14px">Built at CODE University of Applied Sciences, Berlin</span></span>
+    <span><a href="mailto:malek.hassan@code.berlin?subject=Hoopr%20pilot&amp;body=Team%3A%0ALeague%3A%0ANext%20home%20game%3A">Book a pilot</a><a href="HooperGPT_Investor_Deck.pdf">Investor deck (PDF)</a><a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script>
+const hdr = document.querySelector('header');
+const onScroll = () => hdr.classList.toggle('scrolled', window.scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const els = document.querySelectorAll('.rv');
+if (reduce || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+else {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  els.forEach(e => io.observe(e));
+}
+// Hero video: plays when visible; the poster frame stays for reduced motion or blocked autoplay.
+const v = document.getElementById('heroVid'), t = document.querySelector('.vid-toggle');
+let userPaused = false;
+const setBtn = (paused) => { t.setAttribute('aria-pressed', paused); t.setAttribute('aria-label', paused ? 'Play video' : 'Pause video'); };
+if (reduce) { v.removeAttribute('autoplay'); setBtn(true); }
+else {
+  v.preload = 'auto';
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? (userPaused || v.ended || v.play().catch(() => setBtn(true))) : v.pause()), { threshold: 0.25 }).observe(v);
+}
+v.addEventListener('ended', () => setBtn(true));
+t.addEventListener('click', () => { if (v.paused) { if (v.ended) v.currentTime = 0; userPaused = false; v.play().then(() => setBtn(false)).catch(() => {}); } else { userPaused = true; v.pause(); setBtn(true); } });
+// Giant background letters drift slightly with scroll.
+if (!reduce) {
+  const g = [...document.querySelectorAll('.ghost')];
+  addEventListener('scroll', () => g.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; el.style.transform = `translate(calc(-50% + ${p * -60}px), -50%)`; }), { passive: true });
+}
+</script>
+</body>
+</html>
