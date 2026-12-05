@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+import { nbaBasket } from './hoop3d.js';
 
 const FT = 0.3048, IN = 0.0254;
 const L = 94 * FT, W = 50 * FT;            // 28.65 x 15.24
@@ -36,7 +37,7 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
   }
   scene.environment = pmrem.fromScene(env, 0.035).texture;
   scene.environmentIntensity = 1.1;
-  scene.fog = new THREE.Fog(0x000000, 42, 75);
+
 
   const loader = new THREE.TextureLoader();
   const aniso = renderer.capabilities.getMaxAnisotropy();
@@ -57,7 +58,7 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
     map: wood('diff', true), normalMap: wood('nor_gl'), roughnessMap: wood('rough'),
     color: new THREE.Color(1.25, 1.12, 0.95), // lift the scan toward a pale arena maple
     normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.5,
-    clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.9,
+    clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.93,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(TW, TD), floorMat);
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floor.renderOrder = 1; scene.add(floor);
@@ -77,7 +78,20 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
   const ring = new THREE.Mesh(new THREE.ShapeGeometry(mask), new THREE.MeshBasicMaterial({ color: 0x000000 }));
   ring.rotation.x = -Math.PI / 2; ring.position.y = -0.002; scene.add(ring);
   const reflect = (o) => { const c = o.clone(true); c.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } }); under.add(c); };
-  for (const s of [-1, 1]) { const b = basket(s); scene.add(b); reflect(b); }
+  for (const s of [-1, 1]) {
+    const b = nbaBasket(); b.position.x = s * L / 2; if (s < 0) b.rotation.y = Math.PI;
+    scene.add(b); reflect(b);
+  }
+  // The arena lights themselves, mirrored in the lacquer: soft hot spots where a broadcast camera sees them.
+  const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,246,232,.55)'); r.addColorStop(1, 'rgba(255,240,220,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const hot = new THREE.MeshBasicMaterial({ map: glow, color: new THREE.Color(14, 13, 12), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  const hotspots = [];
+  for (const fx of [-11, -5.5, 0, 5.5, 11]) for (const fz of [-5.2, -1.2]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), hot); m.rotation.x = -Math.PI / 2; m.userData.f = new THREE.Vector3(fx, 0, fz);
+    scene.add(m); hotspots.push(m);
+  }
 
   // ---------- light: an overhead broadcast rig only ----------
   scene.add(new THREE.HemisphereLight(0xffffff, 0x000000, 0.02));
@@ -92,12 +106,17 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
   for (const x of [-12, -4, 4, 12]) spot(x, -9, x, -15, 260, 0.45, false);   // over the letters
 
   const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 220);
-  const look = new THREE.Vector3(0, 2.6, -4.0);
-  const base = new THREE.Vector3(0, 8.4, 36);
+  const look = new THREE.Vector3(0, 2.3, -3.0);
+  const base = new THREE.Vector3(0, 5.0, 25.5);
+  // ?court_view=hoop frames the right-hand basket up close (for checking the model).
+  const view = new URLSearchParams(location.search).get('court_view');
+  if (view === 'hoop') { base.set(L / 2 - 6.5, 3.4, 4.2); look.set(L / 2 - 1.3, 3.1, 0); }
+
+
 
   // ---------- HOOPR courtside, white ----------
   new FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json', (font) => {
-    const opts = { font, size: 7.2, height: 1.2, depth: 1.2, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4 };
+    const opts = { font, size: 6.4, height: 1.2, depth: 1.2, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 4 };
     const g = new TextGeometry('HOOPR', opts);
     g.computeBoundingBox(); const bb = g.boundingBox;
     g.translate(-(bb.max.x + bb.min.x) / 2, -bb.min.y, 0);
@@ -125,7 +144,7 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // Fit the whole court with both baskets across the frame at any width.
-    camera.fov = Math.max(30, 2 * Math.atan(0.6 / camera.aspect) * 180 / Math.PI);
+    camera.fov = Math.max(30, 2 * Math.atan(0.8 / camera.aspect) * 180 / Math.PI);
     camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize);
@@ -143,6 +162,8 @@ export function mountCourt(canvas, { reduce = false, onReady = () => {} } = {}) 
     camera.lookAt(look);
     const up = Math.min(1, t / 1.2);   // the house lights come up once, quickly
     for (const s of spots) s.intensity = s.userData.base * up;
+    // Keep each light's reflection where the camera would see it: mirror the ray through its floor point.
+    for (const m of hotspots) { const f = m.userData.f, k = (camera.position.y + 18) / camera.position.y; m.position.set(camera.position.x + (f.x - camera.position.x) * k, -18, camera.position.z + (f.z - camera.position.z) * k); m.material.opacity = up; }
     renderer.render(scene, camera);
   })();
   return { renderer, scene, camera, base, look };
@@ -220,43 +241,4 @@ function boardTexture() {
   if ('letterSpacing' in g) g.letterSpacing = '8px';
   for (let i = 0; i < 4; i++) g.fillText('HOOPR', (i + 0.5) * c.width / 4, c.height / 2);
   return new THREE.CanvasTexture(c);
-}
-
-function basket(side) {
-  const grp = new THREE.Group();
-  const s = side;
-  const xBoard = s * (L / 2 - BOARD);
-  const pad = new THREE.MeshStandardMaterial({ color: 0x101010, roughness: 0.75 });
-  const steel = new THREE.MeshStandardMaterial({ color: 0x1d1d1d, roughness: 0.35, metalness: 0.7 });
-  const baseBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.05, 1.5), pad);
-  baseBox.position.set(s * (L / 2 + 2.4), 0.525, 0); grp.add(baseBox);
-  const front = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.05, 1.5), pad);
-  front.position.set(s * (L / 2 + 1.1), 0.525, 0); grp.add(front);
-  const up = new THREE.Mesh(new THREE.BoxGeometry(0.32, 3.2, 0.32), pad);
-  up.position.set(s * (L / 2 + 1.9), 2.6, 0); up.rotation.z = s * 0.08; grp.add(up);
-  const boomLen = Math.abs((L / 2 + 1.9) - (L / 2 - BOARD)) + 0.1;
-  const boom = new THREE.Mesh(new THREE.BoxGeometry(boomLen, 0.2, 0.2), steel);
-  boom.position.set(s * (L / 2 + 1.9 - boomLen / 2 + 0.05), 3.6, 0); grp.add(boom);
-  const bh = 3.5 * FT, bw = 6 * FT, e = 2 * IN, bottom = 2.9;
-  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.03, bh, bw), new THREE.MeshPhysicalMaterial({ color: 0xdfe8ea, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.18, clearcoat: 1 }));
-  glass.position.set(xBoard, bottom + bh / 2, 0); grp.add(glass);
-  const pad2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, bw + 0.04), pad);   // padding along the board's bottom edge
-  pad2.position.set(xBoard, bottom - 0.04, 0); grp.add(pad2);
-  const white = new THREE.MeshStandardMaterial({ color: 0xf2f0ea, roughness: 0.5 });
-  const edge = (h, w, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.035, h, w), white); m.position.set(xBoard - s * 0.002, y, z); grp.add(m); };
-  edge(e, bw, bottom + e / 2, 0); edge(e, bw, bottom + bh - e / 2, 0);
-  edge(bh, e, bottom + bh / 2, -bw / 2 + e / 2); edge(bh, e, bottom + bh / 2, bw / 2 - e / 2);
-  const ty = 3.048 + 6 * IN, tw = 24 * IN, th = 18 * IN;
-  edge(e, tw, ty, 0); edge(e, tw, ty + th, 0); edge(th, e, ty + th / 2, -tw / 2); edge(th, e, ty + th / 2, tw / 2);
-  const rimX = s * (L / 2 - BASKET);
-  const orange = new THREE.MeshStandardMaterial({ color: 0xd9481a, roughness: 0.35, metalness: 0.5 });
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(9 * IN, 0.011, 10, 56), orange);
-  rim.rotation.x = Math.PI / 2; rim.position.set(rimX, 3.048, 0); grp.add(rim);
-  const br = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(rimX - xBoard) - 9 * IN, 0.05, 0.14), orange);
-  br.position.set((rimX + xBoard) / 2 + s * 4.5 * IN, 3.03, 0); grp.add(br);
-  const pts = []; for (let i = 0; i <= 10; i++) { const v = i / 10; pts.push(new THREE.Vector2(9 * IN * (1 - 0.4 * v) - 0.01 * Math.sin(v * Math.PI), -0.43 * v)); }
-  const net = new THREE.Mesh(new THREE.LatheGeometry(pts, 12), new THREE.MeshBasicMaterial({ color: 0xe9e6df, wireframe: true, transparent: true, opacity: 0.85 }));
-  net.position.set(rimX, 3.04, 0); grp.add(net);
-  grp.traverse((o) => { if (o.isMesh && o !== net && o !== glass) { o.castShadow = true; o.receiveShadow = true; } });
-  return grp;
 }
